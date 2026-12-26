@@ -1,0 +1,8 @@
+{
+  "name": "ASTRA",
+  "description": "A brutal, gritty 2D underground fighting game built in a single HTML file with pure JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
