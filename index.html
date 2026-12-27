@@ -574,26 +574,42 @@
       color: #f4f4f5;
     }
 
+    #controlsScreen .panel-box {
+      max-width: 1080px;
+      max-height: calc(100% - 24px);
+      padding: 16px 22px 14px;
+      overflow-y: auto;
+    }
+
+    #controlsScreen .panel-header {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    #controlsScreen .panel-title {
+      font-size: 30px;
+    }
+
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 22px;
+      gap: 16px;
+      margin-bottom: 10px;
     }
 
     .controls-col {
       background: #14141c;
       border: 1px solid #282834;
-      padding: 18px 20px;
+      padding: 12px 14px 10px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
     }
 
     .controls-col h3 {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 21px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
       color: #ef4444;
     }
 
@@ -601,22 +617,71 @@
       color: #f59e0b;
     }
 
+    .key-group-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #71717a;
+      margin: 7px 0 3px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .key-group-title:first-of-type {
+      margin-top: 2px;
+      padding-top: 2px;
+      border-top: none;
+    }
+
+    .key-rows-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+
     .key-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 13px;
+      gap: 8px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.015);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
-    .key-row:last-child {
-      border-bottom: none;
+    .key-row:hover {
+      background: rgba(239, 68, 68, 0.09);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .controls-col.p2 .key-row:hover {
+      background: rgba(245, 158, 11, 0.09);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .key-row.listening {
+      background: rgba(120, 53, 15, 0.32);
+      border-color: #fbbf24;
     }
 
     .key-label {
       color: #e4e4e7;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    .key-label.accent-cyan { color: #38bdf8; font-weight: 700; }
+    .key-label.accent-amber { color: #fbbf24; font-weight: 700; }
+    .key-label.accent-green { color: #4ade80; font-weight: 700; }
+    .key-label.accent-pink { color: #f472b6; font-weight: 700; }
 
     .key-cap {
       font-family: var(--font-mono);
@@ -632,17 +697,18 @@
 
     .key-cap-btn {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
       background: linear-gradient(180deg, #272733, #191922);
       border: 1px solid #474759;
-      padding: 5px 12px;
-      min-width: 78px;
+      padding: 4px 8px;
+      min-width: 66px;
       text-align: center;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       box-shadow: 0 2px 0 #09090d;
       cursor: pointer;
+      flex-shrink: 0;
       transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
 
@@ -2762,54 +2828,82 @@
       <section id="controlsScreen" class="screen-overlay">
         <div class="panel-box">
           <div class="panel-header">
-            <h2 class="panel-title">Blood Circuit · Combat Controls</h2>
-            <button id="closeControlsBtn" class="btn-secondary" type="button" style="padding: 9px 20px; font-size: 16px;">Back</button>
+            <h2 class="panel-title">Blood Circuit · Control Center</h2>
+            <button id="closeControlsBtn" class="btn-secondary" type="button" style="padding: 7px 18px; font-size: 15px;">Back</button>
           </div>
-          <div class="controls-presets">
+          <div class="controls-presets" style="margin-bottom:10px;">
             <div class="preset-group">
               <button id="presetEasyBtn" class="preset-btn active" type="button">Easy Shared</button>
               <button id="presetOneHandBtn" class="preset-btn" type="button">1-Hand Laptop</button>
               <button id="presetNumpadBtn" class="preset-btn" type="button">Numpad Right</button>
               <button id="resetControlsBtn" class="preset-btn" type="button" style="border-color:#525264;">Reset Default</button>
             </div>
-            <div id="rebindHint" class="rebind-hint">Click any key button to rebind · Double-tap Left/Right to Dash</div>
+            <div id="rebindHint" class="rebind-hint">Click ANY row or key button, then press your new key · Auto-saved</div>
           </div>
           <div class="controls-grid">
             <div class="controls-col p1">
               <h3 id="ctrlP1Header">KANE (Left Corner)</h3>
-              <div class="key-row"><span class="key-label">Move Left</span><button class="key-cap-btn" type="button" data-player="1" data-action="left">A</button></div>
-              <div class="key-row"><span class="key-label">Move Right</span><button class="key-cap-btn" type="button" data-player="1" data-action="right">D</button></div>
-              <div class="key-row"><span class="key-label">Jump</span><button class="key-cap-btn" type="button" data-player="1" data-action="up">W</button></div>
-              <div class="key-row"><span class="key-label">Crouch / Block</span><button class="key-cap-btn" type="button" data-player="1" data-action="down">S</button></div>
-              <div class="key-row"><span class="key-label">Light Attack</span><button class="key-cap-btn" type="button" data-player="1" data-action="light">F</button></div>
-              <div class="key-row"><span class="key-label">Heavy Attack</span><button class="key-cap-btn" type="button" data-player="1" data-action="heavy">G</button></div>
-              <div class="key-row"><span class="key-label">Special Move (100% Meter)</span><button class="key-cap-btn" type="button" data-player="1" data-action="special">R</button></div>
-              <div class="key-row"><span class="key-label" style="color:#38bdf8;font-weight:700;">Stun Cancel (10s Cooldown)</span><button class="key-cap-btn" type="button" data-player="1" data-action="stunCancel">C</button></div>
+              <div class="key-group-title">Movement</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="1" data-action="left"><span class="key-label">Move Left</span><button class="key-cap-btn" type="button" data-player="1" data-action="left">A</button></div>
+                <div class="key-row" data-player="1" data-action="right"><span class="key-label">Move Right</span><button class="key-cap-btn" type="button" data-player="1" data-action="right">D</button></div>
+                <div class="key-row" data-player="1" data-action="up"><span class="key-label">Jump</span><button class="key-cap-btn" type="button" data-player="1" data-action="up">W</button></div>
+                <div class="key-row" data-player="1" data-action="down"><span class="key-label">Crouch / Block</span><button class="key-cap-btn" type="button" data-player="1" data-action="down">S</button></div>
+                <div class="key-row" data-player="1" data-action="dash" style="grid-column:span 2;"><span class="key-label accent-amber">Dash / Air-Dash (1-Tap)</span><button class="key-cap-btn" type="button" data-player="1" data-action="dash">L-SHIFT</button></div>
+              </div>
+              <div class="key-group-title">Attacks &amp; Moves</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="1" data-action="light"><span class="key-label">Light Attack</span><button class="key-cap-btn" type="button" data-player="1" data-action="light">F</button></div>
+                <div class="key-row" data-player="1" data-action="heavy"><span class="key-label">Heavy Attack</span><button class="key-cap-btn" type="button" data-player="1" data-action="heavy">G</button></div>
+                <div class="key-row" data-player="1" data-action="launcher"><span class="key-label accent-cyan">Launcher (1-Tap)</span><button class="key-cap-btn" type="button" data-player="1" data-action="launcher">V</button></div>
+                <div class="key-row" data-player="1" data-action="throw"><span class="key-label accent-green">Throw / Grab (1-Tap)</span><button class="key-cap-btn" type="button" data-player="1" data-action="throw">T</button></div>
+                <div class="key-row" data-player="1" data-action="special"><span class="key-label accent-amber">Special (100% Meter)</span><button class="key-cap-btn" type="button" data-player="1" data-action="special">R</button></div>
+                <div class="key-row" data-player="1" data-action="stunCancel"><span class="key-label accent-cyan">Stun Cancel (10s CD)</span><button class="key-cap-btn" type="button" data-player="1" data-action="stunCancel">C</button></div>
+              </div>
+              <div class="key-group-title">3v3 Tag Controls</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="1" data-action="tagSwap"><span class="key-label accent-pink">Tag Swap</span><button class="key-cap-btn" type="button" data-player="1" data-action="tagSwap">Q</button></div>
+                <div class="key-row" data-player="1" data-action="tagAssist"><span class="key-label accent-pink">Tag Assist</span><button class="key-cap-btn" type="button" data-player="1" data-action="tagAssist">E</button></div>
+              </div>
             </div>
             <div class="controls-col p2">
               <h3 id="ctrlP2Header">REX (Right Corner)</h3>
-              <div class="key-row"><span class="key-label">Move Left</span><button class="key-cap-btn" type="button" data-player="2" data-action="left">←</button></div>
-              <div class="key-row"><span class="key-label">Move Right</span><button class="key-cap-btn" type="button" data-player="2" data-action="right">→</button></div>
-              <div class="key-row"><span class="key-label">Jump</span><button class="key-cap-btn" type="button" data-player="2" data-action="up">↑</button></div>
-              <div class="key-row"><span class="key-label">Crouch / Block</span><button class="key-cap-btn" type="button" data-player="2" data-action="down">↓</button></div>
-              <div class="key-row"><span class="key-label">Light Attack</span><button class="key-cap-btn" type="button" data-player="2" data-action="light">K</button></div>
-              <div class="key-row"><span class="key-label">Heavy Attack</span><button class="key-cap-btn" type="button" data-player="2" data-action="heavy">L</button></div>
-              <div class="key-row"><span class="key-label">Special Move (100% Meter)</span><button class="key-cap-btn" type="button" data-player="2" data-action="special">O</button></div>
-              <div class="key-row"><span class="key-label" style="color:#38bdf8;font-weight:700;">Stun Cancel (10s Cooldown)</span><button class="key-cap-btn" type="button" data-player="2" data-action="stunCancel">I</button></div>
+              <div class="key-group-title">Movement</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="2" data-action="left"><span class="key-label">Move Left</span><button class="key-cap-btn" type="button" data-player="2" data-action="left">←</button></div>
+                <div class="key-row" data-player="2" data-action="right"><span class="key-label">Move Right</span><button class="key-cap-btn" type="button" data-player="2" data-action="right">→</button></div>
+                <div class="key-row" data-player="2" data-action="up"><span class="key-label">Jump</span><button class="key-cap-btn" type="button" data-player="2" data-action="up">↑</button></div>
+                <div class="key-row" data-player="2" data-action="down"><span class="key-label">Crouch / Block</span><button class="key-cap-btn" type="button" data-player="2" data-action="down">↓</button></div>
+                <div class="key-row" data-player="2" data-action="dash" style="grid-column:span 2;"><span class="key-label accent-amber">Dash / Air-Dash (1-Tap)</span><button class="key-cap-btn" type="button" data-player="2" data-action="dash">R-SHIFT</button></div>
+              </div>
+              <div class="key-group-title">Attacks &amp; Moves</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="2" data-action="light"><span class="key-label">Light Attack</span><button class="key-cap-btn" type="button" data-player="2" data-action="light">K</button></div>
+                <div class="key-row" data-player="2" data-action="heavy"><span class="key-label">Heavy Attack</span><button class="key-cap-btn" type="button" data-player="2" data-action="heavy">L</button></div>
+                <div class="key-row" data-player="2" data-action="launcher"><span class="key-label accent-cyan">Launcher (1-Tap)</span><button class="key-cap-btn" type="button" data-player="2" data-action="launcher">B</button></div>
+                <div class="key-row" data-player="2" data-action="throw"><span class="key-label accent-green">Throw / Grab (1-Tap)</span><button class="key-cap-btn" type="button" data-player="2" data-action="throw">H</button></div>
+                <div class="key-row" data-player="2" data-action="special"><span class="key-label accent-amber">Special (100% Meter)</span><button class="key-cap-btn" type="button" data-player="2" data-action="special">O</button></div>
+                <div class="key-row" data-player="2" data-action="stunCancel"><span class="key-label accent-cyan">Stun Cancel (10s CD)</span><button class="key-cap-btn" type="button" data-player="2" data-action="stunCancel">I</button></div>
+              </div>
+              <div class="key-group-title">3v3 Tag Controls</div>
+              <div class="key-rows-2col">
+                <div class="key-row" data-player="2" data-action="tagSwap"><span class="key-label accent-pink">Tag Swap</span><button class="key-cap-btn" type="button" data-player="2" data-action="tagSwap">U</button></div>
+                <div class="key-row" data-player="2" data-action="tagAssist"><span class="key-label accent-pink">Tag Assist</span><button class="key-cap-btn" type="button" data-player="2" data-action="tagAssist">J</button></div>
+              </div>
             </div>
           </div>
-          <div class="rules-strip">
+          <div class="rules-strip" style="padding:10px 14px;font-size:11.5px;gap:12px;">
             <div>
-              <strong>Easy Guard &amp; Dash</strong>
-              Hold Down OR hold Back (away from rival) to auto-block strikes. Double-tap Left/Right to dash.
+              <strong>1-Tap or Combo Inputs</strong>
+              Use the new 1-tap Launcher, Throw &amp; Dash buttons — OR Down+Heavy to launch, Light+Heavy to throw, and double-tap to dash.
             </div>
             <div>
-              <strong style="color:#38bdf8;">Stun Cancel (10s CD)</strong>
-              Press Stun Cancel while hitstunned to break enemy attack spam with a knockback shockwave!
+              <strong style="color:#38bdf8;">Guard &amp; Stun Cancel</strong>
+              Hold Back or Down to block strikes. Press Stun Cancel while hitstunned to knock attackers away (10s CD).
             </div>
             <div>
-              <strong>Combo &amp; Solo Support</strong>
-              Tap Light → Heavy → Special on hit. In 1P vs AI, Arrow keys also move P1. Easy Shared adds Q/E/Space/X &amp; ,/./ / /M.
+              <strong style="color:#4ade80;">Global &amp; Solo Keys</strong>
+              Pause: ESC / P · In 1P vs AI, Arrow keys also move P1. Easy Shared also binds Space to Special &amp; X to Stun Cancel.
             </div>
           </div>
         </div>
@@ -4458,21 +4552,21 @@
       const DEFAULT_NAMES = { 1: 'KANE', 2: 'REX' };
       const CONTROL_PRESETS = {
         easy: {
-          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', light: 'KeyF', heavy: 'KeyG', special: 'KeyR', stunCancel: 'KeyC' },
-          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', light: 'KeyK', heavy: 'KeyL', special: 'KeyO', stunCancel: 'KeyI' }
+          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', dash: 'ShiftLeft', light: 'KeyF', heavy: 'KeyG', launcher: 'KeyV', throw: 'KeyT', special: 'KeyR', stunCancel: 'KeyC', tagSwap: 'KeyQ', tagAssist: 'KeyE' },
+          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', dash: 'ShiftRight', light: 'KeyK', heavy: 'KeyL', launcher: 'KeyB', throw: 'KeyH', special: 'KeyO', stunCancel: 'KeyI', tagSwap: 'KeyU', tagAssist: 'KeyJ' }
         },
         onehand: {
-          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', light: 'KeyQ', heavy: 'KeyE', special: 'Space', stunCancel: 'KeyC' },
-          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', light: 'Comma', heavy: 'Period', special: 'Slash', stunCancel: 'KeyM' }
+          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', dash: 'ShiftLeft', light: 'KeyQ', heavy: 'KeyE', launcher: 'KeyF', throw: 'KeyR', special: 'Space', stunCancel: 'KeyC', tagSwap: 'Digit1', tagAssist: 'Digit2' },
+          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', dash: 'ShiftRight', light: 'Comma', heavy: 'Period', launcher: 'KeyN', throw: 'Semicolon', special: 'Slash', stunCancel: 'KeyM', tagSwap: 'BracketLeft', tagAssist: 'BracketRight' }
         },
         numpad: {
-          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', light: 'KeyF', heavy: 'KeyG', special: 'KeyR', stunCancel: 'KeyC' },
-          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', light: 'Numpad1', heavy: 'Numpad2', special: 'Numpad3', stunCancel: 'Numpad0' }
+          p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', dash: 'ShiftLeft', light: 'KeyF', heavy: 'KeyG', launcher: 'KeyV', throw: 'KeyT', special: 'KeyR', stunCancel: 'KeyC', tagSwap: 'KeyQ', tagAssist: 'KeyE' },
+          p2: { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', dash: 'ShiftRight', light: 'Numpad1', heavy: 'Numpad2', launcher: 'Numpad4', throw: 'Numpad5', special: 'Numpad3', stunCancel: 'Numpad0', tagSwap: 'Numpad7', tagAssist: 'Numpad8' }
         }
       };
 
-      const EASY_ALIASES_P1 = { light: ['KeyQ'], heavy: ['KeyE'], special: ['Space'], stunCancel: ['KeyX'] };
-      const EASY_ALIASES_P2 = { light: ['Comma', 'Numpad1'], heavy: ['Period', 'Numpad2'], special: ['Slash', 'Numpad3', 'ShiftRight'], stunCancel: ['KeyM', 'Numpad0'] };
+      const EASY_ALIASES_P1 = { special: ['Space'], stunCancel: ['KeyX'] };
+      const EASY_ALIASES_P2 = { light: ['Comma', 'Numpad1'], heavy: ['Period', 'Numpad2'], special: ['Slash', 'Numpad3'], stunCancel: ['KeyM', 'Numpad0'] };
 
       function safeReadStorage(key, fallback) {
         try {
@@ -4514,13 +4608,34 @@
           try {
             const parsed = JSON.parse(saved);
             if (parsed && parsed.p1 && parsed.p2) {
-              return {
-                preset,
-                map: {
-                  p1: { ...base.p1, ...parsed.p1 },
-                  p2: { ...base.p2, ...parsed.p2 }
-                }
+              const merged = {
+                p1: { ...base.p1, ...parsed.p1 },
+                p2: { ...base.p2, ...parsed.p2 }
               };
+              // Ensure newly added actions don't collide with an older user custom binding
+              const used = new Set();
+              const existingKeys = ['left', 'right', 'up', 'down', 'light', 'heavy', 'special', 'stunCancel'];
+              for (const s of ['p1', 'p2']) {
+                for (const k of existingKeys) {
+                  if (merged[s][k]) used.add(merged[s][k]);
+                }
+              }
+              const fallbackPool = ['KeyV', 'KeyT', 'KeyB', 'KeyH', 'KeyQ', 'KeyE', 'KeyU', 'KeyJ', 'ShiftLeft', 'ShiftRight', 'KeyZ', 'KeyX', 'KeyN', 'KeyM', 'Digit1', 'Digit2', 'Digit3', 'Digit4'];
+              for (const s of ['p1', 'p2']) {
+                for (const k of ['dash', 'launcher', 'throw', 'tagSwap', 'tagAssist']) {
+                  if (!parsed[s][k] || used.has(merged[s][k])) {
+                    const preferred = base[s][k];
+                    if (preferred && !used.has(preferred)) {
+                      merged[s][k] = preferred;
+                    } else {
+                      const pick = fallbackPool.find((c) => !used.has(c));
+                      if (pick) merged[s][k] = pick;
+                    }
+                  }
+                  used.add(merged[s][k]);
+                }
+              }
+              return { preset, map: merged };
             }
           } catch {}
         }
@@ -4561,8 +4676,10 @@
         'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'
       ]);
       const ACTION_LABELS = {
-        left: 'Left', right: 'Right', up: 'Jump', down: 'Crouch',
-        light: 'Light', heavy: 'Heavy', special: 'Special', stunCancel: 'Stun Cancel'
+        left: 'Left', right: 'Right', up: 'Jump', down: 'Crouch / Block',
+        dash: 'Dash / Air-Dash', light: 'Light', heavy: 'Heavy',
+        launcher: 'Launcher', throw: 'Throw / Grab', special: 'Special',
+        stunCancel: 'Stun Cancel', tagSwap: 'Tag Swap', tagAssist: 'Tag Assist'
       };
       let rebindFeedbackMsg = '';
       let rebindFeedbackTimer = null;
@@ -5528,7 +5645,7 @@
 
         const c1 = appState.controls.p1;
         menuFooterNotes.innerHTML = `
-          <span>${formatKeyCode(c1.left)}/${formatKeyCode(c1.right)} Move · S+${formatKeyCode(c1.heavy)} Launcher · ${formatKeyCode(c1.light)}+${formatKeyCode(c1.heavy)} Throw · ${formatKeyCode(c1.special)} Special · ${formatKeyCode(c1.stunCancel)} Cancel · Q/E Tag/Assist</span>
+          <span>${formatKeyCode(c1.left)}/${formatKeyCode(c1.right)} Move · ${formatKeyCode(c1.dash)} Dash · ${formatKeyCode(c1.launcher)} Launch · ${formatKeyCode(c1.throw)} Throw · ${formatKeyCode(c1.special)} Special · ${formatKeyCode(c1.stunCancel)} Cancel · ${formatKeyCode(c1.tagSwap)}/${formatKeyCode(c1.tagAssist)} Tag</span>
         `;
 
         if (modTurboBtn) modTurboBtn.classList.toggle('active', appState.modifiers.turbo);
@@ -5596,10 +5713,10 @@
             rebindHint.textContent = rebindFeedbackMsg;
             rebindHint.style.color = '#38bdf8';
           } else if (appState.controlPreset === 'custom') {
-            rebindHint.textContent = 'Custom bindings active · Click any key to rebind · Reset Default restores Easy Shared';
+            rebindHint.textContent = 'Custom bindings saved · Click any row to change · Reset Default restores Easy Shared';
             rebindHint.style.color = '#e4e4e7';
           } else {
-            rebindHint.textContent = 'Click any key button to rebind · Double-tap Left/Right to Dash';
+            rebindHint.textContent = 'Click ANY row or key button, then press your new key · Auto-saved';
             rebindHint.style.color = '';
           }
         }
@@ -5609,6 +5726,8 @@
           const act = btn.dataset.action;
           const isListening = appState.rebinding && appState.rebinding.player === pl && appState.rebinding.action === act;
           btn.classList.toggle('listening', !!isListening);
+          const row = btn.closest('.key-row');
+          if (row) row.classList.toggle('listening', !!isListening);
           if (isListening) {
             btn.textContent = 'PRESS KEY';
           } else {
@@ -6436,9 +6555,14 @@
           wantDown: isActionDown(playerNum, 'down'),
           justLight: isActionJustPressed(playerNum, 'light'),
           justHeavy: isActionJustPressed(playerNum, 'heavy'),
+          justLauncher: isActionJustPressed(playerNum, 'launcher'),
+          justThrow: isActionJustPressed(playerNum, 'throw'),
           justSpecial: isActionJustPressed(playerNum, 'special'),
           justUp: isActionJustPressed(playerNum, 'up'),
-          justStunCancel: isActionJustPressed(playerNum, 'stunCancel')
+          justStunCancel: isActionJustPressed(playerNum, 'stunCancel'),
+          justDash: isActionJustPressed(playerNum, 'dash'),
+          justTagSwap: isActionJustPressed(playerNum, 'tagSwap'),
+          justTagAssist: isActionJustPressed(playerNum, 'tagAssist')
         };
       }
 
@@ -6647,8 +6771,6 @@
         }
         if (f.isAI) return computeAIInputs(f, opp);
         const inp = readHumanInputs(f.playerNum);
-        const dashCode = f.playerNum === 1 ? 'ShiftLeft' : 'ShiftRight';
-        inp.justDash = keysJustPressed.has(dashCode);
         return inp;
       }
 
@@ -6656,6 +6778,8 @@
         if (!f || f.isAI || matchState.phase !== 'FIGHT') return;
         const pLight = isActionJustPressed(f.playerNum, 'light');
         const pHeavy = isActionJustPressed(f.playerNum, 'heavy');
+        const pLauncher = isActionJustPressed(f.playerNum, 'launcher');
+        const pThrow = isActionJustPressed(f.playerNum, 'throw');
         const pSpecial = isActionJustPressed(f.playerNum, 'special');
         const pUp = isActionJustPressed(f.playerNum, 'up');
         const pStunCancel = isActionJustPressed(f.playerNum, 'stunCancel');
@@ -6664,6 +6788,10 @@
           f.inputBuffer = { action: 'stunCancel', timer: 10 };
         } else if (pSpecial && f.meter >= 100 && f.grounded) {
           f.inputBuffer = { action: 'special', timer: 12 };
+        } else if (pThrow && f.grounded) {
+          f.inputBuffer = { action: 'throw', timer: 10 };
+        } else if (pLauncher && f.grounded) {
+          f.inputBuffer = { action: 'launcher', timer: 12 };
         } else if (pHeavy) {
           f.inputBuffer = { action: 'heavy', timer: 12 };
         } else if (pLight) {
@@ -7386,32 +7514,32 @@
           return;
         }
 
-        // 3v3 Tag Swap & Assist triggers (Q/E for P1, U/P for P2)
+        // 3v3 Tag Swap & Assist triggers (customizable in Control Center)
         if (matchState.matchMode === 'tag' && !f.isAI && f.grounded && matchState.phase === 'FIGHT') {
           const team = f.playerNum === 1 ? matchState.tagTeam1 : matchState.tagTeam2;
-          const swapCode = f.playerNum === 1 ? 'KeyQ' : 'KeyU';
-          const assistCode = f.playerNum === 1 ? 'KeyE' : 'KeyP';
-          if (team && keysJustPressed.has(swapCode)) {
+          if (team && isActionJustPressed(f.playerNum, 'tagSwap')) {
             if (executeTagSwap(f.playerNum, opp, false)) {
               const incoming = f.playerNum === 1 ? matchState.p1 : matchState.p2;
               if (incoming) applyPhysics(incoming);
               return;
             }
           }
-          if (team && keysJustPressed.has(assistCode)) {
+          if (team && isActionJustPressed(f.playerNum, 'tagAssist')) {
             executeTagAssist(f.playerNum, f, opp);
           }
         }
         // Consume buffered attacks / special / throw / launcher / jump immediately when actionable
-        if (!f.isAI && f.grounded && isActionDown(f.playerNum, 'light') && isActionDown(f.playerNum, 'heavy') && f.meter < 100) {
+        const buffered = f.inputBuffer ? f.inputBuffer.action : null;
+        const wantThrowChord = !f.isAI && f.grounded && isActionDown(f.playerNum, 'light') && isActionDown(f.playerNum, 'heavy') && f.meter < 100;
+        if (!f.isAI && f.grounded && (buffered === 'throw' || wantThrowChord)) {
           if (tryThrow(f, opp)) {
             f.inputBuffer = null;
             if (f.playerNum === 1) recordTrialEvent('THROW');
             applyPhysics(f);
             return;
           }
+          if (buffered === 'throw') f.inputBuffer = null;
         }
-        const buffered = f.inputBuffer ? f.inputBuffer.action : null;
         if (buffered === 'special' && f.meter >= 100 && f.grounded) {
           f.inputBuffer = null;
           triggerSpecial(f, opp);
@@ -7424,9 +7552,10 @@
           applyPhysics(f);
           return;
         }
-        if (buffered === 'heavy') {
+        if (buffered === 'heavy' || buffered === 'launcher') {
+          const isDirectLauncher = buffered === 'launcher';
           f.inputBuffer = null;
-          if (f.grounded && wantDown) {
+          if (f.grounded && (wantDown || isDirectLauncher)) {
             // Down + Heavy Juggle Launcher! Stay grounded during startup and launch upward on active frame.
             if (Math.abs(opp.x - f.x) > 8) {
               f.facing = opp.x >= f.x ? 1 : -1;
@@ -13159,7 +13288,7 @@
       }
 
       function handleUiKeydown(code) {
-        const allowPPause = appState.mode === 'PAUSED' || (appState.mode === 'MATCH' && matchState.matchMode !== 'tag');
+        const allowPPause = !getBoundKeySet().has('KeyP') && (appState.mode === 'PAUSED' || (appState.mode === 'MATCH' && matchState.matchMode !== 'tag'));
         if (code === 'Escape' || (code === 'KeyP' && allowPPause)) {
           if (appState.mode === 'MATCH') {
             appState.mode = 'PAUSED';
@@ -13373,18 +13502,31 @@
         });
       }
 
+      function toggleRebind(pl, act) {
+        if (appState.rebinding && appState.rebinding.player === pl && appState.rebinding.action === act) {
+          appState.rebinding = null;
+        } else {
+          appState.rebinding = { player: pl, action: act };
+        }
+        refreshControlsUI();
+      }
+
+      document.querySelectorAll('#controlsScreen .key-row').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pl = Number(row.dataset.player);
+          const act = row.dataset.action;
+          if (pl && act) toggleRebind(pl, act);
+        });
+      });
+
       keyCapBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           btn.blur();
           const pl = Number(btn.dataset.player);
           const act = btn.dataset.action;
-          if (appState.rebinding && appState.rebinding.player === pl && appState.rebinding.action === act) {
-            appState.rebinding = null;
-          } else {
-            appState.rebinding = { player: pl, action: act };
-          }
-          refreshControlsUI();
+          toggleRebind(pl, act);
         });
       });
 
