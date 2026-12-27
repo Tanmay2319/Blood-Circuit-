@@ -175,7 +175,9 @@
     body[data-screen="select"] .utility-bar,
     body[data-screen="controls"] .utility-bar,
     body[data-screen="settings"] .utility-bar,
-    body[data-screen="career"] .utility-bar {
+    body[data-screen="career"] .utility-bar,
+    body[data-screen="login"] .utility-bar,
+    body[data-screen="register"] .utility-bar {
       display: none;
     }
 
@@ -2516,6 +2518,296 @@
     #settingsScreen .settings-section { gap: 6px; }
     #settingsScreen .settings-row { padding: 8px 14px; }
     #settingsScreen .god-card { padding: 12px 16px; }
+
+    /* Local Account System (Blood Circuit dark underground aesthetic) */
+    .menu-account-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .account-btn {
+      background: linear-gradient(180deg, rgba(24, 16, 22, 0.94), rgba(11, 8, 12, 0.96));
+      color: #f4f4f5;
+      border: 1px solid #3f3f4e;
+      padding: 7px 15px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .account-btn:hover {
+      border-color: #ef4444;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.28), 0 6px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .account-btn.primary {
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    .account-btn.primary:hover {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      border-color: #fecaca;
+    }
+
+    .account-btn.guest {
+      border-color: #52525b;
+      color: #d4d4d8;
+    }
+
+    .account-btn.guest:hover {
+      border-color: #f59e0b;
+      color: #fef3c7;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.24), 0 6px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .account-btn.logout {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+      padding: 6px 14px;
+      font-size: 14px;
+    }
+
+    .account-btn.logout:hover {
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .account-welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: linear-gradient(180deg, rgba(22, 12, 16, 0.94), rgba(10, 8, 11, 0.96));
+      border: 1px solid rgba(239, 68, 68, 0.58);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fef2f2;
+    }
+
+    .account-welcome-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #ef4444;
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .account-welcome-badge.guest-mode {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fef3c7;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.16);
+    }
+
+    .account-welcome-badge.guest-mode::before {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .auth-panel {
+      width: min(460px, 92vw);
+      background: linear-gradient(180deg, #141118 0%, #09080c 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 36px rgba(220, 38, 38, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      padding: 28px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .auth-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ef4444, #ff6a00, #ef4444, transparent);
+    }
+
+    .auth-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f87171;
+      margin-bottom: -10px;
+    }
+
+    .auth-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+      margin: 0;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auth-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 13px;
+      background: #0d0b11;
+      border: 1px solid #353242;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .auth-input::placeholder {
+      color: #52525b;
+    }
+
+    .auth-input:focus {
+      background: #141019;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 0 14px rgba(220, 38, 38, 0.18);
+    }
+
+    .auth-hint {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #71717a;
+      letter-spacing: 0.04em;
+    }
+
+    .auth-error {
+      display: none;
+      padding: 9px 12px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(239, 68, 68, 0.72);
+      color: #fecaca;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .auth-error.visible {
+      display: block;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .auth-actions .btn-primary {
+      width: 100%;
+      padding: 12px 24px;
+      font-size: 22px;
+    }
+
+    .auth-actions .btn-secondary {
+      width: 100%;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+
+    .auth-toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 60;
+      padding: 9px 18px;
+      background: linear-gradient(180deg, rgba(20, 34, 24, 0.96), rgba(10, 18, 13, 0.98));
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(34, 197, 94, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .auth-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .fight-user-badge {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      z-index: 28;
+      padding: 4px 10px;
+      background: rgba(10, 9, 14, 0.84);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #e4e4e7;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .fight-user-badge.guest {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+
+    body[data-state="playing"] .fight-user-badge.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body[data-training="1"] .fight-user-badge {
+      bottom: 54px;
+    }
   </style>
 </head>
 <body>
@@ -2530,6 +2822,9 @@
         <button id="muteBtn" class="icon-btn" type="button">Sound: On</button>
         <button id="pauseTopBtn" class="icon-btn" type="button" style="display:none;">Menu [Esc]</button>
       </div>
+
+      <div id="authToast" class="auth-toast" role="status" aria-live="polite"></div>
+      <div id="fightUserBadge" class="fight-user-badge"></div>
 
       <!-- MAIN MENU -->
       <section id="menuScreen" class="screen-overlay transparent-bg active">
@@ -2590,6 +2885,13 @@
               </div>
               <span id="menuStreakBadge" class="streak-pill" style="display:none;">STREAK: 0</span>
             </div>
+            <div id="menuAccountBar" class="menu-account-bar" aria-label="Account Controls">
+              <span id="menuWelcomeBadge" class="account-welcome-badge" style="display:none;"></span>
+              <button id="menuCreateAccountBtn" class="account-btn primary" type="button">Create Account</button>
+              <button id="menuLoginBtn" class="account-btn" type="button">Login</button>
+              <button id="menuGuestBtn" class="account-btn guest" type="button">Play as Guest</button>
+              <button id="menuLogoutBtn" class="account-btn logout" type="button" style="display:none;">Logout</button>
+            </div>
           </div>
 
           <div class="menu-bottom-dock">
@@ -2647,6 +2949,56 @@
               <span>A/D Move · W×2 Double Jump · S+G Launcher · Shift Dash · F+G Throw · R Special · C Stun Cancel · Q/E Tag/Assist</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- CREATE ACCOUNT SCREEN -->
+      <section id="registerScreen" class="screen-overlay">
+        <div class="auth-panel">
+          <div class="auth-kicker">Blood Circuit // Local Fighter Account</div>
+          <h2 class="auth-title">Create Account</h2>
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label class="auth-label" for="registerUsernameInput">Username</label>
+              <input id="registerUsernameInput" class="auth-input" type="text" autocomplete="username" maxlength="20" placeholder="Enter username (min 3 chars)" />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="registerPasswordInput">Password</label>
+              <input id="registerPasswordInput" class="auth-input" type="password" autocomplete="new-password" placeholder="Enter password (min 4 chars)" />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="registerConfirmInput">Confirm Password</label>
+              <input id="registerConfirmInput" class="auth-input" type="password" autocomplete="new-password" placeholder="Re-enter password" />
+            </div>
+            <div id="registerError" class="auth-error" role="alert"></div>
+            <div class="auth-actions">
+              <button id="registerSubmitBtn" class="btn-primary" type="submit">Create Account</button>
+              <button id="registerBackBtn" class="btn-secondary" type="button">Back to Menu</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- LOGIN SCREEN -->
+      <section id="loginScreen" class="screen-overlay">
+        <div class="auth-panel">
+          <div class="auth-kicker">Blood Circuit // Local Fighter Access</div>
+          <h2 class="auth-title">Login</h2>
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label class="auth-label" for="loginUsernameInput">Username</label>
+              <input id="loginUsernameInput" class="auth-input" type="text" autocomplete="username" maxlength="20" placeholder="Enter username" />
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="loginPasswordInput">Password</label>
+              <input id="loginPasswordInput" class="auth-input" type="password" autocomplete="current-password" placeholder="Enter password" />
+            </div>
+            <div id="loginError" class="auth-error" role="alert"></div>
+            <div class="auth-actions">
+              <button id="loginSubmitBtn" class="btn-primary" type="submit">Login</button>
+              <button id="loginBackBtn" class="btn-secondary" type="button">Back to Menu</button>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -4044,6 +4396,8 @@
 
       const screens = {
         menu: document.getElementById('menuScreen'),
+        register: document.getElementById('registerScreen'),
+        login: document.getElementById('loginScreen'),
         controls: document.getElementById('controlsScreen'),
         settings: document.getElementById('settingsScreen'),
         select: document.getElementById('selectScreen'),
@@ -4051,6 +4405,333 @@
         result: document.getElementById('resultScreen'),
         career: document.getElementById('careerScreen')
       };
+
+      // =========================================================================
+      // LOCAL ACCOUNT SYSTEM (Pure localStorage + native Web Crypto SHA-256)
+      // =========================================================================
+      const BC_ACCOUNTS_KEY = 'bloodCircuitAccounts';
+      const BC_CURRENT_USER_KEY = 'bloodCircuitCurrentUser';
+
+      const menuWelcomeBadge = document.getElementById('menuWelcomeBadge');
+      const menuCreateAccountBtn = document.getElementById('menuCreateAccountBtn');
+      const menuLoginBtn = document.getElementById('menuLoginBtn');
+      const menuGuestBtn = document.getElementById('menuGuestBtn');
+      const menuLogoutBtn = document.getElementById('menuLogoutBtn');
+      const authToastEl = document.getElementById('authToast');
+      const fightUserBadge = document.getElementById('fightUserBadge');
+
+      const registerForm = document.getElementById('registerForm');
+      const registerUsernameInput = document.getElementById('registerUsernameInput');
+      const registerPasswordInput = document.getElementById('registerPasswordInput');
+      const registerConfirmInput = document.getElementById('registerConfirmInput');
+      const registerErrorEl = document.getElementById('registerError');
+      const registerBackBtn = document.getElementById('registerBackBtn');
+
+      const loginForm = document.getElementById('loginForm');
+      const loginUsernameInput = document.getElementById('loginUsernameInput');
+      const loginPasswordInput = document.getElementById('loginPasswordInput');
+      const loginErrorEl = document.getElementById('loginError');
+      const loginBackBtn = document.getElementById('loginBackBtn');
+
+      let authToastTimer = null;
+      let currentSession = null;
+
+      function loadBloodCircuitAccounts() {
+        try {
+          const raw = localStorage.getItem(BC_ACCOUNTS_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveBloodCircuitAccounts(list) {
+        try {
+          localStorage.setItem(BC_ACCOUNTS_KEY, JSON.stringify(list));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function loadBloodCircuitSession() {
+        try {
+          const raw = localStorage.getItem(BC_CURRENT_USER_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.isGuest === true) {
+            return { isGuest: true, username: '' };
+          }
+          if (parsed && typeof parsed.username === 'string' && parsed.username.trim().length > 0) {
+            return { isGuest: false, username: parsed.username.trim(), loggedInAt: parsed.loggedInAt || Date.now() };
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveBloodCircuitSession(session) {
+        currentSession = session;
+        try {
+          if (!session) {
+            localStorage.removeItem(BC_CURRENT_USER_KEY);
+          } else {
+            localStorage.setItem(BC_CURRENT_USER_KEY, JSON.stringify(session));
+          }
+        } catch {
+          // Ignore storage quota errors gracefully
+        }
+        refreshAccountUI();
+      }
+
+      function generateSalt() {
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const bytes = new Uint8Array(12);
+          window.crypto.getRandomValues(bytes);
+          return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return `${Date.now().toString(16)}${Math.random().toString(16).slice(2, 10)}`;
+      }
+
+      async function hashPassword(password, salt) {
+        const input = `${salt}:${password}`;
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          try {
+            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+            return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+          } catch {
+            // Fall through to deterministic local hash
+          }
+        }
+        let h1 = 0xdeadbeef ^ input.length;
+        let h2 = 0x41c6ce57 ^ input.length;
+        for (let i = 0; i < input.length; i++) {
+          const ch = input.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function showAuthToast(message) {
+        if (!authToastEl) return;
+        authToastEl.textContent = message;
+        authToastEl.classList.add('show');
+        if (authToastTimer) clearTimeout(authToastTimer);
+        authToastTimer = setTimeout(() => {
+          authToastEl.classList.remove('show');
+          authToastTimer = null;
+        }, 3200);
+      }
+
+      function setAuthError(el, message) {
+        if (!el) return;
+        if (message) {
+          el.textContent = message;
+          el.classList.add('visible');
+        } else {
+          el.textContent = '';
+          el.classList.remove('visible');
+        }
+      }
+
+      function refreshAccountUI() {
+        const loggedIn = Boolean(currentSession && !currentSession.isGuest && currentSession.username);
+        const isGuest = Boolean(currentSession && currentSession.isGuest);
+
+        if (menuCreateAccountBtn) menuCreateAccountBtn.style.display = loggedIn ? 'none' : 'inline-block';
+        if (menuLoginBtn) menuLoginBtn.style.display = loggedIn ? 'none' : 'inline-block';
+        if (menuGuestBtn) menuGuestBtn.style.display = (loggedIn || isGuest) ? 'none' : 'inline-block';
+        if (menuLogoutBtn) menuLogoutBtn.style.display = loggedIn ? 'inline-block' : 'none';
+
+        if (menuWelcomeBadge) {
+          if (loggedIn) {
+            menuWelcomeBadge.style.display = 'inline-flex';
+            menuWelcomeBadge.classList.remove('guest-mode');
+            menuWelcomeBadge.textContent = `Welcome, ${currentSession.username}`;
+          } else if (isGuest) {
+            menuWelcomeBadge.style.display = 'inline-flex';
+            menuWelcomeBadge.classList.add('guest-mode');
+            menuWelcomeBadge.textContent = 'Playing as Guest';
+          } else {
+            menuWelcomeBadge.style.display = 'none';
+            menuWelcomeBadge.textContent = '';
+          }
+        }
+
+        if (fightUserBadge) {
+          if (loggedIn) {
+            fightUserBadge.classList.add('active');
+            fightUserBadge.classList.remove('guest');
+            fightUserBadge.textContent = currentSession.username;
+          } else if (isGuest) {
+            fightUserBadge.classList.add('active', 'guest');
+            fightUserBadge.textContent = 'Playing as Guest';
+          } else {
+            fightUserBadge.classList.remove('active', 'guest');
+            fightUserBadge.textContent = '';
+          }
+        }
+      }
+
+      function openRegisterScreen() {
+        setAuthError(registerErrorEl, '');
+        if (registerUsernameInput) registerUsernameInput.value = '';
+        if (registerPasswordInput) registerPasswordInput.value = '';
+        if (registerConfirmInput) registerConfirmInput.value = '';
+        appState.mode = 'REGISTER';
+        showScreen('register');
+        setTimeout(() => { if (registerUsernameInput) registerUsernameInput.focus(); }, 40);
+      }
+
+      function openLoginScreen() {
+        setAuthError(loginErrorEl, '');
+        if (loginUsernameInput) loginUsernameInput.value = '';
+        if (loginPasswordInput) loginPasswordInput.value = '';
+        appState.mode = 'LOGIN';
+        showScreen('login');
+        setTimeout(() => { if (loginUsernameInput) loginUsernameInput.focus(); }, 40);
+      }
+
+      function returnFromAuthToMenu() {
+        setAuthError(registerErrorEl, '');
+        setAuthError(loginErrorEl, '');
+        appState.mode = 'MENU';
+        showScreen('menu');
+      }
+
+      if (menuCreateAccountBtn) {
+        menuCreateAccountBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          openRegisterScreen();
+        });
+      }
+      if (menuLoginBtn) {
+        menuLoginBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          openLoginScreen();
+        });
+      }
+      if (menuGuestBtn) {
+        menuGuestBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          saveBloodCircuitSession({ isGuest: true, loggedInAt: Date.now() });
+          showAuthToast('Playing as Guest');
+        });
+      }
+      if (menuLogoutBtn) {
+        menuLogoutBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          saveBloodCircuitSession(null);
+          appState.mode = 'MENU';
+          showScreen('menu');
+          showAuthToast('Logged out');
+        });
+      }
+      if (registerBackBtn) {
+        registerBackBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          returnFromAuthToMenu();
+        });
+      }
+      if (loginBackBtn) {
+        loginBackBtn.addEventListener('click', () => {
+          sound.ensure();
+          sound.hitLight();
+          returnFromAuthToMenu();
+        });
+      }
+
+      if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          setAuthError(registerErrorEl, '');
+          const username = registerUsernameInput ? registerUsernameInput.value.trim() : '';
+          const password = registerPasswordInput ? registerPasswordInput.value : '';
+          const confirm = registerConfirmInput ? registerConfirmInput.value : '';
+
+          if (username.length < 3) {
+            setAuthError(registerErrorEl, 'Username must be at least 3 characters.');
+            return;
+          }
+          if (password.length < 4) {
+            setAuthError(registerErrorEl, 'Password must be at least 4 characters.');
+            return;
+          }
+          if (password !== confirm) {
+            setAuthError(registerErrorEl, 'Password and Confirm Password must match.');
+            return;
+          }
+
+          const accounts = loadBloodCircuitAccounts();
+          const usernameLower = username.toLowerCase();
+          if (accounts.some((a) => a && typeof a.username === 'string' && a.username.toLowerCase() === usernameLower)) {
+            setAuthError(registerErrorEl, 'Username is already taken. Choose another one.');
+            return;
+          }
+
+          const salt = generateSalt();
+          const hash = await hashPassword(password, salt);
+          accounts.push({ username, usernameLower, salt, hash, createdAt: Date.now() });
+          if (!saveBloodCircuitAccounts(accounts)) {
+            setAuthError(registerErrorEl, 'Unable to save account in local storage.');
+            return;
+          }
+
+          saveBloodCircuitSession({ username, isGuest: false, loggedInAt: Date.now() });
+          appState.mode = 'MENU';
+          showScreen('menu');
+          showAuthToast(`Account created · Welcome, ${username}!`);
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          setAuthError(loginErrorEl, '');
+          const username = loginUsernameInput ? loginUsernameInput.value.trim() : '';
+          const password = loginPasswordInput ? loginPasswordInput.value : '';
+
+          if (!username || !password) {
+            setAuthError(loginErrorEl, 'Invalid username or password');
+            return;
+          }
+
+          const accounts = loadBloodCircuitAccounts();
+          const usernameLower = username.toLowerCase();
+          const match = accounts.find((a) => a && typeof a.username === 'string' && a.username.toLowerCase() === usernameLower);
+          if (!match) {
+            setAuthError(loginErrorEl, 'Invalid username or password');
+            return;
+          }
+
+          const checkHash = await hashPassword(password, match.salt || '');
+          const valid = (match.hash && checkHash === match.hash) || (!match.hash && match.password === password);
+          if (!valid) {
+            setAuthError(loginErrorEl, 'Invalid username or password');
+            return;
+          }
+
+          saveBloodCircuitSession({ username: match.username, isGuest: false, loggedInAt: Date.now() });
+          appState.mode = 'MENU';
+          showScreen('menu');
+          showAuthToast(`Welcome back, ${match.username}!`);
+        });
+      }
+
+      // Restore saved session immediately on load
+      currentSession = loadBloodCircuitSession();
+      refreshAccountUI();
 
       const cameraModeBtn = document.getElementById('cameraModeBtn');
       const fullscreenBtn = document.getElementById('fullscreenBtn');
@@ -4359,6 +5040,20 @@
               e.preventDefault();
               godModePasswordInput.blur();
               returnFromSettings();
+            }
+            return;
+          }
+          if (
+            e.target === registerUsernameInput ||
+            e.target === registerPasswordInput ||
+            e.target === registerConfirmInput ||
+            e.target === loginUsernameInput ||
+            e.target === loginPasswordInput
+          ) {
+            if (e.code === 'Escape') {
+              e.preventDefault();
+              e.target.blur();
+              returnFromAuthToMenu();
             }
             return;
           }
@@ -12478,7 +13173,7 @@
           r3d.render({
             arenaId: appState.arenaId,
             timeSec,
-            isMenu: appState.mode === 'MENU' || appState.mode === 'CAREER' || appState.mode === 'CONTROLS' || appState.mode === 'SETTINGS' || appState.mode === 'BRACKET',
+            isMenu: appState.mode === 'MENU' || appState.mode === 'REGISTER' || appState.mode === 'LOGIN' || appState.mode === 'CAREER' || appState.mode === 'CONTROLS' || appState.mode === 'SETTINGS' || appState.mode === 'BRACKET',
             isSelect,
             showLiveDuel,
             koActive: showLiveDuel && matchState.phase === 'ROUND_OVER',
@@ -12856,6 +13551,8 @@
             returnFromSettings();
           } else if (appState.mode === 'CAREER') {
             closeCareerScreen();
+          } else if (appState.mode === 'REGISTER' || appState.mode === 'LOGIN') {
+            returnFromAuthToMenu();
           }
           return;
         }
