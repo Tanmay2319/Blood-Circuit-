@@ -175,9 +175,7 @@
     body[data-screen="select"] .utility-bar,
     body[data-screen="controls"] .utility-bar,
     body[data-screen="settings"] .utility-bar,
-    body[data-screen="career"] .utility-bar,
-    body[data-screen="login"] .utility-bar,
-    body[data-screen="register"] .utility-bar {
+    body[data-screen="career"] .utility-bar {
       display: none;
     }
 
@@ -2519,294 +2517,104 @@
     #settingsScreen .settings-row { padding: 8px 14px; }
     #settingsScreen .god-card { padding: 12px 16px; }
 
-    /* Local Account System (Blood Circuit dark underground aesthetic) */
-    .menu-account-bar {
+    /* Automatic Progress Save Indicator */
+    .autosave-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+      margin-top: 8px;
       pointer-events: auto;
     }
 
-    .account-btn {
-      background: linear-gradient(180deg, rgba(24, 16, 22, 0.94), rgba(11, 8, 12, 0.96));
-      color: #f4f4f5;
-      border: 1px solid #3f3f4e;
-      padding: 7px 15px;
-      font-family: var(--font-display);
-      font-size: 16px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
-    }
-
-    .account-btn:hover {
-      border-color: #ef4444;
-      color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 0 16px rgba(220, 38, 38, 0.28), 0 6px 14px rgba(0, 0, 0, 0.6);
-    }
-
-    .account-btn.primary {
-      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
-      border-color: #f87171;
-      color: #ffffff;
-    }
-
-    .account-btn.primary:hover {
-      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
-      border-color: #fecaca;
-    }
-
-    .account-btn.guest {
-      border-color: #52525b;
-      color: #d4d4d8;
-    }
-
-    .account-btn.guest:hover {
-      border-color: #f59e0b;
-      color: #fef3c7;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.24), 0 6px 14px rgba(0, 0, 0, 0.6);
-    }
-
-    .account-btn.logout {
-      border-color: rgba(239, 68, 68, 0.6);
-      color: #fca5a5;
-      padding: 6px 14px;
-      font-size: 14px;
-    }
-
-    .account-btn.logout:hover {
-      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
-      border-color: #ef4444;
-      color: #ffffff;
-    }
-
-    .account-welcome-badge {
+    .autosave-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: linear-gradient(180deg, rgba(22, 12, 16, 0.94), rgba(10, 8, 11, 0.96));
-      border: 1px solid rgba(239, 68, 68, 0.58);
-      box-shadow: 0 0 18px rgba(220, 38, 38, 0.22);
+      gap: 7px;
+      padding: 4px 12px;
+      background: linear-gradient(180deg, rgba(16, 20, 18, 0.88), rgba(9, 11, 10, 0.94));
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.12);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #fef2f2;
+      color: #bbf7d0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
-    .account-welcome-badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
+    .autosave-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
+    .autosave-badge.saving {
+      border-color: #4ade80;
+      color: #ecfdf5;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.35);
+    }
+
+    .autosave-badge.saving .autosave-dot {
+      animation: autoSavePulse 0.65s ease;
+    }
+
+    .autosave-badge.error {
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.2);
+    }
+
+    .autosave-badge.error .autosave-dot {
       background: #ef4444;
-      transform: rotate(45deg);
       box-shadow: 0 0 8px #ef4444;
     }
 
-    .account-welcome-badge.guest-mode {
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #fef3c7;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.16);
+    @keyframes autoSavePulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
-    .account-welcome-badge.guest-mode::before {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
-    }
-
-    .auth-panel {
-      width: min(460px, 92vw);
-      background: linear-gradient(180deg, #141118 0%, #09080c 100%);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 36px rgba(220, 38, 38, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      padding: 28px 30px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      position: relative;
-    }
-
-    .auth-panel::before {
-      content: "";
+    .autosave-toast {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #ef4444, #ff6a00, #ef4444, transparent);
-    }
-
-    .auth-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #f87171;
-      margin-bottom: -10px;
-    }
-
-    .auth-title {
-      font-family: var(--font-display);
-      font-size: 36px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
-      margin: 0;
-    }
-
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .auth-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .auth-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #d4d4d8;
-    }
-
-    .auth-input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 11px 13px;
-      background: #0d0b11;
-      border: 1px solid #353242;
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
-    }
-
-    .auth-input::placeholder {
-      color: #52525b;
-    }
-
-    .auth-input:focus {
-      background: #141019;
-      border-color: #ef4444;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 0 14px rgba(220, 38, 38, 0.18);
-    }
-
-    .auth-hint {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: #71717a;
-      letter-spacing: 0.04em;
-    }
-
-    .auth-error {
-      display: none;
-      padding: 9px 12px;
-      background: rgba(127, 29, 29, 0.35);
-      border: 1px solid rgba(239, 68, 68, 0.72);
-      color: #fecaca;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .auth-error.visible {
-      display: block;
-    }
-
-    .auth-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 4px;
-    }
-
-    .auth-actions .btn-primary {
-      width: 100%;
-      padding: 12px 24px;
-      font-size: 22px;
-    }
-
-    .auth-actions .btn-secondary {
-      width: 100%;
-      padding: 10px 20px;
-      font-size: 16px;
-    }
-
-    .auth-toast {
-      position: absolute;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
+      bottom: 14px;
+      right: 16px;
       z-index: 60;
-      padding: 9px 18px;
-      background: linear-gradient(180deg, rgba(20, 34, 24, 0.96), rgba(10, 18, 13, 0.98));
-      border: 1px solid #22c55e;
-      color: #dcfce7;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(34, 197, 94, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .auth-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .fight-user-badge {
-      display: none;
-      position: absolute;
-      bottom: 12px;
-      left: 16px;
-      z-index: 28;
-      padding: 4px 10px;
-      background: rgba(10, 9, 14, 0.84);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #e4e4e7;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-
-    .fight-user-badge.guest {
-      border-color: rgba(245, 158, 11, 0.5);
-      color: #fde68a;
-    }
-
-    body[data-state="playing"] .fight-user-badge.active {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      padding: 6px 12px;
+      background: linear-gradient(180deg, rgba(16, 28, 20, 0.94), rgba(9, 15, 11, 0.96));
+      border: 1px solid rgba(34, 197, 94, 0.72);
+      color: #dcfce7;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 16px rgba(34, 197, 94, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
-    body[data-training="1"] .fight-user-badge {
-      bottom: 54px;
+    .autosave-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .autosave-toast::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
     }
   </style>
 </head>
@@ -2823,8 +2631,7 @@
         <button id="pauseTopBtn" class="icon-btn" type="button" style="display:none;">Menu [Esc]</button>
       </div>
 
-      <div id="authToast" class="auth-toast" role="status" aria-live="polite"></div>
-      <div id="fightUserBadge" class="fight-user-badge"></div>
+      <div id="autoSaveToast" class="autosave-toast" role="status" aria-live="polite">Progress Saved</div>
 
       <!-- MAIN MENU -->
       <section id="menuScreen" class="screen-overlay transparent-bg active">
@@ -2885,12 +2692,11 @@
               </div>
               <span id="menuStreakBadge" class="streak-pill" style="display:none;">STREAK: 0</span>
             </div>
-            <div id="menuAccountBar" class="menu-account-bar" aria-label="Account Controls">
-              <span id="menuWelcomeBadge" class="account-welcome-badge" style="display:none;"></span>
-              <button id="menuCreateAccountBtn" class="account-btn primary" type="button">Create Account</button>
-              <button id="menuLoginBtn" class="account-btn" type="button">Login</button>
-              <button id="menuGuestBtn" class="account-btn guest" type="button">Play as Guest</button>
-              <button id="menuLogoutBtn" class="account-btn logout" type="button" style="display:none;">Logout</button>
+            <div class="autosave-bar">
+              <div id="autoSaveStatus" class="autosave-badge" aria-live="polite">
+                <span class="autosave-dot" aria-hidden="true"></span>
+                <span id="autoSaveStatusText">Auto-Save On</span>
+              </div>
             </div>
           </div>
 
@@ -2949,56 +2755,6 @@
               <span>A/D Move · W×2 Double Jump · S+G Launcher · Shift Dash · F+G Throw · R Special · C Stun Cancel · Q/E Tag/Assist</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- CREATE ACCOUNT SCREEN -->
-      <section id="registerScreen" class="screen-overlay">
-        <div class="auth-panel">
-          <div class="auth-kicker">Blood Circuit // Local Fighter Account</div>
-          <h2 class="auth-title">Create Account</h2>
-          <form id="registerForm" class="auth-form" novalidate>
-            <div class="auth-field">
-              <label class="auth-label" for="registerUsernameInput">Username</label>
-              <input id="registerUsernameInput" class="auth-input" type="text" autocomplete="username" maxlength="20" placeholder="Enter username (min 3 chars)" />
-            </div>
-            <div class="auth-field">
-              <label class="auth-label" for="registerPasswordInput">Password</label>
-              <input id="registerPasswordInput" class="auth-input" type="password" autocomplete="new-password" placeholder="Enter password (min 4 chars)" />
-            </div>
-            <div class="auth-field">
-              <label class="auth-label" for="registerConfirmInput">Confirm Password</label>
-              <input id="registerConfirmInput" class="auth-input" type="password" autocomplete="new-password" placeholder="Re-enter password" />
-            </div>
-            <div id="registerError" class="auth-error" role="alert"></div>
-            <div class="auth-actions">
-              <button id="registerSubmitBtn" class="btn-primary" type="submit">Create Account</button>
-              <button id="registerBackBtn" class="btn-secondary" type="button">Back to Menu</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- LOGIN SCREEN -->
-      <section id="loginScreen" class="screen-overlay">
-        <div class="auth-panel">
-          <div class="auth-kicker">Blood Circuit // Local Fighter Access</div>
-          <h2 class="auth-title">Login</h2>
-          <form id="loginForm" class="auth-form" novalidate>
-            <div class="auth-field">
-              <label class="auth-label" for="loginUsernameInput">Username</label>
-              <input id="loginUsernameInput" class="auth-input" type="text" autocomplete="username" maxlength="20" placeholder="Enter username" />
-            </div>
-            <div class="auth-field">
-              <label class="auth-label" for="loginPasswordInput">Password</label>
-              <input id="loginPasswordInput" class="auth-input" type="password" autocomplete="current-password" placeholder="Enter password" />
-            </div>
-            <div id="loginError" class="auth-error" role="alert"></div>
-            <div class="auth-actions">
-              <button id="loginSubmitBtn" class="btn-primary" type="submit">Login</button>
-              <button id="loginBackBtn" class="btn-secondary" type="button">Back to Menu</button>
-            </div>
-          </form>
         </div>
       </section>
 
@@ -4396,8 +4152,6 @@
 
       const screens = {
         menu: document.getElementById('menuScreen'),
-        register: document.getElementById('registerScreen'),
-        login: document.getElementById('loginScreen'),
         controls: document.getElementById('controlsScreen'),
         settings: document.getElementById('settingsScreen'),
         select: document.getElementById('selectScreen'),
@@ -4407,331 +4161,125 @@
       };
 
       // =========================================================================
-      // LOCAL ACCOUNT SYSTEM (Pure localStorage + native Web Crypto SHA-256)
+      // AUTOMATIC PROGRESS SAVE SYSTEM (Pure localStorage)
       // =========================================================================
-      const BC_ACCOUNTS_KEY = 'bloodCircuitAccounts';
-      const BC_CURRENT_USER_KEY = 'bloodCircuitCurrentUser';
+      const AUTO_SAVE_KEY = 'bloodCircuitAutoSave';
+      const autoSaveStatusEl = document.getElementById('autoSaveStatus');
+      const autoSaveStatusTextEl = document.getElementById('autoSaveStatusText');
+      const autoSaveToastEl = document.getElementById('autoSaveToast');
+      let autoSaveToastTimer = null;
+      let autoSavePulseTimer = null;
+      let lastSavedTimestamp = 0;
 
-      const menuWelcomeBadge = document.getElementById('menuWelcomeBadge');
-      const menuCreateAccountBtn = document.getElementById('menuCreateAccountBtn');
-      const menuLoginBtn = document.getElementById('menuLoginBtn');
-      const menuGuestBtn = document.getElementById('menuGuestBtn');
-      const menuLogoutBtn = document.getElementById('menuLogoutBtn');
-      const authToastEl = document.getElementById('authToast');
-      const fightUserBadge = document.getElementById('fightUserBadge');
-
-      const registerForm = document.getElementById('registerForm');
-      const registerUsernameInput = document.getElementById('registerUsernameInput');
-      const registerPasswordInput = document.getElementById('registerPasswordInput');
-      const registerConfirmInput = document.getElementById('registerConfirmInput');
-      const registerErrorEl = document.getElementById('registerError');
-      const registerBackBtn = document.getElementById('registerBackBtn');
-
-      const loginForm = document.getElementById('loginForm');
-      const loginUsernameInput = document.getElementById('loginUsernameInput');
-      const loginPasswordInput = document.getElementById('loginPasswordInput');
-      const loginErrorEl = document.getElementById('loginError');
-      const loginBackBtn = document.getElementById('loginBackBtn');
-
-      let authToastTimer = null;
-      let currentSession = null;
-
-      function loadBloodCircuitAccounts() {
+      function readAutoSaveSnapshot() {
         try {
-          const raw = localStorage.getItem(BC_ACCOUNTS_KEY);
-          if (!raw) return [];
+          const raw = localStorage.getItem(AUTO_SAVE_KEY);
+          if (!raw) return null;
           const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
+          return parsed && typeof parsed === 'object' ? parsed : null;
         } catch {
-          return [];
+          return null;
         }
       }
 
-      function saveBloodCircuitAccounts(list) {
+      function formatSavedTimeLabel(ts) {
+        if (!ts || !Number.isFinite(ts)) return 'Auto-Save On';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 15) return 'Progress Saved · Just Now';
+        if (diffSec < 60) return `Auto-Save On · ${diffSec}s Ago`;
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `Auto-Save On · ${diffMin}m Ago`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `Auto-Save On · ${diffHr}h Ago`;
+        return 'Auto-Save On · Saved';
+      }
+
+      function refreshAutoSaveBadge() {
+        if (!autoSaveStatusTextEl) return;
+        autoSaveStatusTextEl.textContent = formatSavedTimeLabel(lastSavedTimestamp);
+      }
+
+      function showAutoSaveToast(label) {
+        if (!autoSaveToastEl) return;
+        autoSaveToastEl.textContent = label || 'Progress Saved';
+        autoSaveToastEl.classList.add('show');
+        if (autoSaveToastTimer) clearTimeout(autoSaveToastTimer);
+        autoSaveToastTimer = setTimeout(() => {
+          autoSaveToastEl.classList.remove('show');
+          autoSaveToastTimer = null;
+        }, 2000);
+      }
+
+      function saveAllProgress(reason, opts) {
+        if (typeof appState === 'undefined' || !appState) return false;
+        const showToast = Boolean(opts && opts.toast);
+        const toastLabel = (opts && opts.label) ? opts.label : 'Progress Saved';
+        const now = Date.now();
+        const snapshot = {
+          version: 1,
+          savedAt: now,
+          reason: reason || 'auto',
+          coins: appState.coins,
+          unlockedFighters: Array.from(appState.unlockedFighters || []),
+          winStreak: appState.winStreak,
+          bestStreak: appState.bestStreak,
+          career: appState.career,
+          cosmetics: appState.cosmetics,
+          daily: appState.daily,
+          clearedTrials: Array.from(appState.clearedTrials || []),
+          p1PickIdx: appState.p1PickIdx,
+          p2PickIdx: appState.p2PickIdx,
+          p1TagTeam: Array.isArray(appState.p1TagTeam) ? appState.p1TagTeam.slice(0, 3) : [0, 2, 3],
+          p2TagTeam: Array.isArray(appState.p2TagTeam) ? appState.p2TagTeam.slice(0, 3) : [1, 2, 3],
+          arcadeStageIdx: appState.arcadeStageIdx || 0,
+          survivalWave: appState.survivalWave || 1,
+          gameMode: appState.gameMode,
+          arenaId: appState.arenaId,
+          vsMode: appState.vsMode,
+          aiDifficulty: appState.aiDifficulty,
+          unlimitedRounds: Boolean(appState.unlimitedRounds),
+          unlimitedTime: Boolean(appState.unlimitedTime),
+          modifiers: appState.modifiers,
+          p1Skin: appState.p1Skin,
+          p2Skin: appState.p2Skin,
+          p1Name: appState.p1Name,
+          p2Name: appState.p2Name,
+          announcerEnabled: Boolean(appState.announcerEnabled),
+          musicMuted: Boolean(appState.musicMuted),
+          musicVolume: appState.musicVolume,
+          showHitboxesDefault: Boolean(appState.showHitboxesDefault),
+          controlPreset: appState.controlPreset,
+          controls: appState.controls
+        };
         try {
-          localStorage.setItem(BC_ACCOUNTS_KEY, JSON.stringify(list));
+          localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(snapshot));
+          lastSavedTimestamp = now;
+          if (autoSaveStatusEl) {
+            autoSaveStatusEl.classList.remove('error');
+            autoSaveStatusEl.classList.add('saving');
+            if (autoSavePulseTimer) clearTimeout(autoSavePulseTimer);
+            autoSavePulseTimer = setTimeout(() => {
+              autoSaveStatusEl.classList.remove('saving');
+              autoSavePulseTimer = null;
+            }, 700);
+          }
+          refreshAutoSaveBadge();
+          if (showToast) showAutoSaveToast(toastLabel);
           return true;
         } catch {
+          if (autoSaveStatusEl) autoSaveStatusEl.classList.add('error');
+          if (autoSaveStatusTextEl) autoSaveStatusTextEl.textContent = 'Auto-Save Unavailable';
           return false;
         }
       }
 
-      function loadBloodCircuitSession() {
-        try {
-          const raw = localStorage.getItem(BC_CURRENT_USER_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.isGuest === true) {
-            return { isGuest: true, username: '' };
-          }
-          if (parsed && typeof parsed.username === 'string' && parsed.username.trim().length > 0) {
-            return { isGuest: false, username: parsed.username.trim(), loggedInAt: parsed.loggedInAt || Date.now() };
-          }
-          return null;
-        } catch {
-          return null;
-        }
+      const initialAutoSave = readAutoSaveSnapshot();
+      if (initialAutoSave && Number.isFinite(initialAutoSave.savedAt)) {
+        lastSavedTimestamp = initialAutoSave.savedAt;
       }
+      refreshAutoSaveBadge();
+      setInterval(refreshAutoSaveBadge, 30000);
 
-      function saveBloodCircuitSession(session) {
-        currentSession = session;
-        try {
-          if (!session) {
-            localStorage.removeItem(BC_CURRENT_USER_KEY);
-          } else {
-            localStorage.setItem(BC_CURRENT_USER_KEY, JSON.stringify(session));
-          }
-        } catch {
-          // Ignore storage quota errors gracefully
-        }
-        refreshAccountUI();
-      }
-
-      function generateSalt() {
-        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-          const bytes = new Uint8Array(12);
-          window.crypto.getRandomValues(bytes);
-          return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-        }
-        return `${Date.now().toString(16)}${Math.random().toString(16).slice(2, 10)}`;
-      }
-
-      async function hashPassword(password, salt) {
-        const input = `${salt}:${password}`;
-        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-          try {
-            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-            return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
-          } catch {
-            // Fall through to deterministic local hash
-          }
-        }
-        let h1 = 0xdeadbeef ^ input.length;
-        let h2 = 0x41c6ce57 ^ input.length;
-        for (let i = 0; i < input.length; i++) {
-          const ch = input.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 2654435761);
-          h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
-      }
-
-      function showAuthToast(message) {
-        if (!authToastEl) return;
-        authToastEl.textContent = message;
-        authToastEl.classList.add('show');
-        if (authToastTimer) clearTimeout(authToastTimer);
-        authToastTimer = setTimeout(() => {
-          authToastEl.classList.remove('show');
-          authToastTimer = null;
-        }, 3200);
-      }
-
-      function setAuthError(el, message) {
-        if (!el) return;
-        if (message) {
-          el.textContent = message;
-          el.classList.add('visible');
-        } else {
-          el.textContent = '';
-          el.classList.remove('visible');
-        }
-      }
-
-      function refreshAccountUI() {
-        const loggedIn = Boolean(currentSession && !currentSession.isGuest && currentSession.username);
-        const isGuest = Boolean(currentSession && currentSession.isGuest);
-
-        if (menuCreateAccountBtn) menuCreateAccountBtn.style.display = loggedIn ? 'none' : 'inline-block';
-        if (menuLoginBtn) menuLoginBtn.style.display = loggedIn ? 'none' : 'inline-block';
-        if (menuGuestBtn) menuGuestBtn.style.display = (loggedIn || isGuest) ? 'none' : 'inline-block';
-        if (menuLogoutBtn) menuLogoutBtn.style.display = loggedIn ? 'inline-block' : 'none';
-
-        if (menuWelcomeBadge) {
-          if (loggedIn) {
-            menuWelcomeBadge.style.display = 'inline-flex';
-            menuWelcomeBadge.classList.remove('guest-mode');
-            menuWelcomeBadge.textContent = `Welcome, ${currentSession.username}`;
-          } else if (isGuest) {
-            menuWelcomeBadge.style.display = 'inline-flex';
-            menuWelcomeBadge.classList.add('guest-mode');
-            menuWelcomeBadge.textContent = 'Playing as Guest';
-          } else {
-            menuWelcomeBadge.style.display = 'none';
-            menuWelcomeBadge.textContent = '';
-          }
-        }
-
-        if (fightUserBadge) {
-          if (loggedIn) {
-            fightUserBadge.classList.add('active');
-            fightUserBadge.classList.remove('guest');
-            fightUserBadge.textContent = currentSession.username;
-          } else if (isGuest) {
-            fightUserBadge.classList.add('active', 'guest');
-            fightUserBadge.textContent = 'Playing as Guest';
-          } else {
-            fightUserBadge.classList.remove('active', 'guest');
-            fightUserBadge.textContent = '';
-          }
-        }
-      }
-
-      function openRegisterScreen() {
-        setAuthError(registerErrorEl, '');
-        if (registerUsernameInput) registerUsernameInput.value = '';
-        if (registerPasswordInput) registerPasswordInput.value = '';
-        if (registerConfirmInput) registerConfirmInput.value = '';
-        appState.mode = 'REGISTER';
-        showScreen('register');
-        setTimeout(() => { if (registerUsernameInput) registerUsernameInput.focus(); }, 40);
-      }
-
-      function openLoginScreen() {
-        setAuthError(loginErrorEl, '');
-        if (loginUsernameInput) loginUsernameInput.value = '';
-        if (loginPasswordInput) loginPasswordInput.value = '';
-        appState.mode = 'LOGIN';
-        showScreen('login');
-        setTimeout(() => { if (loginUsernameInput) loginUsernameInput.focus(); }, 40);
-      }
-
-      function returnFromAuthToMenu() {
-        setAuthError(registerErrorEl, '');
-        setAuthError(loginErrorEl, '');
-        appState.mode = 'MENU';
-        showScreen('menu');
-      }
-
-      if (menuCreateAccountBtn) {
-        menuCreateAccountBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          openRegisterScreen();
-        });
-      }
-      if (menuLoginBtn) {
-        menuLoginBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          openLoginScreen();
-        });
-      }
-      if (menuGuestBtn) {
-        menuGuestBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          saveBloodCircuitSession({ isGuest: true, loggedInAt: Date.now() });
-          showAuthToast('Playing as Guest');
-        });
-      }
-      if (menuLogoutBtn) {
-        menuLogoutBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          saveBloodCircuitSession(null);
-          appState.mode = 'MENU';
-          showScreen('menu');
-          showAuthToast('Logged out');
-        });
-      }
-      if (registerBackBtn) {
-        registerBackBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          returnFromAuthToMenu();
-        });
-      }
-      if (loginBackBtn) {
-        loginBackBtn.addEventListener('click', () => {
-          sound.ensure();
-          sound.hitLight();
-          returnFromAuthToMenu();
-        });
-      }
-
-      if (registerForm) {
-        registerForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          setAuthError(registerErrorEl, '');
-          const username = registerUsernameInput ? registerUsernameInput.value.trim() : '';
-          const password = registerPasswordInput ? registerPasswordInput.value : '';
-          const confirm = registerConfirmInput ? registerConfirmInput.value : '';
-
-          if (username.length < 3) {
-            setAuthError(registerErrorEl, 'Username must be at least 3 characters.');
-            return;
-          }
-          if (password.length < 4) {
-            setAuthError(registerErrorEl, 'Password must be at least 4 characters.');
-            return;
-          }
-          if (password !== confirm) {
-            setAuthError(registerErrorEl, 'Password and Confirm Password must match.');
-            return;
-          }
-
-          const accounts = loadBloodCircuitAccounts();
-          const usernameLower = username.toLowerCase();
-          if (accounts.some((a) => a && typeof a.username === 'string' && a.username.toLowerCase() === usernameLower)) {
-            setAuthError(registerErrorEl, 'Username is already taken. Choose another one.');
-            return;
-          }
-
-          const salt = generateSalt();
-          const hash = await hashPassword(password, salt);
-          accounts.push({ username, usernameLower, salt, hash, createdAt: Date.now() });
-          if (!saveBloodCircuitAccounts(accounts)) {
-            setAuthError(registerErrorEl, 'Unable to save account in local storage.');
-            return;
-          }
-
-          saveBloodCircuitSession({ username, isGuest: false, loggedInAt: Date.now() });
-          appState.mode = 'MENU';
-          showScreen('menu');
-          showAuthToast(`Account created · Welcome, ${username}!`);
-        });
-      }
-
-      if (loginForm) {
-        loginForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          setAuthError(loginErrorEl, '');
-          const username = loginUsernameInput ? loginUsernameInput.value.trim() : '';
-          const password = loginPasswordInput ? loginPasswordInput.value : '';
-
-          if (!username || !password) {
-            setAuthError(loginErrorEl, 'Invalid username or password');
-            return;
-          }
-
-          const accounts = loadBloodCircuitAccounts();
-          const usernameLower = username.toLowerCase();
-          const match = accounts.find((a) => a && typeof a.username === 'string' && a.username.toLowerCase() === usernameLower);
-          if (!match) {
-            setAuthError(loginErrorEl, 'Invalid username or password');
-            return;
-          }
-
-          const checkHash = await hashPassword(password, match.salt || '');
-          const valid = (match.hash && checkHash === match.hash) || (!match.hash && match.password === password);
-          if (!valid) {
-            setAuthError(loginErrorEl, 'Invalid username or password');
-            return;
-          }
-
-          saveBloodCircuitSession({ username: match.username, isGuest: false, loggedInAt: Date.now() });
-          appState.mode = 'MENU';
-          showScreen('menu');
-          showAuthToast(`Welcome back, ${match.username}!`);
-        });
-      }
-
-      // Restore saved session immediately on load
-      currentSession = loadBloodCircuitSession();
-      refreshAccountUI();
 
       const cameraModeBtn = document.getElementById('cameraModeBtn');
       const fullscreenBtn = document.getElementById('fullscreenBtn');
@@ -4935,9 +4483,21 @@
         }
       }
 
+      let autoSaveDebounceTimer = null;
+      function scheduleAutoSave(reason) {
+        if (autoSaveDebounceTimer) clearTimeout(autoSaveDebounceTimer);
+        autoSaveDebounceTimer = setTimeout(() => {
+          autoSaveDebounceTimer = null;
+          if (typeof saveAllProgress === 'function' && typeof appState !== 'undefined' && appState) {
+            saveAllProgress(reason || 'auto');
+          }
+        }, 40);
+      }
+
       function safeWriteStorage(key, val) {
         try {
           localStorage.setItem(key, val);
+          scheduleAutoSave(key);
         } catch {}
       }
 
@@ -5043,20 +4603,7 @@
             }
             return;
           }
-          if (
-            e.target === registerUsernameInput ||
-            e.target === registerPasswordInput ||
-            e.target === registerConfirmInput ||
-            e.target === loginUsernameInput ||
-            e.target === loginPasswordInput
-          ) {
-            if (e.code === 'Escape') {
-              e.preventDefault();
-              e.target.blur();
-              returnFromAuthToMenu();
-            }
-            return;
-          }
+
           if (e.code === 'Enter' || e.code === 'Escape') {
             e.preventDefault();
             e.target.blur();
@@ -5137,8 +4684,12 @@
         if (document.hidden) {
           keysDown.clear();
           keysJustPressed.clear();
+          saveAllProgress('visibility');
         }
       });
+
+      window.addEventListener('pagehide', () => saveAllProgress('pagehide'));
+      window.addEventListener('beforeunload', () => saveAllProgress('beforeunload'));
 
       // =========================================================================
       // GAME & UI STATE
@@ -5338,6 +4889,64 @@
         rebinding: null,
         bgTime: 0
       };
+      // Restore saved selections/run progress from unified auto-save snapshot
+      if (initialAutoSave) {
+        if (Number.isInteger(initialAutoSave.p1PickIdx) && initialAutoSave.p1PickIdx >= 0 && initialAutoSave.p1PickIdx < FIGHTERS.length) {
+          const id = FIGHTERS[initialAutoSave.p1PickIdx].id;
+          if (appState.godMode || appState.unlockedFighters.has(id)) appState.p1PickIdx = initialAutoSave.p1PickIdx;
+        }
+        if (Number.isInteger(initialAutoSave.p2PickIdx) && initialAutoSave.p2PickIdx >= 0 && initialAutoSave.p2PickIdx < FIGHTERS.length) {
+          const id = FIGHTERS[initialAutoSave.p2PickIdx].id;
+          if (appState.godMode || appState.unlockedFighters.has(id)) appState.p2PickIdx = initialAutoSave.p2PickIdx;
+        }
+        if (Array.isArray(initialAutoSave.p1TagTeam) && initialAutoSave.p1TagTeam.length === 3) {
+          appState.p1TagTeam = initialAutoSave.p1TagTeam.map((idx) => (Number.isInteger(idx) && idx >= 0 && idx < FIGHTERS.length && (appState.godMode || appState.unlockedFighters.has(FIGHTERS[idx].id))) ? idx : 0);
+        }
+        if (Array.isArray(initialAutoSave.p2TagTeam) && initialAutoSave.p2TagTeam.length === 3) {
+          appState.p2TagTeam = initialAutoSave.p2TagTeam.map((idx) => (Number.isInteger(idx) && idx >= 0 && idx < FIGHTERS.length && (appState.godMode || appState.unlockedFighters.has(FIGHTERS[idx].id))) ? idx : 1);
+        }
+        if (Number.isInteger(initialAutoSave.arcadeStageIdx) && initialAutoSave.arcadeStageIdx >= 0 && initialAutoSave.arcadeStageIdx <= 5) {
+          appState.arcadeStageIdx = initialAutoSave.arcadeStageIdx;
+        }
+        if (Number.isInteger(initialAutoSave.survivalWave) && initialAutoSave.survivalWave >= 1) {
+          appState.survivalWave = initialAutoSave.survivalWave;
+        }
+        // Recover missing individual localStorage keys if snapshot has newer/present data
+        if (!safeReadStorage('bc_coins', '') && Number.isFinite(initialAutoSave.coins) && initialAutoSave.coins > appState.coins) {
+          appState.coins = Math.floor(initialAutoSave.coins);
+        }
+        if (Array.isArray(initialAutoSave.unlockedFighters)) {
+          initialAutoSave.unlockedFighters.forEach((id) => {
+            if (FIGHTERS.some((f) => f.id === id)) appState.unlockedFighters.add(id);
+          });
+        }
+        if (!safeReadStorage('bc_career_v1', '') && initialAutoSave.career && initialAutoSave.career.totals) {
+          appState.career = {
+            totals: { ...appState.career.totals, ...initialAutoSave.career.totals },
+            trophies: initialAutoSave.career.trophies && typeof initialAutoSave.career.trophies === 'object' ? initialAutoSave.career.trophies : {},
+            matchHistory: Array.isArray(initialAutoSave.career.matchHistory) ? initialAutoSave.career.matchHistory : [],
+            fighterStats: initialAutoSave.career.fighterStats && typeof initialAutoSave.career.fighterStats === 'object' ? initialAutoSave.career.fighterStats : {}
+          };
+        }
+        if (!safeReadStorage('bc_best_streak', '') && Number.isFinite(initialAutoSave.bestStreak) && initialAutoSave.bestStreak > appState.bestStreak) {
+          appState.bestStreak = Math.floor(initialAutoSave.bestStreak);
+        }
+        if (!safeReadStorage('bc_win_streak', '') && Number.isFinite(initialAutoSave.winStreak) && initialAutoSave.winStreak > 0) {
+          appState.winStreak = Math.floor(initialAutoSave.winStreak);
+        }
+        if (!safeReadStorage('bc_trials_v1', '') && Array.isArray(initialAutoSave.clearedTrials)) {
+          initialAutoSave.clearedTrials.forEach((tid) => appState.clearedTrials.add(tid));
+        }
+        if (!safeReadStorage('bc_cosmetics_v1', '') && initialAutoSave.cosmetics && typeof initialAutoSave.cosmetics === 'object') {
+          appState.cosmetics = {
+            ownedAuras: Array.isArray(initialAutoSave.cosmetics.ownedAuras) ? Array.from(new Set(['none', ...initialAutoSave.cosmetics.ownedAuras])) : ['none'],
+            equippedAura: typeof initialAutoSave.cosmetics.equippedAura === 'string' ? initialAutoSave.cosmetics.equippedAura : 'none',
+            ownedKoVfx: Array.isArray(initialAutoSave.cosmetics.ownedKoVfx) ? Array.from(new Set(['classic', ...initialAutoSave.cosmetics.ownedKoVfx])) : ['classic'],
+            equippedKoVfx: typeof initialAutoSave.cosmetics.equippedKoVfx === 'string' ? initialAutoSave.cosmetics.equippedKoVfx : 'classic'
+          };
+        }
+      }
+
       announcer.enabled = appState.announcerEnabled;
       function syncMusicPrefs() {
         if (window.ASTRA_MUSIC) {
@@ -5345,9 +4954,18 @@
           window.ASTRA_MUSIC.setVolume(appState.musicVolume);
         }
       }
-      function saveCosmetics() { safeWriteStorage('bc_cosmetics_v1', JSON.stringify(appState.cosmetics)); }
-      function saveDailyState() { safeWriteStorage('bc_daily_v1', JSON.stringify(appState.daily)); }
-      function saveClearedTrials() { safeWriteStorage('bc_trials_v1', JSON.stringify(Array.from(appState.clearedTrials))); }
+      function saveCosmetics() {
+        safeWriteStorage('bc_cosmetics_v1', JSON.stringify(appState.cosmetics));
+        saveAllProgress('cosmetics', { toast: true, label: 'Armory Saved' });
+      }
+      function saveDailyState() {
+        safeWriteStorage('bc_daily_v1', JSON.stringify(appState.daily));
+        saveAllProgress('daily');
+      }
+      function saveClearedTrials() {
+        safeWriteStorage('bc_trials_v1', JSON.stringify(Array.from(appState.clearedTrials)));
+        saveAllProgress('trials', { toast: true, label: 'Trial Progress Saved' });
+      }
       function bumpDailyProgress(metric, delta = 1) {
         if (!window.ASTRA_MATH || !window.ASTRA_MATH.getDailyBountyKey) return;
         const today = window.ASTRA_MATH.getDailyBountyKey(new Date());
@@ -5367,9 +4985,10 @@
         return appState.godMode || appState.unlockedFighters.has(fighterId);
       }
 
-      function saveEconomy() {
+      function saveEconomy(opts) {
         safeWriteStorage('bc_coins', String(appState.coins));
         safeWriteStorage('bc_unlocked_fighters', JSON.stringify(Array.from(appState.unlockedFighters)));
+        saveAllProgress('economy', opts);
       }
 
       function updateCoinDisplays() {
@@ -5412,7 +5031,7 @@
         }
         appState.coins -= f.price;
         appState.unlockedFighters.add(f.id);
-        saveEconomy();
+        saveEconomy({ toast: true, label: `${f.name} Unlock Saved` });
         sound.unlockFighter();
         showSelectAlert(`${f.name} UNLOCKED! (-${f.price} COINS)`);
         return true;
@@ -5664,6 +5283,7 @@
               appState.p2Locked = true;
             }
             hoverPreviewIdx = null;
+            saveAllProgress('select');
             refreshSelectUI();
           });
 
@@ -10306,6 +9926,9 @@
           updateCoinDisplays();
           sound.coinEarn();
         }
+        if (mode !== 'training') {
+          saveAllProgress('match_complete', { toast: true, label: 'Progress Auto-Saved' });
+        }
 
         if (resultTrophiesBanner) {
           if (unlockedTrophies.length > 0) {
@@ -13173,7 +12796,7 @@
           r3d.render({
             arenaId: appState.arenaId,
             timeSec,
-            isMenu: appState.mode === 'MENU' || appState.mode === 'REGISTER' || appState.mode === 'LOGIN' || appState.mode === 'CAREER' || appState.mode === 'CONTROLS' || appState.mode === 'SETTINGS' || appState.mode === 'BRACKET',
+            isMenu: appState.mode === 'MENU' || appState.mode === 'CAREER' || appState.mode === 'CONTROLS' || appState.mode === 'SETTINGS' || appState.mode === 'BRACKET',
             isSelect,
             showLiveDuel,
             koActive: showLiveDuel && matchState.phase === 'ROUND_OVER',
@@ -13551,8 +13174,6 @@
             returnFromSettings();
           } else if (appState.mode === 'CAREER') {
             closeCareerScreen();
-          } else if (appState.mode === 'REGISTER' || appState.mode === 'LOGIN') {
-            returnFromAuthToMenu();
           }
           return;
         }
@@ -14009,13 +13630,16 @@
       rematchBtn.addEventListener('click', () => {
         if (matchState.resultAction === 'next_stage') {
           appState.arcadeStageIdx = Math.min(5, appState.arcadeStageIdx + 1);
+          saveAllProgress('arcade_advance');
           startNewMatch({ mode: 'arcade', keepStage: true });
         } else if (matchState.resultAction === 'next_wave') {
           appState.survivalWave++;
+          saveAllProgress('survival_advance');
           startNewMatch({ mode: 'survival', keepWave: true });
         } else if (matchState.resultAction === 'retry_survival') {
           appState.survivalWave = 1;
           appState.survivalCarryHp = null;
+          saveAllProgress('survival_reset');
           startNewMatch({ mode: 'survival', keepWave: false });
         } else {
           startNewMatch({ mode: matchState.matchMode || appState.gameMode });
@@ -14036,6 +13660,7 @@
       // Modifiers strip on fighter select
       function saveModifiers() {
         safeWriteStorage('bc_modifiers', JSON.stringify(appState.modifiers));
+        saveAllProgress('modifiers');
         sound.hitLight();
         refreshModeAndTimerUI();
         refreshSettingsUI();
@@ -14405,6 +14030,7 @@
       if (careerResetConfirmBtn) careerResetConfirmBtn.addEventListener('click', () => {
         appState.career = (window.ASTRA_MATH && window.ASTRA_MATH.createDefaultCareer) ? window.ASTRA_MATH.createDefaultCareer() : { totals: { wins: 0, losses: 0, kos: 0, perfectRounds: 0, parries: 0, guardBreaks: 0, wallBreaks: 0, overdriveWins: 0, arcadeClears: 0, survivalBestWave: 0, highestCombo: 0, bestStreak: 0, modifierWins: 0 }, trophies: {}, matchHistory: [], fighterStats: {} };
         safeWriteStorage('bc_career_v1', JSON.stringify(appState.career));
+        saveAllProgress('career_reset', { toast: true, label: 'Career Reset Saved' });
         careerResetBtn.style.display = 'inline-block';
         careerResetConfirmBtn.style.display = 'none';
         careerResetCancelBtn.style.display = 'none';
@@ -14776,6 +14402,10 @@
           setArenaId(id);
         }
       };
+
+      if (!initialAutoSave) {
+        saveAllProgress('init');
+      }
 
       requestAnimationFrame(gameLoop);
     })();
