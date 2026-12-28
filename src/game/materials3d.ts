@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export type ArenaId = 'pit' | 'foundry' | 'dock' | 'rooftop' | 'caldera' | 'citadel';
+export type ArenaId = 'pit' | 'foundry' | 'dock' | 'rooftop' | 'caldera' | 'citadel' | 'frostfall';
 
 export interface ProceduralTextureSet {
   colorMap: THREE.CanvasTexture;
@@ -65,7 +65,8 @@ export function createArenaFloorTextures(arenaId: ArenaId, maxAniso: number): Pr
     dock: { base: '#203142', alt: '#162330', line: '#41607a', accent: '#38bdf8', puddle: '#2b475e', roughBase: 145, roughWet: 22 },
     rooftop: { base: '#231f33', alt: '#191625', line: '#43395c', accent: '#c084fc', puddle: '#12101a', roughBase: 152, roughWet: 20 },
     caldera: { base: '#261714', alt: '#1c100e', line: '#57281e', accent: '#f97316', puddle: '#3a1408', roughBase: 182, roughWet: 42 },
-    citadel: { base: '#1d2838', alt: '#141d29', line: '#3b5370', accent: '#38bdf8', puddle: '#122233', roughBase: 132, roughWet: 18 }
+    citadel: { base: '#1d2838', alt: '#141d29', line: '#3b5370', accent: '#38bdf8', puddle: '#122233', roughBase: 132, roughWet: 18 },
+    frostfall: { base: '#151b24', alt: '#0e131b', line: '#2d3f52', accent: '#22d3ee', puddle: '#1e3a4c', roughBase: 118, roughWet: 14 }
   };
   const pal = palettes[arenaId];
 
@@ -108,8 +109,8 @@ export function createArenaFloorTextures(arenaId: ArenaId, maxAniso: number): Pr
         gBump.fill();
       });
 
-      // Subtle diamond-plate crosshatch in foundry/dock
-      if (arenaId === 'foundry' || arenaId === 'dock') {
+      // Subtle diamond-plate crosshatch in foundry/dock/frostfall
+      if (arenaId === 'foundry' || arenaId === 'dock' || arenaId === 'frostfall') {
         gBump.fillStyle = 'rgb(185,185,185)';
         for (let dy = 24; dy < step - 16; dy += 28) {
           for (let dx = 24; dx < step - 16; dx += 28) {
@@ -120,7 +121,7 @@ export function createArenaFloorTextures(arenaId: ArenaId, maxAniso: number): Pr
     }
   }
 
-  let seed = arenaId === 'pit' ? 101 : arenaId === 'foundry' ? 202 : arenaId === 'dock' ? 303 : arenaId === 'caldera' ? 505 : arenaId === 'citadel' ? 606 : 404;
+  let seed = arenaId === 'pit' ? 101 : arenaId === 'foundry' ? 202 : arenaId === 'dock' ? 303 : arenaId === 'caldera' ? 505 : arenaId === 'citadel' ? 606 : arenaId === 'frostfall' ? 707 : 404;
   const rand = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -151,14 +152,14 @@ export function createArenaFloorTextures(arenaId: ArenaId, maxAniso: number): Pr
     gRough.ellipse(px, py, rx, ry, rand() * Math.PI, 0, Math.PI * 2);
     gRough.fill();
 
-    gCol.fillStyle = arenaId === 'dock' ? 'rgba(186,230,253,0.14)' : 'rgba(255,255,255,0.035)';
+    gCol.fillStyle = arenaId === 'dock' || arenaId === 'frostfall' ? 'rgba(165,243,252,0.16)' : 'rgba(255,255,255,0.035)';
     gCol.beginPath();
     gCol.ellipse(px, py, rx * 0.85, ry * 0.85, rand() * Math.PI, 0, Math.PI * 2);
     gCol.fill();
   }
 
   // Surface cracks / magma fissures
-  gCol.strokeStyle = arenaId === 'dock' || arenaId === 'citadel' ? 'rgba(186,230,253,0.34)' : arenaId === 'foundry' || arenaId === 'caldera' ? 'rgba(251,146,60,0.42)' : 'rgba(0,0,0,0.36)';
+  gCol.strokeStyle = arenaId === 'dock' || arenaId === 'citadel' || arenaId === 'frostfall' ? 'rgba(165,243,252,0.42)' : arenaId === 'foundry' || arenaId === 'caldera' ? 'rgba(251,146,60,0.42)' : 'rgba(0,0,0,0.36)';
   gCol.lineWidth = arenaId === 'foundry' || arenaId === 'caldera' ? 3.4 : 1.6;
   gBump.strokeStyle = 'rgb(20,20,20)';
   gBump.lineWidth = 2.6;
@@ -362,22 +363,32 @@ export function createNeonBillboardTexture(label: string, sub: string, accentHex
 export function createOuterGroundTexture(arenaId: ArenaId, maxAniso: number): THREE.CanvasTexture {
   const size = 256;
   const [c, g] = makeCanvas(size, size);
-  const bg = arenaId === 'foundry' || arenaId === 'caldera' ? '#1c0f09' : arenaId === 'dock' ? '#0b1826' : arenaId === 'citadel' ? '#0b1524' : arenaId === 'rooftop' ? '#0f0d18' : '#111117';
-  const line = arenaId === 'foundry' || arenaId === 'caldera' ? '#f97316' : arenaId === 'dock' || arenaId === 'citadel' ? '#38bdf8' : arenaId === 'rooftop' ? '#4c1d95' : '#272732';
+  const bg = arenaId === 'foundry' || arenaId === 'caldera' ? '#1c0f09' : arenaId === 'dock' ? '#0b1826' : arenaId === 'citadel' ? '#0b1524' : arenaId === 'frostfall' ? '#070d14' : arenaId === 'rooftop' ? '#0f0d18' : '#111117';
+  const line = arenaId === 'foundry' || arenaId === 'caldera' ? '#f97316' : arenaId === 'dock' || arenaId === 'citadel' || arenaId === 'frostfall' ? '#22d3ee' : arenaId === 'rooftop' ? '#4c1d95' : '#272732';
   g.fillStyle = bg;
   g.fillRect(0, 0, size, size);
 
-  if (arenaId === 'dock' || arenaId === 'citadel') {
-    // Ocean wave / drifting storm cloud ripples
-    g.strokeStyle = arenaId === 'citadel' ? 'rgba(125,211,252,0.16)' : 'rgba(56,189,248,0.18)';
-    g.lineWidth = 2;
+  if (arenaId === 'dock' || arenaId === 'citadel' || arenaId === 'frostfall') {
+    // Ocean wave / drifting storm cloud / cryo floor panel seams
+    g.strokeStyle = arenaId === 'frostfall' ? 'rgba(34,211,238,0.22)' : arenaId === 'citadel' ? 'rgba(125,211,252,0.16)' : 'rgba(56,189,248,0.18)';
+    g.lineWidth = arenaId === 'frostfall' ? 3 : 2;
     for (let y = 16; y < size; y += 28) {
       g.beginPath();
       g.moveTo(0, y);
       for (let x = 0; x <= size; x += 32) {
-        g.lineTo(x, y + Math.sin(x * 0.05 + y) * 5);
+        g.lineTo(x, y + (arenaId === 'frostfall' ? 0 : Math.sin(x * 0.05 + y) * 5));
       }
       g.stroke();
+    }
+    if (arenaId === 'frostfall') {
+      g.strokeStyle = 'rgba(148,163,184,0.14)';
+      g.lineWidth = 2;
+      for (let x = 32; x < size; x += 64) {
+        g.beginPath();
+        g.moveTo(x, 0);
+        g.lineTo(x, size);
+        g.stroke();
+      }
     }
   } else if (arenaId === 'foundry' || arenaId === 'caldera') {
     // Glowing slag / magma veins

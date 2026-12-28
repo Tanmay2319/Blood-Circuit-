@@ -103,6 +103,7 @@ export interface RenderFrame3D {
   isSelect?: boolean;
   showLiveDuel: boolean;
   koActive: boolean;
+  bossPhase?: number;
   specialActive: boolean;
   shakeTrauma: number;
   crowdHype: number;
@@ -571,7 +572,8 @@ export class Astra3DRenderer {
         wallHealthLeft: frame.wallHealthLeft,
         wallHealthRight: frame.wallHealthRight,
         floorCracks: frame.floorCracks,
-        bloodStains: frame.bloodStains
+        bloodStains: frame.bloodStains,
+        bossPhase: frame.bossPhase
       },
       dt
     );

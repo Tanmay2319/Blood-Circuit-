@@ -37,6 +37,7 @@ export interface ArenaUpdateState {
   wallHealthRight: number;
   floorCracks: ArenaDecalCrack[];
   bloodStains: ArenaDecalStain[];
+  bossPhase?: number;
 }
 
 export interface BuiltArena3D {
@@ -77,6 +78,9 @@ export interface BuiltArena3D {
   stainPool: THREE.Mesh[];
   swingSpots?: THREE.Group[];
   beamMaterials?: THREE.ShaderMaterial[];
+  cryoCoreMats?: THREE.MeshStandardMaterial[];
+  cryoMistPlanes?: THREE.Mesh[];
+  cryoFlickerLight?: THREE.PointLight;
   disposables: Array<THREE.BufferGeometry | THREE.Material | THREE.Texture>;
 }
 
@@ -171,6 +175,18 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
       hemiInt: 0.56,
       rimA: 0x38bdf8,
       rimB: 0xf43f5e
+    },
+    frostfall: {
+      bg: 0x04070d,
+      fog: 0x09131d,
+      fogDensity: 0.018,
+      keyColor: 0xe2f3ff,
+      keyInt: 2.02,
+      hemiSky: 0x2c4e68,
+      hemiGround: 0x0b1018,
+      hemiInt: 0.54,
+      rimA: 0x22d3ee,
+      rimB: 0x94a3b8
     }
   }[arenaId];
 
@@ -221,7 +237,7 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
   if (floorTextures.roughnessMap) track(floorTextures.roughnessMap);
   if (floorTextures.bumpMap) track(floorTextures.bumpMap);
 
-  const isWetStage = arenaId === 'dock' || arenaId === 'citadel' || arenaId === 'rooftop';
+  const isWetStage = arenaId === 'dock' || arenaId === 'citadel' || arenaId === 'rooftop' || arenaId === 'frostfall';
   const deckMat = track(
     new THREE.MeshPhysicalMaterial({
       map: floorTextures.colorMap,
@@ -245,15 +261,15 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
   const outerMat = track(
     new THREE.MeshStandardMaterial({
       map: outerTex,
-      roughness: arenaId === 'dock' ? 0.22 : 0.85,
-      metalness: arenaId === 'dock' ? 0.55 : 0.2,
-      emissive: arenaId === 'foundry' ? 0x7c2d12 : arenaId === 'caldera' ? 0xc2410c : 0x000000,
-      emissiveIntensity: arenaId === 'foundry' ? 0.9 : arenaId === 'caldera' ? 1.35 : 0
+      roughness: arenaId === 'dock' || arenaId === 'frostfall' ? 0.2 : 0.85,
+      metalness: arenaId === 'dock' || arenaId === 'frostfall' ? 0.58 : 0.2,
+      emissive: arenaId === 'foundry' ? 0x7c2d12 : arenaId === 'caldera' ? 0xc2410c : arenaId === 'frostfall' ? 0x083344 : 0x000000,
+      emissiveIntensity: arenaId === 'foundry' ? 0.9 : arenaId === 'caldera' ? 1.35 : arenaId === 'frostfall' ? 0.28 : 0
     })
   );
   const outerFloor = new THREE.Mesh(track(new THREE.PlaneGeometry(160, 160)), outerMat);
   outerFloor.rotation.x = -Math.PI * 0.5;
-  outerFloor.position.set(0, arenaId === 'foundry' || arenaId === 'caldera' ? -1.45 : arenaId === 'dock' ? -1.65 : arenaId === 'rooftop' || arenaId === 'citadel' ? -2.2 : -0.68, -22);
+  outerFloor.position.set(0, arenaId === 'foundry' || arenaId === 'caldera' ? -1.45 : arenaId === 'dock' || arenaId === 'frostfall' ? -1.65 : arenaId === 'rooftop' || arenaId === 'citadel' ? -2.2 : -0.68, -22);
   outerFloor.receiveShadow = true;
   group.add(outerFloor);
 
@@ -395,6 +411,9 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
   let foundryLavaMat: THREE.MeshStandardMaterial | undefined;
   let swayingLanterns: THREE.Group[] | undefined;
   let driftingClouds: THREE.Mesh[] | undefined;
+  let cryoCoreMats: THREE.MeshStandardMaterial[] | undefined;
+  let cryoMistPlanes: THREE.Mesh[] | undefined;
+  let cryoFlickerLight: THREE.PointLight | undefined;
 
   // Ambient floating dust motes catching arena spotlights in every stage
   const dustCount = 72;
@@ -412,7 +431,7 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dustMat = track(
     new THREE.PointsMaterial({
-      color: arenaId === 'dock' ? 0xbae6fd : arenaId === 'rooftop' ? 0xe9d5ff : arenaId === 'foundry' ? 0xfed7aa : 0xfef2f2,
+      color: arenaId === 'dock' || arenaId === 'frostfall' ? 0xbae6fd : arenaId === 'rooftop' ? 0xe9d5ff : arenaId === 'foundry' ? 0xfed7aa : 0xfef2f2,
       size: 0.085,
       transparent: true,
       opacity: 0.52,
@@ -935,6 +954,174 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
     const rMat = track(new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.088, transparent: true, opacity: 0.78, depthWrite: false }));
     weatherPoints = new THREE.Points(rGeo, rMat);
     group.add(weatherPoints);
+  } else if (arenaId === 'frostfall') {
+    // =========================================================================
+    // FROSTFALL: THE ABANDONED FACILITY (Dark Cyber Research Lab + Ice Breach)
+    // =========================================================================
+    const labMetalMat = track(new THREE.MeshStandardMaterial({ color: 0x161d26, roughness: 0.46, metalness: 0.78 }));
+    const frostSteelMat = track(new THREE.MeshStandardMaterial({ color: 0x263547, roughness: 0.34, metalness: 0.65 }));
+    const iceCrystalMat = track(new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, emissive: 0x0891b2, emissiveIntensity: 0.25, roughness: 0.14, metalness: 0.1, transmission: 0, transparent: true, opacity: 0.78, clearcoat: 1.0 }));
+    const snowCapMat = track(new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.82, metalness: 0.05 }));
+
+    // Massive sealed underground bulkhead doors behind the cage
+    const bulkheadLeft = new THREE.Mesh(track(new THREE.BoxGeometry(7.2, 8.8, 0.85)), labMetalMat);
+    bulkheadLeft.position.set(-4.2, 4.4, -10.8);
+    group.add(bulkheadLeft);
+    const bulkheadRight = new THREE.Mesh(track(new THREE.BoxGeometry(7.2, 8.8, 0.85)), labMetalMat);
+    bulkheadRight.position.set(4.2, 4.4, -10.8);
+    group.add(bulkheadRight);
+    const doorSeam = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.18, 8.2, 0.92)),
+      track(new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.8 }))
+    );
+    doorSeam.position.set(0, 4.1, -10.8);
+    group.add(doorSeam);
+
+    // Reinforced angled support ribs
+    [-12.5, -8.5, 8.5, 12.5].forEach((rx) => {
+      const rib = new THREE.Mesh(track(new THREE.BoxGeometry(1.1, 11.5, 1.4)), labMetalMat);
+      rib.position.set(rx, 4.9, -9.8);
+      rib.rotation.z = rx < 0 ? -0.14 : 0.14;
+      group.add(rib);
+    });
+
+    // Overhead frozen gantry pipes crossing the facility ceiling
+    [6.6, 8.2].forEach((py, idx) => {
+      const pipe = new THREE.Mesh(track(new THREE.CylinderGeometry(0.32, 0.32, 34, 10)), frostSteelMat);
+      pipe.rotation.z = Math.PI * 0.5;
+      pipe.position.set(0, py, -6.5 - idx * 2.4);
+      group.add(pipe);
+    });
+
+    // Twin Cryogenic Containment Chambers with pulsing cyan energy cores
+    cryoCoreMats = [];
+    [-8.6, 8.6].forEach((cx, idx) => {
+      const chamberGroup = new THREE.Group();
+      chamberGroup.position.set(cx, 0, -7.2);
+
+      const pedestal = new THREE.Mesh(track(new THREE.CylinderGeometry(1.55, 1.75, 0.9, 14)), labMetalMat);
+      pedestal.position.y = 0.45;
+      chamberGroup.add(pedestal);
+
+      const cap = new THREE.Mesh(track(new THREE.CylinderGeometry(1.65, 1.5, 0.85, 14)), labMetalMat);
+      cap.position.y = 5.45;
+      chamberGroup.add(cap);
+
+      const coreMat = track(
+        new THREE.MeshStandardMaterial({
+          color: 0xa5f3fc,
+          emissive: 0x06b6d4,
+          emissiveIntensity: 2.1,
+          roughness: 0.15
+        })
+      );
+      cryoCoreMats!.push(coreMat);
+      const core = new THREE.Mesh(track(new THREE.CylinderGeometry(0.55, 0.55, 4.2, 12)), coreMat);
+      core.position.y = 3.0;
+      chamberGroup.add(core);
+
+      const glassMat = track(
+        new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.16,
+          depthWrite: false
+        })
+      );
+      const glass = new THREE.Mesh(track(new THREE.CylinderGeometry(1.28, 1.28, 4.35, 16, 1, true)), glassMat);
+      glass.position.y = 3.0;
+      chamberGroup.add(glass);
+
+      // Vertical containment struts
+      for (let s = 0; s < 4; s++) {
+        const ang = s * (Math.PI * 0.5) + 0.4;
+        const strut = new THREE.Mesh(track(new THREE.BoxGeometry(0.14, 4.7, 0.14)), frostSteelMat);
+        strut.position.set(Math.cos(ang) * 1.38, 3.0, Math.sin(ang) * 1.38);
+        chamberGroup.add(strut);
+      }
+
+      // Holographic data billboards perched near each chamber
+      const billTex = track(
+        createNeonBillboardTexture(idx === 0 ? 'SECTOR 00' : 'CRYO CORE', idx === 0 ? 'TEMP -84C' : 'BREACH ACTIVE', '#22d3ee', maxAniso)
+      );
+      const bill = new THREE.Mesh(
+        track(new THREE.PlaneGeometry(3.4, 1.55)),
+        track(new THREE.MeshBasicMaterial({ map: billTex, transparent: true, opacity: 0.88 }))
+      );
+      bill.position.set(idx === 0 ? 1.85 : -1.85, 6.45, 0.8);
+      bill.rotation.y = idx === 0 ? 0.24 : -0.24;
+      chamberGroup.add(bill);
+
+      group.add(chamberGroup);
+    });
+
+    // Hanging icicle clusters along top girder & bulkhead
+    for (let i = -9; i <= 9; i++) {
+      if (Math.abs(i) < 1) continue;
+      const len = 0.65 + (Math.abs(i * 17) % 10) * 0.14;
+      const icicle = new THREE.Mesh(track(new THREE.ConeGeometry(0.14 + (i % 2 === 0 ? 0.05 : 0), len, 5)), iceCrystalMat);
+      icicle.rotation.x = Math.PI;
+      icicle.position.set(i * 1.05, 7.32 - len * 0.46, -4.65 + (i % 3) * 0.16);
+      group.add(icicle);
+    }
+
+    // Snow-dusted industrial crates & ice accumulation along back corners
+    const crateCoords = [
+      { x: -11.4, y: 0.72, z: -3.2, w: 2.2, h: 1.44, d: 1.6 },
+      { x: 11.4, y: 0.72, z: -3.2, w: 2.2, h: 1.44, d: 1.6 },
+      { x: -11.8, y: 2.0, z: -3.5, w: 1.6, h: 1.12, d: 1.3 },
+      { x: 11.8, y: 2.0, z: -3.5, w: 1.6, h: 1.12, d: 1.3 }
+    ];
+    crateCoords.forEach((cc) => {
+      const crate = new THREE.Mesh(track(new THREE.BoxGeometry(cc.w, cc.h, cc.d)), frostSteelMat);
+      crate.position.set(cc.x, cc.y, cc.z);
+      group.add(crate);
+      const snowTop = new THREE.Mesh(track(new THREE.BoxGeometry(cc.w * 1.02, 0.14, cc.d * 1.02)), snowCapMat);
+      snowTop.position.set(cc.x, cc.y + cc.h * 0.5 + 0.05, cc.z);
+      group.add(snowTop);
+    });
+
+    // Subtle ground-hugging cold mist layers
+    cryoMistPlanes = [];
+    const mistMat = track(
+      new THREE.MeshBasicMaterial({
+        color: 0x67e8f9,
+        transparent: true,
+        opacity: 0.08,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      })
+    );
+    for (let m = 0; m < 4; m++) {
+      const mist = new THREE.Mesh(track(new THREE.PlaneGeometry(18, 2.2)), mistMat);
+      mist.position.set(-10 + m * 7, 0.95 + (m % 2) * 0.35, -3.8 - m * 1.3);
+      group.add(mist);
+      cryoMistPlanes.push(mist);
+    }
+
+    // Overhead flickering lab security light
+    cryoFlickerLight = new THREE.PointLight(0x22d3ee, 28, 18, 1.5);
+    cryoFlickerLight.position.set(0, 6.2, -4.4);
+    group.add(cryoFlickerLight);
+
+    // Dense slowly drifting snowfall inside the breached chamber
+    const fCount = 240;
+    const fPos = new Float32Array(fCount * 3);
+    weatherVelocities = new Float32Array(fCount * 3);
+    weatherBounds = { w: 28, h: 11, d: 14 };
+    for (let i = 0; i < fCount; i++) {
+      fPos[i * 3] = (Math.random() - 0.5) * 28;
+      fPos[i * 3 + 1] = Math.random() * 11;
+      fPos[i * 3 + 2] = -7 + Math.random() * 11;
+      weatherVelocities[i * 3] = -0.35 + Math.random() * 0.9;
+      weatherVelocities[i * 3 + 1] = -1.35 - Math.random() * 1.3;
+      weatherVelocities[i * 3 + 2] = 0;
+    }
+    const fGeo = track(new THREE.BufferGeometry());
+    fGeo.setAttribute('position', new THREE.BufferAttribute(fPos, 3));
+    const fMat = track(new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.12, transparent: true, opacity: 0.88, depthWrite: false }));
+    weatherPoints = new THREE.Points(fGeo, fMat);
+    group.add(weatherPoints);
   }
 
   // =========================================================================
@@ -1134,6 +1321,9 @@ export function buildArena3D(arenaId: ArenaId, maxAniso: number, useShadows: boo
     stainPool,
     swingSpots,
     beamMaterials,
+    cryoCoreMats,
+    cryoMistPlanes,
+    cryoFlickerLight,
     disposables
   };
 }
@@ -1231,6 +1421,33 @@ export function updateArena3D(arena: BuiltArena3D, state: ArenaUpdateState, dt: 
   // Subtle breathing pulse on Foundry molten slag
   if (arena.foundryLavaMat) {
     arena.foundryLavaMat.emissiveIntensity = 1.75 + Math.sin(t * 2.5) * 0.45;
+  }
+
+  // Frostfall containment chamber pulse, flickering lab lamp, drifting mist & Cryo Overlord Phase 3 overdrive
+  if (arena.id === 'frostfall') {
+    const p3Boost = (state.bossPhase || 1) >= 3 ? 1.85 : (state.bossPhase || 1) === 2 ? 1.3 : 1.0;
+    const pulse = 1.7 + Math.sin(t * (2.6 * p3Boost)) * 0.75;
+    if (arena.cryoCoreMats) {
+      arena.cryoCoreMats.forEach((m) => {
+        m.emissiveIntensity = pulse * p3Boost;
+      });
+    }
+    if (arena.cryoMistPlanes) {
+      arena.cryoMistPlanes.forEach((m, idx) => {
+        m.position.x += dt * (0.28 + idx * 0.08);
+        if (m.position.x > 16) m.position.x = -16;
+      });
+    }
+    if (arena.cryoFlickerLight) {
+      const flicker = Math.sin(t * 13.7) * Math.sin(t * 29.1) > 0.78 ? 0.45 : 1.0;
+      arena.cryoFlickerLight.intensity = (24 * p3Boost) * flicker;
+    }
+    if ((state.bossPhase || 1) >= 3) {
+      arena.keyLight.intensity = arena.baseKeyInt + 0.55 + Math.sin(t * 4.5) * 0.25;
+      arena.rimLightA.intensity = 72 + Math.sin(t * 5.2) * 18;
+    } else {
+      arena.rimLightA.intensity = 48;
+    }
   }
 
   // Corner Breakable Wall health visual feedback

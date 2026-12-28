@@ -323,7 +323,7 @@ test('dynamic camera zooms in on close combat and stays inside arena bounds', ()
   assert.equal(ko.zoom, 1.24);
   const halfW = 1280 / (2 * ko.zoom);
   assert.ok(ko.cx >= halfW - 0.1);
-  assert.equal(ARENAS.length, 6);
+  assert.equal(ARENAS.length, 7);
 });
 
 test('juggle scaling, ground bounce, and wall-splat obey anti-infinite caps', () => {

@@ -175,7 +175,9 @@
     body[data-screen="select"] .utility-bar,
     body[data-screen="controls"] .utility-bar,
     body[data-screen="settings"] .utility-bar,
-    body[data-screen="career"] .utility-bar {
+    body[data-screen="career"] .utility-bar,
+    body[data-screen="shop"] .utility-bar,
+    body[data-screen="frozen"] .utility-bar {
       display: none;
     }
 
@@ -2682,6 +2684,1002 @@
       background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
     }
+
+    /* =====================================================================
+       BLOOD CIRCUIT: FROZEN BLOOD — WINTERJAM 2026–2027 STYLES
+       Charcoal / black / silver contrast + restrained glowing cyan accents
+       ===================================================================== */
+    .btn-frozen-event {
+      position: relative;
+      padding: 13px 22px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ecfeff;
+      background: linear-gradient(135deg, #0b1622 0%, #0e2436 55%, #07131d 100%);
+      border: 1.5px solid #22d3ee;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(34, 211, 238, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-frozen-event:hover {
+      transform: translateY(-2px);
+      border-color: #67e8f9;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), 0 0 26px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .frozen-new-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #22d3ee;
+      color: #051118;
+      text-transform: uppercase;
+    }
+
+    .arena-btn.active-frostfall {
+      background: #0c2233;
+      border-color: #22d3ee;
+      color: #ecfeff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.4);
+    }
+
+    .result-winter-box {
+      display: none;
+      margin: 8px auto 6px;
+      padding: 10px 16px;
+      max-width: 560px;
+      background: rgba(6, 15, 24, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      border-radius: 8px;
+      color: #cffafe;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+    }
+
+    .result-winter-box.active {
+      display: block;
+    }
+
+    /* Cinematic Intro Overlay */
+    #frozenIntroOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 62;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(14, 42, 62, 0.94) 0%, rgba(4, 7, 13, 0.98) 72%);
+      padding: 28px;
+    }
+
+    #frozenIntroOverlay.active {
+      display: flex;
+    }
+
+    .frozen-intro-card {
+      width: min(760px, 94%);
+      text-align: center;
+      padding: 40px 36px;
+      background: rgba(6, 11, 18, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 42px rgba(34, 211, 238, 0.15);
+    }
+
+    .frozen-intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #22d3ee;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .frozen-intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 66px);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #f8fafc;
+      text-transform: uppercase;
+      text-shadow: 0 0 26px rgba(34, 211, 238, 0.42);
+      margin-bottom: 14px;
+    }
+
+    .frozen-intro-text {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 580px;
+      margin: 0 auto 26px;
+      min-height: 52px;
+    }
+
+    .frozen-intro-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .frozen-intro-dot {
+      width: 26px;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 2px;
+    }
+
+    .frozen-intro-dot.active {
+      background: #22d3ee;
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    }
+
+    /* Full-Screen Frozen Blood Event Hub */
+    #frozenHubScreen {
+      background: linear-gradient(160deg, rgba(4, 7, 13, 0.98) 0%, rgba(8, 17, 27, 0.96) 55%, rgba(5, 8, 14, 0.98) 100%);
+      padding: 16px 20px;
+      overflow: hidden;
+      z-index: 44;
+    }
+
+    #frozenSnowCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .frozen-hub-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .frozen-hub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 14px;
+      background: rgba(7, 12, 20, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: 2px solid rgba(34, 211, 238, 0.55);
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .frozen-hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .frozen-crest-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
+    }
+
+    .frozen-hub-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      line-height: 0.95;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .frozen-hub-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #67e8f9;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .frozen-hub-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .frozen-stat-chip {
+      padding: 6px 10px;
+      background: rgba(15, 23, 36, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .frozen-stat-chip.cyan {
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
+    }
+
+    .frozen-xp-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 132px;
+    }
+
+    .frozen-xp-bar {
+      height: 6px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .frozen-xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0891b2, #22d3ee, #cffafe);
+      transition: width 0.25s ease;
+    }
+
+    .frozen-nav-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 4px;
+      background: rgba(7, 12, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+    }
+
+    .frozen-nav-btn {
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .frozen-nav-btn:hover {
+      color: #e2e8f0;
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .frozen-nav-btn.active {
+      color: #ecfeff;
+      background: rgba(14, 42, 62, 0.9);
+      border-color: #22d3ee;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+    }
+
+    .frozen-hub-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+      background: rgba(7, 11, 18, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .frozen-hub-body::-webkit-scrollbar { width: 8px; }
+    .frozen-hub-body::-webkit-scrollbar-track { background: rgba(5, 8, 14, 0.9); }
+    .frozen-hub-body::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.35); border-radius: 4px; }
+
+    .frozen-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .frozen-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .frozen-card {
+      background: rgba(11, 17, 26, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .frozen-card.highlight {
+      border-color: rgba(34, 211, 238, 0.52);
+      background: linear-gradient(145deg, rgba(10, 26, 39, 0.94), rgba(7, 12, 20, 0.95));
+    }
+
+    .frozen-card.done {
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+
+    .frozen-card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .frozen-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #22d3ee;
+      text-transform: uppercase;
+    }
+
+    .frozen-card-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+
+    .frozen-btn {
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ecfeff;
+      background: linear-gradient(135deg, #0e7490, #0891b2);
+      border: 1px solid #22d3ee;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+
+    .frozen-btn:hover:not(:disabled) {
+      filter: brightness(1.16);
+      transform: translateY(-1px);
+    }
+
+    .frozen-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .frozen-btn.ghost {
+      background: rgba(15, 23, 36, 0.9);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
+
+    .frozen-swatch-bar {
+      height: 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .frozen-hub-toast {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 65;
+      padding: 9px 18px;
+      border-radius: 7px;
+      background: rgba(6, 18, 28, 0.96);
+      border: 1px solid #22d3ee;
+      color: #ecfeff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7), 0 0 18px rgba(34, 211, 238, 0.3);
+    }
+
+    .frozen-hub-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .frozen-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .frozen-grid-2 { grid-template-columns: 1fr; }
+      .frozen-hub-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 580px) {
+      .frozen-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       BLOOD CIRCUIT – SHOP (Brutal Dark Underground Fight Club UI)
+       ===================================================================== */
+    .menu-top-right-coins {
+      position: absolute;
+      top: 56px;
+      right: 16px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(8, 8, 12, 0.92);
+      border: 1.5px solid rgba(220, 38, 38, 0.65);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .menu-top-right-coins.god {
+      border-color: #f59e0b;
+      color: #fef08a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-shop-main {
+      padding: 13px 28px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #dc2626 100%);
+      border: 1.5px solid #ef4444;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.68), 0 0 20px rgba(220, 38, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.14s ease;
+    }
+
+    .btn-shop-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78), 0 0 28px rgba(239, 68, 68, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    #shopScreen {
+      background: radial-gradient(circle at 50% 18%, rgba(85, 10, 14, 0.32) 0%, #060608 58%, #030304 100%);
+      padding: 16px 20px;
+      overflow: hidden;
+      z-index: 46;
+    }
+
+    .bc-shop-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bc-shop-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      background: rgba(12, 10, 12, 0.96);
+      border: 1px solid #27272e;
+      border-bottom: 2px solid #dc2626;
+      border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), 0 0 24px rgba(220, 38, 38, 0.16);
+    }
+
+    .bc-shop-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #f8fafc;
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgba(220, 38, 38, 0.55);
+      line-height: 1;
+    }
+
+    .bc-shop-top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bc-shop-coins-pill {
+      padding: 8px 16px;
+      background: #10090b;
+      border: 1.5px solid #dc2626;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fef2f2;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.28);
+      white-space: nowrap;
+    }
+
+    .bc-shop-coins-pill.god {
+      border-color: #f59e0b;
+      color: #fef08a;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.42);
+    }
+
+    .bc-shop-back-btn {
+      padding: 9px 20px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      background: #18181f;
+      border: 1px solid #3f3f4a;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bc-shop-back-btn:hover {
+      background: #27272f;
+      border-color: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    .bc-shop-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 14px;
+    }
+
+    .bc-shop-left-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .bc-shop-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bc-shop-search {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 11px;
+      background: #0d0d12;
+      border: 1.5px solid #2a2a35;
+      border-radius: 7px;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .bc-shop-search::placeholder {
+      color: #71717a;
+    }
+
+    .bc-shop-search:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+    }
+
+    .bc-shop-roster-count {
+      padding: 7px 9px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fecaca;
+      white-space: nowrap;
+    }
+
+    .bc-shop-left {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .bc-shop-left::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .bc-shop-left::-webkit-scrollbar-track {
+      background: #09090d;
+      border-radius: 4px;
+    }
+
+    .bc-shop-left::-webkit-scrollbar-thumb {
+      background: #7f1d1d;
+      border-radius: 4px;
+    }
+
+    .bc-shop-left::-webkit-scrollbar-thumb:hover {
+      background: #ef4444;
+    }
+
+    .bc-shop-char-card {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 7px 10px;
+      background: linear-gradient(145deg, #121217 0%, #0a0a0d 100%);
+      border: 1.5px solid #2a2a33;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      flex-shrink: 0;
+      transition: border-color 0.14s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .bc-shop-char-card:hover {
+      border-color: #991b1b;
+      transform: translateX(2px);
+    }
+
+    .bc-shop-char-card.selected {
+      border-color: #ef4444;
+      background: linear-gradient(145deg, #240c10 0%, #0d080a 100%);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.42), inset 0 0 12px rgba(220, 38, 38, 0.16);
+    }
+
+    .bc-shop-char-preview {
+      width: 60px;
+      height: 68px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 50% 45%, #271519 0%, #09090b 80%);
+      border: 1px solid #30303a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bc-shop-char-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .bc-shop-roster-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(113, 113, 122, 0.25);
+      border: 1px solid #52525b;
+      color: #d4d4d8;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      vertical-align: middle;
+    }
+
+    .bc-shop-evo-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      border: 1px solid currentColor;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .bc-shop-char-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .bc-shop-char-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #a1a1aa;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .bc-shop-char-meta strong {
+      color: #f87171;
+    }
+
+    .bc-shop-right {
+      background: rgba(11, 10, 13, 0.94);
+      border: 1px solid #272730;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+    }
+
+    .bc-shop-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #272730;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+
+    .bc-shop-sec-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #ef4444;
+      text-transform: uppercase;
+    }
+
+    .bc-shop-skins-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .bc-shop-skin-card {
+      background: #101015;
+      border: 1.5px solid #2b2b36;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    .bc-shop-skin-card.equipped {
+      border-color: #ef4444;
+      background: linear-gradient(160deg, #210b0e 0%, #0d090b 100%);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+
+    .bc-shop-skin-preview {
+      position: relative;
+      height: 128px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 50% 45%, #231419 0%, #08080b 82%);
+      border: 1px solid #2f2f3b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .bc-shop-skin-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .bc-shop-eq-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .bc-shop-upgrades-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bc-shop-upgrade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 13px;
+      background: #101015;
+      border: 1.5px solid #282833;
+      border-radius: 8px;
+      transition: border-color 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    .bc-shop-upgrade-row.active {
+      border-color: #ef4444;
+      background: linear-gradient(90deg, #240b0f 0%, #101015 80%);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
+    }
+
+    .bc-shop-upgrade-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .bc-shop-upgrade-desc {
+      font-size: 12.5px;
+      color: #a1a1aa;
+      margin-top: 2px;
+    }
+
+    .bc-shop-action-btn {
+      padding: 9px 15px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      border: 1px solid #ef4444;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+    }
+
+    .bc-shop-action-btn:hover:not(:disabled) {
+      filter: brightness(1.16);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+    }
+
+    .bc-shop-action-btn.equip {
+      background: #1f1f28;
+      border-color: #52525e;
+      color: #f4f4f5;
+    }
+
+    .bc-shop-action-btn.equip:hover:not(:disabled) {
+      border-color: #ef4444;
+      background: #2b181b;
+    }
+
+    .bc-shop-action-btn:disabled {
+      opacity: 0.45;
+      background: #1a1a22;
+      border-color: #32323d;
+      color: #71717a;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .bc-shop-owned-label {
+      padding: 7px 13px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.52);
+      color: #fecaca;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .bc-shop-toast {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 66;
+      padding: 8px 20px;
+      border-radius: 7px;
+      background: #0d080a;
+      border: 1.5px solid #22c55e;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .bc-shop-toast.error {
+      border-color: #ef4444;
+      color: #fecaca;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+
+    .bc-shop-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .bc-shop-layout { grid-template-columns: 1fr; overflow-y: auto; }
+      .bc-shop-skins-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -2701,6 +3699,9 @@
 
       <!-- MAIN MENU -->
       <section id="menuScreen" class="screen-overlay transparent-bg active">
+        <div id="menuTopRightCoins" class="menu-top-right-coins" aria-live="polite">
+          <span>Coins: 2500</span>
+        </div>
         <div class="menu-container">
           <div class="menu-hero-top">
             <div id="menuKicker" class="menu-kicker">Underground Cage Combat · Best of 3</div>
@@ -2785,6 +3786,7 @@
               <button class="arena-btn" type="button" data-arena="rooftop">Deadfall Roof</button>
               <button class="arena-btn" type="button" data-arena="caldera">Caldera Altar</button>
               <button class="arena-btn" type="button" data-arena="citadel">Sky Citadel</button>
+              <button class="arena-btn" type="button" data-arena="frostfall">Frostfall</button>
             </div>
             <div class="menu-options-bar" style="margin-bottom:2px; background: rgba(10,10,16,0.9);">
               <div class="opt-group" id="menuVsModeGroup">
@@ -2811,11 +3813,16 @@
             </div>
             <div class="menu-actions">
               <button id="startFightBtn" class="btn-primary" type="button" data-start="true">Start Fight</button>
+              <button id="openShopBtn" class="btn-shop-main" type="button">SHOP</button>
               <button id="careerBtn" class="btn-secondary" type="button">Career</button>
               <button id="menuArmoryBtn" class="btn-secondary" type="button">Armory</button>
               <button id="menuReplayBtn" class="btn-secondary" type="button" style="display:none;">Last Replay</button>
               <button id="controlsBtn" class="btn-secondary" type="button">Controls</button>
               <button id="settingsBtn" class="btn-secondary" type="button">Settings</button>
+              <button id="openFrozenBloodBtn" class="btn-frozen-event" type="button" aria-label="Open Frozen Blood Winter Event">
+                <span>Frozen Blood</span>
+                <span class="frozen-new-tag">WinterJam</span>
+              </button>
             </div>
             <div id="menuFooterNotes" class="menu-footer-notes" style="margin-top:4px; font-size:11px; color:#a1a1aa;">
               <span>A/D Move · W×2 Double Jump · S+G Launcher · Shift Dash · F+G Throw · R Special · C Stun Cancel · Q/E Tag/Assist</span>
@@ -3177,9 +4184,11 @@
             <span id="resultCoinsEarned">0 COINS EARNED</span>
             <span id="resultCoinsBalance">BALANCE: 0 COINS</span>
           </div>
+          <div id="resultWinterBox" class="result-winter-box" aria-live="polite"></div>
           <div class="result-actions">
             <button id="rematchBtn" class="btn-primary" type="button">Rematch</button>
             <button id="resultReplayBtn" class="btn-secondary" type="button">Watch Replay</button>
+            <button id="resultFrozenBtn" class="btn-frozen-event" type="button" style="display:none;padding:10px 18px;font-size:15px;">Frozen Blood Hub</button>
             <button id="resultSelectBtn" class="btn-secondary" type="button">Select Fighters</button>
             <button id="resultMenuBtn" class="btn-secondary" type="button">Main Menu</button>
           </div>
@@ -3211,6 +4220,98 @@
           </div>
         </div>
       </section>
+
+      <!-- BLOOD CIRCUIT: FROZEN BLOOD — WINTER EVENT HUB -->
+      <section id="frozenHubScreen" class="screen-overlay" aria-label="Frozen Blood Winter Event Hub">
+        <canvas id="frozenSnowCanvas" width="1280" height="720"></canvas>
+        <div class="frozen-hub-shell">
+          <div class="frozen-hub-header">
+            <div class="frozen-hub-brand">
+              <svg class="frozen-crest-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <polygon points="60,8 84,26 108,34 98,66 86,96 60,112 34,96 22,66 12,34 36,26" fill="#071019" stroke="#22d3ee" stroke-width="5"/>
+                <polygon points="60,18 92,42 82,82 60,100 38,82 28,42" fill="#0c1d2e" stroke="#94a3b8" stroke-width="2"/>
+                <polygon points="34,48 56,58 50,65 36,60" fill="#22d3ee"/>
+                <polygon points="86,48 64,58 70,65 84,60" fill="#22d3ee"/>
+                <polygon points="44,76 76,76 68,88 60,94 52,88" fill="#04080f" stroke="#22d3ee" stroke-width="2.5"/>
+                <line x1="60" y1="8" x2="60" y2="28" stroke="#ecfeff" stroke-width="3"/>
+              </svg>
+              <div>
+                <div class="frozen-hub-title">Frozen Blood</div>
+                <div class="frozen-hub-sub">The cold has entered the circuit. · WinterJam 2026–2027</div>
+              </div>
+            </div>
+            <div class="frozen-hub-meta">
+              <div class="frozen-stat-chip" id="frozenCountdownChip">0D 00H 00M</div>
+              <div class="frozen-stat-chip cyan" id="frozenCoinsChip">0 FROST COINS</div>
+              <div class="frozen-xp-mini">
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;font-weight:800;color:#cbd5e1;">
+                  <span id="frozenLevelLabel">LVL 1</span>
+                  <span id="frozenXpLabel">0/150 XP</span>
+                </div>
+                <div class="frozen-xp-bar"><div id="frozenXpFill" class="frozen-xp-fill"></div></div>
+              </div>
+              <button id="closeFrozenHubBtn" class="btn-secondary" type="button" style="padding:8px 14px;font-size:14px;">Back to Menu</button>
+            </div>
+          </div>
+
+          <div class="frozen-nav-bar" role="tablist" aria-label="Frozen Blood Sections">
+            <button class="frozen-nav-btn active" type="button" data-ftab="overview">Overview</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="tournament">Winter Tournament</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="arena">Frozen Arena</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="missions">Winter Missions</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="rewards">Event Rewards</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="shop">Winter Shop</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="hidden">Hidden Challenge</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="leaderboard">Event Leaderboard</button>
+            <button class="frozen-nav-btn" type="button" data-ftab="progress">Event Progress</button>
+          </div>
+
+          <div id="frozenHubBody" class="frozen-hub-body"></div>
+        </div>
+        <div id="frozenHubToast" class="frozen-hub-toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- BLOOD CIRCUIT – SHOP SCREEN (Skins & Special Power Upgrades) -->
+      <section id="shopScreen" class="screen-overlay" aria-label="Blood Circuit Shop">
+        <div class="bc-shop-shell">
+          <div class="bc-shop-topbar">
+            <h2 class="bc-shop-title">BLOOD CIRCUIT – SHOP</h2>
+            <div class="bc-shop-top-right">
+              <div id="shopCoinsDisplay" class="bc-shop-coins-pill" aria-live="polite">Coins: 2500</div>
+              <button id="closeShopBtn" class="bc-shop-back-btn" type="button">BACK</button>
+            </div>
+          </div>
+          <div class="bc-shop-layout">
+            <div class="bc-shop-left-wrap">
+              <div class="bc-shop-search-row">
+                <input id="shopSearchInput" class="bc-shop-search" type="search" placeholder="Search 32 fighters..." aria-label="Search fighters in shop" />
+                <span id="shopRosterCount" class="bc-shop-roster-count">32</span>
+              </div>
+              <div id="shopCharList" class="bc-shop-left" role="listbox" aria-label="Select Fighter"></div>
+            </div>
+            <div id="shopDetailsPanel" class="bc-shop-right"></div>
+          </div>
+        </div>
+        <div id="shopToast" class="bc-shop-toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- FIRST-ENTRY CINEMATIC INTRO OVERLAY -->
+      <div id="frozenIntroOverlay" role="dialog" aria-modal="true" aria-label="Frozen Blood Event Introduction">
+        <div class="frozen-intro-card">
+          <div id="frozenIntroKicker" class="frozen-intro-kicker">WinterJam 2026–2027 · Event Transmission</div>
+          <div id="frozenIntroTitle" class="frozen-intro-title">The Frozen Breach</div>
+          <p id="frozenIntroText" class="frozen-intro-text"></p>
+          <div class="frozen-intro-dots">
+            <span class="frozen-intro-dot active" data-idot="0"></span>
+            <span class="frozen-intro-dot" data-idot="1"></span>
+            <span class="frozen-intro-dot" data-idot="2"></span>
+          </div>
+          <div style="display:flex;justify-content:center;gap:12px;">
+            <button id="frozenIntroNextBtn" class="frozen-btn" type="button">Next</button>
+            <button id="frozenIntroSkipBtn" class="frozen-btn ghost" type="button">Skip Intro</button>
+          </div>
+        </div>
+      </div>
 
       <!-- TRAINING LAB FLOATING TOOLBAR -->
       <div id="trainingToolbar" class="training-toolbar" role="group" aria-label="Training Lab Controls">
@@ -4251,7 +5352,9 @@
         select: document.getElementById('selectScreen'),
         pause: document.getElementById('pauseScreen'),
         result: document.getElementById('resultScreen'),
-        career: document.getElementById('careerScreen')
+        career: document.getElementById('careerScreen'),
+        frozen: document.getElementById('frozenHubScreen'),
+        shop: document.getElementById('shopScreen')
       };
 
       // =========================================================================
@@ -4343,7 +5446,9 @@
           musicVolume: appState.musicVolume,
           showHitboxesDefault: Boolean(appState.showHitboxesDefault),
           controlPreset: appState.controlPreset,
-          controls: appState.controls
+          controls: appState.controls,
+          frozenBlood: typeof frozenState !== 'undefined' && frozenState ? frozenState : (readAutoSaveSnapshot()?.frozenBlood || null),
+          shop: typeof shopState !== 'undefined' && shopState ? shopState : (readAutoSaveSnapshot()?.shop || null)
         };
         try {
           localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(snapshot));
@@ -4812,8 +5917,15 @@
       // GAME & UI STATE
       // =========================================================================
       function loadCoins() {
-        const raw = Number(safeReadStorage('bc_coins', '0'));
-        return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
+        const stored = safeReadStorage('bc_coins', '');
+        if (stored === '') {
+          const defStart = (window.BC_SHOP && Number.isFinite(window.BC_SHOP.SHOP_STARTING_COINS))
+            ? window.BC_SHOP.SHOP_STARTING_COINS
+            : 2500;
+          return defStart;
+        }
+        const raw = Number(stored);
+        return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 2500;
       }
 
       function loadUnlockedFighters() {
@@ -4840,7 +5952,8 @@
         { id: 'dock', name: 'Frostbite Dock', subtitle: 'Sub-Zero Steel Pier', accentHex: '#38bdf8', lightRgbA: '14, 165, 233', lightRgbB: '186, 230, 253', floorHex: '#101620', signText: 'PIER 44 · SUB-ZERO' },
         { id: 'rooftop', name: 'Deadfall Roof', subtitle: 'Midnight Storm Skyline', accentHex: '#a855f7', lightRgbA: '168, 85, 247', lightRgbB: '244, 63, 94', floorHex: '#12101a', signText: 'DEADFALL TOWER' },
         { id: 'caldera', name: 'Caldera Altar', subtitle: 'Active Volcanic Peak', accentHex: '#fb923c', lightRgbA: '234, 88, 12', lightRgbB: '251, 191, 36', floorHex: '#1a0e0b', signText: 'CALDERA ALTAR' },
-        { id: 'citadel', name: 'Sky Citadel', subtitle: 'Tempest Shrine Heights', accentHex: '#7dd3fc', lightRgbA: '56, 189, 248', lightRgbB: '244, 63, 94', floorHex: '#0d1520', signText: 'SKY CITADEL' }
+        { id: 'citadel', name: 'Sky Citadel', subtitle: 'Tempest Shrine Heights', accentHex: '#7dd3fc', lightRgbA: '56, 189, 248', lightRgbB: '244, 63, 94', floorHex: '#0d1520', signText: 'SKY CITADEL' },
+        { id: 'frostfall', name: 'Frostfall', subtitle: 'The Abandoned Facility', accentHex: '#22d3ee', lightRgbA: '34, 211, 238', lightRgbB: '148, 163, 184', floorHex: '#0b1018', signText: 'FROSTFALL · SECTOR 00' }
       ];
       function getArenas() {
         return (window.ASTRA_MATH && window.ASTRA_MATH.ARENAS) ? window.ASTRA_MATH.ARENAS : ARENA_FALLBACK;
@@ -4882,7 +5995,9 @@
         return fallback;
       }
 
-      const VALID_SKINS = ['classic', 'eclipse', 'frost', 'sovereign'];
+      const BASE_SKINS = ['classic', 'eclipse', 'frost', 'sovereign'];
+      const WINTER_SKINS = ['frost_reaper', 'arctic_phantom', 'glacier_titan', 'cryo_viper'];
+      const VALID_SKINS = [...BASE_SKINS, ...WINTER_SKINS];
       function getSkinDef(skinId) {
         const list = (window.ASTRA_MATH && window.ASTRA_MATH.SKIN_PALETTES) || [
           { id: 'classic', label: 'Classic', swatch: '#dc2626' },
@@ -4894,7 +6009,7 @@
       }
 
       const VALID_GAME_MODES = ['versus', 'arcade', 'survival', 'training', 'tag', 'tournament', 'trials'];
-      const VALID_ARENA_IDS = ['pit', 'foundry', 'dock', 'rooftop', 'caldera', 'citadel'];
+      const VALID_ARENA_IDS = ['pit', 'foundry', 'dock', 'rooftop', 'caldera', 'citadel', 'frostfall'];
 
       function loadCosmetics() {
         const def = { ownedAuras: ['none'], equippedAura: 'none', ownedKoVfx: ['classic'], equippedKoVfx: 'classic' };
@@ -5029,7 +6144,7 @@
           appState.survivalWave = initialAutoSave.survivalWave;
         }
         // Recover missing individual localStorage keys if snapshot has newer/present data
-        if (!safeReadStorage('bc_coins', '') && Number.isFinite(initialAutoSave.coins) && initialAutoSave.coins > appState.coins) {
+        if (safeReadStorage('bc_coins', '') === '' && Number.isFinite(initialAutoSave.coins) && initialAutoSave.coins >= 0) {
           appState.coins = Math.floor(initialAutoSave.coins);
         }
         if (Array.isArray(initialAutoSave.unlockedFighters)) {
@@ -5118,6 +6233,16 @@
         const selectSpan = selectCoinDisplay && selectCoinDisplay.querySelector('span');
         if (selectSpan) {
           selectSpan.textContent = `${appState.coins} COINS${godTag}`;
+        }
+        const menuTopRightCoinsEl = document.getElementById('menuTopRightCoins');
+        if (menuTopRightCoinsEl) {
+          menuTopRightCoinsEl.textContent = `Coins: ${appState.coins}${godTag}`;
+          menuTopRightCoinsEl.classList.toggle('god', Boolean(appState.godMode));
+        }
+        const shopCoinsEl = document.getElementById('shopCoinsDisplay');
+        if (shopCoinsEl) {
+          shopCoinsEl.textContent = `Coins: ${appState.coins}${godTag}`;
+          shopCoinsEl.classList.toggle('god', Boolean(appState.godMode));
         }
       }
 
@@ -5220,6 +6345,8 @@
         specialVfx: [],
         dynamicLights: [],
         floorCracks: [],
+        pendingEchoes: [],
+        activeDots: [],
         p1: null,
         p2: null,
         assistP1: null,
@@ -5859,7 +6986,15 @@
       // =========================================================================
       function createFighter(def, playerNum, startX, facing, isAI = false, opts = {}) {
         const maxHp = Math.round(def.maxHp * (opts.hpMult || 1));
-        const skinId = opts.skinId || (playerNum === 1 ? appState.p1Skin : appState.p2Skin);
+        const basePickSkin = playerNum === 1 ? appState.p1Skin : appState.p2Skin;
+        let resolvedShopSkin = null;
+        if (!opts.skinId && window.BC_SHOP && typeof shopState !== 'undefined' && shopState && window.BC_SHOP.SHOP_CHARACTER_IDS.includes(def.id)) {
+          const eqSkin = window.BC_SHOP.getEquippedShopSkin(shopState, def.id);
+          if (eqSkin && (eqSkin !== 'classic' || !WINTER_SKINS.includes(basePickSkin))) {
+            resolvedShopSkin = eqSkin;
+          }
+        }
+        const skinId = opts.skinId || resolvedShopSkin || basePickSkin;
         return {
           def: opts.hpMult && opts.hpMult !== 1 ? { ...def, maxHp } : def,
           playerNum,
@@ -6090,6 +7225,9 @@
         matchState.replayRec = [];
         matchState.replayBookmarks = [];
         matchState.replayTick = 0;
+        matchState.winterBout = opts.winterBout || null;
+        matchState.isWinterBoss = Boolean(opts.winterBoss);
+        matchState.winterBossPhase = 1;
 
         if (mode === 'arcade') {
           if (opts.resetProgress !== false && !opts.keepStage) appState.arcadeStageIdx = 0;
@@ -6192,6 +7330,37 @@
           matchState.unlimitedTime = appState.unlimitedTime;
         }
 
+        // Override match parameters for Winter Tournament bouts & secret Cryo Overlord boss
+        if (matchState.winterBout) {
+          const wb = matchState.winterBout;
+          appState.arenaId = wb.arenaId || 'frostfall';
+          cachedArenaId = null;
+          buildArenaCache();
+          const fIdx = FIGHTERS.findIndex((f) => f.id === wb.fighterId);
+          if (fIdx >= 0) appState.p2PickIdx = fIdx;
+          matchState.isAI = true;
+          matchState.aiDifficulty = wb.difficulty || 'hard';
+          matchState.isBossFight = Boolean(wb.isFinal);
+          matchState.enemyHpMult = wb.hpMult || 1.05;
+          matchState.enemyDmgMult = wb.dmgMult || 1.0;
+          matchState.unlimitedRounds = false;
+          matchState.unlimitedTime = false;
+        } else if (matchState.isWinterBoss && window.FROZEN_BLOOD && window.FROZEN_BLOOD.CRYO_OVERLORD_BOSS) {
+          const boss = window.FROZEN_BLOOD.CRYO_OVERLORD_BOSS;
+          appState.arenaId = boss.arenaId || 'frostfall';
+          cachedArenaId = null;
+          buildArenaCache();
+          const bIdx = FIGHTERS.findIndex((f) => f.id === boss.baseFighterId);
+          if (bIdx >= 0) appState.p2PickIdx = bIdx;
+          matchState.isAI = true;
+          matchState.aiDifficulty = boss.difficulty || 'psycho';
+          matchState.isBossFight = true;
+          matchState.enemyHpMult = boss.hpMult || 1.55;
+          matchState.enemyDmgMult = boss.dmgMult || 1.18;
+          matchState.unlimitedRounds = false;
+          matchState.unlimitedTime = false;
+        }
+
         matchState.camX = CANVAS_W * 0.5;
         matchState.camY = CANVAS_H * 0.5;
         matchState.camZoom = 1;
@@ -6247,6 +7416,8 @@
         matchState.specialVfx = [];
         matchState.dynamicLights = [];
         matchState.floorCracks = [];
+        matchState.pendingEchoes = [];
+        matchState.activeDots = [];
 
         const p1Def = FIGHTERS[appState.p1PickIdx];
         const p2Def = FIGHTERS[appState.p2PickIdx];
@@ -6260,6 +7431,18 @@
             matchState.bannerText = stageDef.isBoss ? 'BOSS FINALE' : `STAGE ${stageDef.stage}/6`;
             matchState.bannerSub = `${stageDef.title.toUpperCase()} · VS ${stageDef.opponentName}`;
           }
+        } else if (matchState.winterBout) {
+          p2Opts.skinId = matchState.winterBout.skinId || 'frost_reaper';
+          p2Opts.overrideName = matchState.winterBout.opponentName;
+          matchState.bannerText = matchState.winterBout.isFinal ? 'FINAL CHALLENGER' : `ROUND ${matchState.winterBout.roundNumber}`;
+          matchState.bannerSub = `${matchState.winterBout.boutTitle.toUpperCase()} · VS ${matchState.winterBout.opponentName}`;
+        } else if (matchState.isWinterBoss && window.FROZEN_BLOOD && window.FROZEN_BLOOD.CRYO_OVERLORD_BOSS) {
+          const boss = window.FROZEN_BLOOD.CRYO_OVERLORD_BOSS;
+          p2Opts.skinId = boss.skinId || 'cryo_overlord';
+          p2Opts.overrideName = boss.name;
+          matchState.winterBossPhase = 1;
+          matchState.bannerText = 'PHASE 1 · AWAKENING';
+          matchState.bannerSub = `${boss.name} · ABSOLUTE ZERO`;
         } else if (matchState.matchMode === 'survival') {
           const wc = window.ASTRA_MATH ? window.ASTRA_MATH.getSurvivalWaveConfig(appState.survivalWave) : { skinId: 'classic' };
           p2Opts.skinId = wc.skinId;
@@ -7301,6 +8484,7 @@
           !matchState.isAttract &&
           f.playerNum === 2 &&
           matchState.isBossFight &&
+          !matchState.isWinterBoss &&
           matchState.phase === 'FIGHT' &&
           window.ASTRA_MATH &&
           window.ASTRA_MATH.shouldTriggerBossPhase2 &&
@@ -7327,6 +8511,42 @@
             opp.vx = (opp.x >= f.x ? 1 : -1) * 12;
             opp.vy = -7;
             opp.grounded = false;
+          }
+        }
+
+        // Frozen Blood secret boss: 3 fair, readable Cryo Overlord phases
+        if (
+          !matchState.isAttract &&
+          f.playerNum === 2 &&
+          matchState.isWinterBoss &&
+          matchState.phase === 'FIGHT' &&
+          window.FROZEN_BLOOD &&
+          typeof window.FROZEN_BLOOD.evaluateCryoBossPhase === 'function'
+        ) {
+          const hpRatio = f.def.maxHp > 0 ? f.hp / f.def.maxHp : 1;
+          const targetPhase = window.FROZEN_BLOOD.evaluateCryoBossPhase(hpRatio);
+          if (targetPhase > (matchState.winterBossPhase || 1)) {
+            matchState.winterBossPhase = targetPhase;
+            const bossMeta = window.FROZEN_BLOOD.CRYO_OVERLORD_BOSS;
+            const phaseDef = bossMeta && bossMeta.phases ? bossMeta.phases.find((p) => p.phase === targetPhase) : null;
+            f.bossPhase2 = targetPhase >= 2;
+            f.dmgMult = (f.dmgMult || 1) * (targetPhase === 3 ? 1.12 : 1.08);
+            f.meter = 100;
+            f.invulnFrames = 32;
+            matchState.hitstop = 14;
+            matchState.shakeTrauma = targetPhase === 3 ? 30 : 22;
+            matchState.screenFlash = 0.45;
+            matchState.screenFlashColor = targetPhase === 3 ? '#67e8f9' : '#22d3ee';
+            matchState.shockwaves.push({ x: f.x, y: f.y - 80, radius: 18, maxRadius: 310, life: 30, maxLife: 30, color: '#22d3ee' });
+            spawnSparks(f.x, f.y - 90, 32, '#a5f3fc');
+            addFloatingText(f.x, f.y - 210, phaseDef ? phaseDef.name : `PHASE ${targetPhase}`, '#67e8f9');
+            sound.ko();
+            announcer.speak(targetPhase === 3 ? 'Absolute zero!' : 'Cryogenic power!', { interrupt: true, cooldownMs: 1800 });
+            if (opp && Math.abs(opp.x - f.x) < 220) {
+              opp.vx = (opp.x >= f.x ? 1 : -1) * 11;
+              opp.vy = -6;
+              opp.grounded = false;
+            }
           }
         }
 
@@ -8998,7 +10218,11 @@
 
         const atkInRage = !matchState.isAttract && math && math.isRageActive(attacker.hp, attacker.def.maxHp);
         const isOneHit = !matchState.isAttract && matchState.matchMode !== 'training' && appState.modifiers.oneHit;
-        const atkDmgMult = attacker.dmgMult || 1;
+        const shopApiForHit = window.BC_SHOP;
+        const shopSpecialStats = (isSpecial && shopApiForHit && typeof shopState !== 'undefined' && shopState && shopApiForHit.SHOP_CHARACTER_IDS.includes(attacker.def.id))
+          ? shopApiForHit.getSpecialPowerStats(shopState, attacker.def.id, Boolean(appState.godMode))
+          : null;
+        const atkDmgMult = (attacker.dmgMult || 1) * (shopSpecialStats ? shopSpecialStats.damageMultiplier : 1);
 
         // Capture live Frame Data for Training Lab HUD
         if (matchState.matchMode === 'training' && attacker.playerNum === 1 && spec) {
@@ -9030,9 +10254,10 @@
                 isOneHitMode: isOneHit,
                 attackerDmgMult: atkDmgMult
               })
-            : { damage: Math.max(1, Math.round(spec.dmg * (isSpecial ? 0.28 : 0.16))), guardDamage: isSpecial ? 28 : 16, meterAttacker: 2, meterDefender: 3 };
+            : { damage: Math.max(1, Math.round(spec.dmg * (isSpecial ? 0.28 : 0.16) * atkDmgMult)), guardDamage: isSpecial ? 28 : 16, meterAttacker: 2, meterDefender: 3 };
           const chipDmg = calc.damage;
-          const gbRes = math ? math.applyGuardDamage(defender.guard, calc.guardDamage) : { nextGuard: Math.max(0, defender.guard - calc.guardDamage), broken: defender.guard > 0 && defender.guard - calc.guardDamage <= 0 };
+          const totalGuardDmg = calc.guardDamage + (isSpecial && shopSpecialStats ? (shopSpecialStats.guardDamageBonus || 0) : 0);
+          const gbRes = math ? math.applyGuardDamage(defender.guard, totalGuardDmg) : { nextGuard: Math.max(0, defender.guard - totalGuardDmg), broken: defender.guard > 0 && defender.guard - totalGuardDmg <= 0 };
           defender.guard = gbRes.nextGuard;
           defender.hp = matchState.isAttract ? Math.max(120, defender.hp - chipDmg) : Math.max(0, defender.hp - chipDmg);
           defender.vx = attacker.facing * (spec.kbX * 0.55);
@@ -9092,7 +10317,7 @@
                 isOneHitMode: isOneHit,
                 attackerDmgMult: atkDmgMult
               })
-            : { damage: spec.dmg, hitstopBonus: isCounterHit ? 4 : 0, meterAttacker: spec.dmg * 0.17, meterDefender: spec.dmg * 0.21 };
+            : { damage: Math.max(1, Math.round(spec.dmg * atkDmgMult)), hitstopBonus: isCounterHit ? 4 : 0, meterAttacker: spec.dmg * 0.17, meterDefender: spec.dmg * 0.21 };
           let dmg = calc.damage;
 
           // Corner Wall-Break check!
@@ -9194,7 +10419,8 @@
             }
           }
           defender.state = 'HITSTUN';
-          defender.stateTick = Math.max(defender.stateTick, (Number.isFinite(spec.stun) ? spec.stun : 18) + (isCounterHit ? 4 : 0) + (wallBreakTriggered ? 18 : 0));
+          const evoStunBonus = (isSpecial && shopSpecialStats) ? (shopSpecialStats.hitstunBonus || 0) : 0;
+          defender.stateTick = Math.max(defender.stateTick, (Number.isFinite(spec.stun) ? spec.stun : 18) + evoStunBonus + (isCounterHit ? 4 : 0) + (wallBreakTriggered ? 18 : 0));
           defender.crouching = false;
           defender.blocking = false;
           defender.intangible = false;
@@ -9248,7 +10474,81 @@
             }
           }
 
-          spawnImpactFlash(impactX, impactY, isSpecial ? 115 : (isHeavy ? 82 : 44), isCounterHit ? '#fbbf24' : (isHeavy ? '#ef4444' : '#fca5a5'), (Math.random() - 0.5) * 1.4);
+          const specialFxScale = (isSpecial && shopSpecialStats) ? shopSpecialStats.shockwaveScale : 1;
+          const evoColor = (isSpecial && shopSpecialStats && shopSpecialStats.level >= 2) ? (shopSpecialStats.effectColor || '#ef4444') : (isCounterHit ? '#fbbf24' : (isHeavy ? '#ef4444' : '#fca5a5'));
+          spawnImpactFlash(impactX, impactY, isSpecial ? Math.round(115 * specialFxScale) : (isHeavy ? 82 : 44), evoColor, (Math.random() - 0.5) * 1.4);
+          if (isSpecial && shopSpecialStats && shopSpecialStats.level >= 2) {
+            spawnSparks(impactX, impactY, shopSpecialStats.sparkCountBonus, evoColor);
+            matchState.shockwaves.push({
+              x: impactX,
+              y: impactY,
+              radius: 16,
+              maxRadius: Math.round(155 * shopSpecialStats.shockwaveScale),
+              life: 22,
+              maxLife: 22,
+              color: evoColor
+            });
+            // Evolved special meter refund on clean hit
+            if (shopSpecialStats.meterRefund > 0) {
+              attacker.meter = Math.min(100, attacker.meter + shopSpecialStats.meterRefund);
+            }
+            // Evolved Level 2/3 signature callout
+            if (shopSpecialStats.callout) {
+              addFloatingText(defender.x, defender.y - 190, shopSpecialStats.callout, evoColor);
+            }
+            // Distinct Level 3 Apex secondary combat effects
+            if (shopSpecialStats.level >= 3 && !matchState.isAttract) {
+              matchState.shockwaves.push({
+                x: impactX,
+                y: impactY,
+                radius: 26,
+                maxRadius: Math.round(215 * shopSpecialStats.shockwaveScale),
+                life: 26,
+                maxLife: 26,
+                color: '#ffffff'
+              });
+              const eff = shopSpecialStats.effectType;
+              if (eff === 'lifesteal' && attacker.hp > 0) {
+                const heal = Math.max(20, Math.round(dmg * 0.14));
+                attacker.hp = Math.min(attacker.def.maxHp, attacker.hp + heal);
+                spawnSparks(attacker.x, attacker.y - 95, 16, evoColor);
+                addFloatingText(attacker.x, attacker.y - 175, `+${heal} DRAIN`, evoColor);
+              } else if (eff === 'launch') {
+                defender.vy = Math.min(defender.vy, -13.5);
+                defender.grounded = false;
+                defender.juggleHits = Math.max(1, defender.juggleHits || 0);
+                defender.juggleGravityScale = 1;
+              } else if (eff === 'guard_crush') {
+                defender.guard = Math.max(0, defender.guard - 26);
+                defender.vx *= 1.25;
+                spawnSparks(impactX, impactY, 22, evoColor);
+              } else if (eff === 'meter_surge') {
+                attacker.meter = Math.min(100, attacker.meter + 24);
+                spawnSparks(attacker.x, attacker.y - 88, 16, evoColor);
+              } else if (eff === 'echo' && Array.isArray(matchState.pendingEchoes)) {
+                matchState.pendingEchoes.push({
+                  timer: 16,
+                  x: defender.x,
+                  y: defender.y - 95,
+                  attackerNum: attacker.playerNum,
+                  targetNum: defender.playerNum,
+                  dmg: Math.max(28, Math.round(dmg * 0.22)),
+                  color: evoColor,
+                  label: shopSpecialStats.callout || 'ECHO!'
+                });
+              } else if (eff === 'burn' && Array.isArray(matchState.activeDots)) {
+                matchState.activeDots.push({
+                  ticksLeft: 3,
+                  tickTimer: 20,
+                  attackerNum: attacker.playerNum,
+                  targetNum: defender.playerNum,
+                  tickDmg: Math.max(18, Math.round(dmg * 0.11)),
+                  color: evoColor,
+                  label: shopSpecialStats.dotLabel || 'BURN'
+                });
+              }
+            }
+          }
           spawnBlood(impactX, impactY, attacker.facing, isHeavy ? 28 : 12, isHeavy ? 1.25 : 0.85);
           if (isHeavy && !matchState.isAttract) addFloorStain(defender.x + attacker.facing * 18);
 
@@ -9492,6 +10792,64 @@
           const fx = matchState.specialVfx[i];
           fx.life--;
           if (fx.life <= 0) matchState.specialVfx.splice(i, 1);
+        }
+
+        // Tick evolved Level 3 Twin Echo aftershocks & DoT burns
+        if (!matchState.isAttract && matchState.phase === 'FIGHT') {
+          if (Array.isArray(matchState.pendingEchoes)) {
+            for (let i = matchState.pendingEchoes.length - 1; i >= 0; i--) {
+              const ec = matchState.pendingEchoes[i];
+              ec.timer--;
+              if (ec.timer <= 0) {
+                matchState.pendingEchoes.splice(i, 1);
+                const atk = ec.attackerNum === 1 ? matchState.p1 : matchState.p2;
+                const tgt = ec.targetNum === 1 ? matchState.p1 : matchState.p2;
+                if (atk && tgt && tgt.hp > 0) {
+                  const floor = (matchState.matchMode === 'training' && tgt.playerNum === 2) ? 100 : 0;
+                  tgt.hp = Math.max(floor, tgt.hp - ec.dmg);
+                  tgt.hitFlash = 6;
+                  if (atk.playerNum === 1) matchState.p1TotalDmg += ec.dmg;
+                  else matchState.p2TotalDmg += ec.dmg;
+                  matchState.shockwaves.push({ x: tgt.x, y: tgt.y - 95, radius: 18, maxRadius: 210, life: 20, maxLife: 20, color: ec.color });
+                  spawnImpactFlash(tgt.x, tgt.y - 95, 110, ec.color, 0);
+                  spawnSparks(tgt.x, tgt.y - 95, 22, ec.color);
+                  addFloatingText(tgt.x, tgt.y - 170, `${ec.label} -${ec.dmg}`, ec.color);
+                  sound.hitHeavy();
+                  if (matchState.matchMode !== 'training' && tgt.hp <= 0) {
+                    triggerRoundKO(atk, tgt, true);
+                  }
+                }
+              }
+            }
+          }
+          if (Array.isArray(matchState.activeDots)) {
+            for (let i = matchState.activeDots.length - 1; i >= 0; i--) {
+              const dt = matchState.activeDots[i];
+              dt.tickTimer--;
+              if (dt.tickTimer <= 0) {
+                const atk = dt.attackerNum === 1 ? matchState.p1 : matchState.p2;
+                const tgt = dt.targetNum === 1 ? matchState.p1 : matchState.p2;
+                if (!atk || !tgt || tgt.hp <= 0) {
+                  matchState.activeDots.splice(i, 1);
+                  continue;
+                }
+                const floor = (matchState.matchMode === 'training' && tgt.playerNum === 2) ? 100 : 0;
+                tgt.hp = Math.max(floor, tgt.hp - dt.tickDmg);
+                if (atk.playerNum === 1) matchState.p1TotalDmg += dt.tickDmg;
+                else matchState.p2TotalDmg += dt.tickDmg;
+                spawnSparks(tgt.x, tgt.y - 88, 12, dt.color);
+                addFloatingText(tgt.x + (Math.random() - 0.5) * 28, tgt.y - 148, `${dt.label} -${dt.tickDmg}`, dt.color);
+                dt.ticksLeft--;
+                dt.tickTimer = 22;
+                if (matchState.matchMode !== 'training' && tgt.hp <= 0) {
+                  matchState.activeDots.splice(i, 1);
+                  triggerRoundKO(atk, tgt, false);
+                } else if (dt.ticksLeft <= 0) {
+                  matchState.activeDots.splice(i, 1);
+                }
+              }
+            }
+          }
         }
       }
 
@@ -10055,6 +11413,40 @@
           updateCoinDisplays();
           sound.coinEarn();
         }
+
+        // Frozen Blood seasonal event rewards, mission tracking & secret discoveries
+        const resultWinterBox = document.getElementById('resultWinterBox');
+        const resultFrozenBtn = document.getElementById('resultFrozenBtn');
+        let winterReport = null;
+        if (mode !== 'training' && mode !== 'trials' && typeof recordWinterMatchOutcome === 'function') {
+          winterReport = recordWinterMatchOutcome({
+            won: p1WonMatch,
+            arenaId: appState.arenaId,
+            comboCount4Plus: matchState.p1MaxCombo >= 4 ? 1 : 0,
+            winterBout: matchState.winterBout || null,
+            isWinterBoss: Boolean(matchState.isWinterBoss),
+            survivalWave: mode === 'survival' ? appState.survivalWave : 0
+          });
+        }
+        if (resultWinterBox) {
+          if (winterReport && (winterReport.frostCoinsEarned > 0 || winterReport.xpEarned > 0)) {
+            const wParts = [`+${winterReport.frostCoinsEarned} FROST COINS`, `+${winterReport.xpEarned} EVENT XP`];
+            if (winterReport.leveledUpTo) wParts.push(`LEVEL ${winterReport.leveledUpTo} REACHED!`);
+            if (winterReport.newlyDiscoveredSecrets && winterReport.newlyDiscoveredSecrets.length > 0) {
+              wParts.push(`${winterReport.newlyDiscoveredSecrets.length} SECRET${winterReport.newlyDiscoveredSecrets.length > 1 ? 'S' : ''} DISCOVERED!`);
+            }
+            if (matchState.isWinterBoss && p1WonMatch) wParts.push('THE CRYO OVERLORD DEFEATED!');
+            resultWinterBox.textContent = `FROZEN BLOOD · ${wParts.join(' · ')}`;
+            resultWinterBox.classList.add('active');
+          } else {
+            resultWinterBox.classList.remove('active');
+            resultWinterBox.textContent = '';
+          }
+        }
+        if (resultFrozenBtn) {
+          resultFrozenBtn.style.display = (matchState.winterBout || matchState.isWinterBoss || appState.arenaId === 'frostfall') ? 'inline-flex' : 'none';
+        }
+
         if (mode !== 'training') {
           saveAllProgress('match_complete', { toast: true, label: 'Progress Auto-Saved' });
         }
@@ -12939,6 +14331,7 @@
             wallHealthRight: matchState.wallHealthRight,
             floorCracks: matchState.floorCracks,
             bloodStains: matchState.bloodStains,
+            bossPhase: matchState.isWinterBoss ? (matchState.winterBossPhase || 1) : 1,
             p1,
             p2,
             assistP1: showLiveDuel ? matchState.assistP1 : null,
@@ -13245,6 +14638,9 @@
           updateCoinDisplays();
           refreshSettingsUI();
           refreshSelectUI();
+          if (appState.mode === 'SHOP' && typeof renderShopScreen === 'function') renderShopScreen();
+          if (appState.mode === 'FROZEN' && typeof renderFrozenHub === 'function') renderFrozenHub();
+          if (appState.mode === 'CAREER' && typeof renderCareerScreen === 'function') renderCareerScreen();
         } else {
           sound.deny();
           godModeMsg.textContent = 'Incorrect password. Access denied.';
@@ -13264,6 +14660,9 @@
         updateCoinDisplays();
         refreshSettingsUI();
         refreshSelectUI();
+        if (appState.mode === 'SHOP' && typeof renderShopScreen === 'function') renderShopScreen();
+        if (appState.mode === 'FROZEN' && typeof renderFrozenHub === 'function') renderFrozenHub();
+        if (appState.mode === 'CAREER' && typeof renderCareerScreen === 'function') renderCareerScreen();
       }
 
       function applyControlPreset(presetKey) {
@@ -13303,6 +14702,14 @@
             returnFromSettings();
           } else if (appState.mode === 'CAREER') {
             closeCareerScreen();
+          } else if (appState.mode === 'SHOP') {
+            closeShopScreen();
+          } else if (appState.mode === 'FROZEN') {
+            if (frozenIntroOverlay && frozenIntroOverlay.classList.contains('active')) {
+              finishFrozenIntro();
+            } else {
+              closeFrozenHub();
+            }
           }
           return;
         }
@@ -13767,6 +15174,13 @@
         showScreen('menu');
       });
 
+      const resultFrozenBtnEl = document.getElementById('resultFrozenBtn');
+      if (resultFrozenBtnEl) {
+        resultFrozenBtnEl.addEventListener('click', () => {
+          openFrozenHub(matchState.isWinterBoss ? 'hidden' : (matchState.winterBout ? 'tournament' : 'overview'));
+        });
+      }
+
       // Override rematchBtn to handle Arcade Ladder & Survival progression cleanly
       rematchBtn.removeEventListener('click', startNewMatch);
       rematchBtn.addEventListener('click', () => {
@@ -13904,8 +15318,17 @@
       // Skin palette cyclers
       function cycleSkin(slot) {
         const key = slot === 1 ? 'p1Skin' : 'p2Skin';
-        const cur = VALID_SKINS.indexOf(appState[key]);
-        appState[key] = VALID_SKINS[(cur + 1) % VALID_SKINS.length];
+        const available = [...BASE_SKINS];
+        if (typeof frozenState !== 'undefined' && frozenState && Array.isArray(frozenState.ownedShopItems) && window.FROZEN_BLOOD) {
+          WINTER_SKINS.forEach((sk) => {
+            const matchItem = window.FROZEN_BLOOD.WINTER_SHOP_ITEMS.find((i) => i.skinId === sk);
+            if (matchItem && frozenState.ownedShopItems.includes(matchItem.id)) {
+              available.push(sk);
+            }
+          });
+        }
+        const cur = Math.max(0, available.indexOf(appState[key]));
+        appState[key] = available[(cur + 1) % available.length];
         safeWriteStorage(slot === 1 ? 'bc_p1_skin' : 'bc_p2_skin', appState[key]);
         sound.hitLight();
         refreshSelectUI();
@@ -14019,16 +15442,16 @@
           const auras = (window.ASTRA_MATH && window.ASTRA_MATH.WEAPON_AURAS) || [];
           const vfx = (window.ASTRA_MATH && window.ASTRA_MATH.KO_VFX_STYLES) || [];
           careerBody.innerHTML = `
-            <div class="shop-section-title">Weapon &amp; Limb Auras (${appState.coins} Coins)</div>
+            <div class="shop-section-title">Weapon &amp; Limb Auras (${appState.godMode ? 'ALL UNLOCKED · GOD MODE' : `${appState.coins} Coins`})</div>
             <div class="shop-grid">${auras.map((a) => {
-              const owned = appState.cosmetics.ownedAuras.includes(a.id);
+              const owned = appState.godMode || appState.cosmetics.ownedAuras.includes(a.id);
               const eq = appState.cosmetics.equippedAura === a.id;
               return `<div class="shop-card ${eq ? 'equipped' : ''}">
                 <div class="shop-card-top">
                   <span class="shop-name">${a.name}</span>
                   <span class="shop-swatch" style="background:${a.color || '#27272a'}"></span>
                 </div>
-                <div class="shop-desc">${a.price === 0 ? 'Default visual' : `${a.price} Coins`}</div>
+                <div class="shop-desc">${appState.godMode ? 'Unlocked · God Mode' : (a.price === 0 ? 'Default visual' : `${a.price} Coins`)}</div>
                 <button type="button" class="shop-action-btn ${eq ? 'active' : (owned ? 'equip' : 'buy')}" data-shop-kind="aura" data-shop-id="${a.id}" data-shop-price="${a.price}">
                   ${eq ? 'EQUIPPED' : (owned ? 'EQUIP' : `BUY · ${a.price}C`)}
                 </button>
@@ -14036,7 +15459,7 @@
             }).join('')}</div>
             <div class="shop-section-title">KO Finisher VFX</div>
             <div class="shop-grid">${vfx.map((v) => {
-              const owned = appState.cosmetics.ownedKoVfx.includes(v.id);
+              const owned = appState.godMode || appState.cosmetics.ownedKoVfx.includes(v.id);
               const eq = appState.cosmetics.equippedKoVfx === v.id;
               return `<div class="shop-card ${eq ? 'equipped' : ''}">
                 <div class="shop-card-top">
@@ -14055,7 +15478,7 @@
               const id = btn.dataset.shopId;
               const ownedArr = kind === 'aura' ? appState.cosmetics.ownedAuras : appState.cosmetics.ownedKoVfx;
               const eqKey = kind === 'aura' ? 'equippedAura' : 'equippedKoVfx';
-              if (ownedArr.includes(id)) {
+              if (appState.godMode || ownedArr.includes(id)) {
                 appState.cosmetics[eqKey] = id;
                 saveCosmetics();
                 sound.hitLight();
@@ -14441,6 +15864,10 @@
             intensity = 1;
           }
           window.ASTRA_MUSIC.setIntensity(intensity);
+          if (typeof window.ASTRA_MUSIC.setWinterMode === 'function') {
+            const isWinterMusic = appState.mode === 'FROZEN' || appState.arenaId === 'frostfall' || Boolean(matchState.winterBout) || Boolean(matchState.isWinterBoss);
+            window.ASTRA_MUSIC.setWinterMode(isWinterMusic);
+          }
         }
 
         if (appState.mode === 'MATCH') {
@@ -14470,7 +15897,1209 @@
         }
       }
 
+      // =========================================================================
+      // BLOOD CIRCUIT: FROZEN BLOOD — WINTERJAM 2026–2027 CONTROLLER
+      // Pure localStorage persistence (mirrored into bloodCircuitAutoSave.frozenBlood)
+      // All UI text rendered safely with textContent (zero raw HTML interpolation)
+      // =========================================================================
+      const openFrozenBloodBtn = document.getElementById('openFrozenBloodBtn');
+      const closeFrozenHubBtn = document.getElementById('closeFrozenHubBtn');
+      const frozenHubScreen = document.getElementById('frozenHubScreen');
+      const frozenHubBody = document.getElementById('frozenHubBody');
+      const frozenHubToast = document.getElementById('frozenHubToast');
+      const frozenCountdownChip = document.getElementById('frozenCountdownChip');
+      const frozenCoinsChip = document.getElementById('frozenCoinsChip');
+      const frozenLevelLabel = document.getElementById('frozenLevelLabel');
+      const frozenXpLabel = document.getElementById('frozenXpLabel');
+      const frozenXpFill = document.getElementById('frozenXpFill');
+      const frozenNavBtns = Array.from(document.querySelectorAll('.frozen-nav-btn'));
+      const frozenIntroOverlay = document.getElementById('frozenIntroOverlay');
+      const frozenIntroKicker = document.getElementById('frozenIntroKicker');
+      const frozenIntroTitle = document.getElementById('frozenIntroTitle');
+      const frozenIntroText = document.getElementById('frozenIntroText');
+      const frozenIntroNextBtn = document.getElementById('frozenIntroNextBtn');
+      const frozenIntroSkipBtn = document.getElementById('frozenIntroSkipBtn');
+      const frozenIntroDots = Array.from(document.querySelectorAll('.frozen-intro-dot'));
+      const frozenSnowCanvas = document.getElementById('frozenSnowCanvas');
+
+      const FROZEN_INTRO_SLIDES = [
+        {
+          kicker: 'WinterJam 2026–2027 · Sector 00 Alert',
+          title: 'The Frozen Breach',
+          text: 'Beneath the underground fighting district, temperature sensors just dropped past -80°C. Something sealed for decades has finally torn open.'
+        },
+        {
+          kicker: 'Archived Facility · Reactivated',
+          title: 'Facility Frostfall',
+          text: 'The abandoned cryo-research complex beneath the pit is humming again. Its containment cores glow cyan under layers of ancient ice.'
+        },
+        {
+          kicker: 'Special Championship',
+          title: 'Enter Frozen Blood',
+          text: 'Fight the Winter Tournament, complete seasonal missions, earn Frost Coins, uncover hidden logs, and confront what waits below.'
+        }
+      ];
+
+      let frozenState = null;
+      let frozenActiveTab = 'overview';
+      let frozenMissionFilter = 'daily';
+      let frozenShopFilter = 'skins';
+      let frozenIntroIdx = 0;
+      let frozenToastTimer = null;
+      let frozenSnowRaf = null;
+      let frozenSnowFlakes = [];
+
+      function getFB() {
+        return window.FROZEN_BLOOD || null;
+      }
+
+      function loadFrozenState() {
+        const fb = getFB();
+        let raw = null;
+        try {
+          const s = localStorage.getItem(fb ? fb.FROZEN_BLOOD_STORAGE_KEY : 'bloodCircuitFrozenBlood_v1');
+          if (s) raw = JSON.parse(s);
+        } catch {}
+        if (!raw) {
+          const snap = readAutoSaveSnapshot();
+          if (snap && snap.frozenBlood) raw = snap.frozenBlood;
+        }
+        if (fb && typeof fb.normalizeFrozenBloodState === 'function') {
+          frozenState = fb.normalizeFrozenBloodState(raw);
+        } else {
+          frozenState = raw || {
+            version: 1, eventId: 'winterjam_2026_2027', introSeen: false,
+            frostCoins: 0, totalFrostCoinsEarned: 0, eventXp: 0, eventWins: 0,
+            dailyDateKey: '', weeklyKey: '',
+            dailyProgress: {}, weeklyProgress: {}, specialProgress: {},
+            claimedMissions: [], claimedPassLevels: [], ownedShopItems: [],
+            equippedCosmetics: { title: 'Pit Contender' },
+            tournamentClearedBouts: [], tournamentCompletedCount: 0,
+            bossDefeatedCount: 0, discoveredSecrets: [], claimedRewardsLog: []
+          };
+        }
+        return frozenState;
+      }
+
+      function ensureFrozenState() {
+        if (!frozenState) loadFrozenState();
+        else if (getFB() && frozenState.version !== 1) loadFrozenState();
+        return frozenState;
+      }
+
+      function saveFrozenState(reason) {
+        const fb = getFB();
+        if (!frozenState) return;
+        try {
+          localStorage.setItem(fb ? fb.FROZEN_BLOOD_STORAGE_KEY : 'bloodCircuitFrozenBlood_v1', JSON.stringify(frozenState));
+        } catch {}
+        saveAllProgress(reason || 'frozen_blood_save');
+      }
+
+      function showFrozenToast(msg) {
+        if (!frozenHubToast) return;
+        frozenHubToast.textContent = msg;
+        frozenHubToast.classList.add('show');
+        if (frozenToastTimer) clearTimeout(frozenToastTimer);
+        frozenToastTimer = setTimeout(() => {
+          frozenHubToast.classList.remove('show');
+          frozenToastTimer = null;
+        }, 2300);
+      }
+
+      function makeEl(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function recordWinterMatchOutcome(event) {
+        const fb = getFB();
+        if (!fb || typeof fb.recordWinterMatchEvent !== 'function') return null;
+        ensureFrozenState();
+        const tourneyCompleted = Boolean(
+          event.won && event.winterBout && event.winterBout.isFinal
+        );
+        const isElite = Boolean(event.winterBout && event.winterBout.roundNumber >= 3);
+        const res = fb.recordWinterMatchEvent(frozenState, {
+          won: event.won,
+          arenaId: event.arenaId,
+          comboCount4Plus: event.comboCount4Plus || 0,
+          isWinterBout: Boolean(event.winterBout),
+          isEliteBout: isElite,
+          isBossBout: Boolean(event.isWinterBoss),
+          survivalWave: event.survivalWave || 0,
+          tournamentBoutId: event.winterBout ? event.winterBout.id : undefined,
+          tournamentCompleted: tourneyCompleted
+        });
+        frozenState = res.nextState;
+        saveFrozenState('winter_match_outcome');
+        return res;
+      }
+
+      function renderFrozenSnowLoop() {
+        if (!frozenSnowCanvas || appState.mode !== 'FROZEN') {
+          frozenSnowRaf = null;
+          return;
+        }
+        const sctx = frozenSnowCanvas.getContext('2d');
+        if (!sctx) return;
+        const w = frozenSnowCanvas.width;
+        const h = frozenSnowCanvas.height;
+        if (frozenSnowFlakes.length === 0) {
+          for (let i = 0; i < 85; i++) {
+            frozenSnowFlakes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1 + Math.random() * 2.4,
+              vx: -0.35 + Math.random() * 0.7,
+              vy: 0.45 + Math.random() * 1.15,
+              a: 0.25 + Math.random() * 0.6
+            });
+          }
+        }
+        sctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < frozenSnowFlakes.length; i++) {
+          const fl = frozenSnowFlakes[i];
+          fl.x += fl.vx;
+          fl.y += fl.vy;
+          if (fl.y > h + 4) { fl.y = -4; fl.x = Math.random() * w; }
+          if (fl.x < -4) fl.x = w + 4;
+          if (fl.x > w + 4) fl.x = -4;
+          sctx.beginPath();
+          sctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          sctx.fillStyle = `rgba(207, 250, 254, ${fl.a})`;
+          sctx.fill();
+        }
+        frozenSnowRaf = requestAnimationFrame(renderFrozenSnowLoop);
+      }
+
+      function updateFrozenHeader() {
+        const fb = getFB();
+        ensureFrozenState();
+        if (frozenCountdownChip) {
+          frozenCountdownChip.textContent = fb ? fb.getWinterCountdownLabel() : 'WINTERJAM 2026–2027';
+        }
+        if (frozenCoinsChip) {
+          frozenCoinsChip.textContent = `${frozenState.frostCoins} FROST COINS`;
+        }
+        if (fb && typeof fb.getWinterLevelFromXp === 'function') {
+          const lvl = fb.getWinterLevelFromXp(frozenState.eventXp);
+          if (frozenLevelLabel) frozenLevelLabel.textContent = `LVL ${lvl.level}`;
+          if (frozenXpLabel) frozenXpLabel.textContent = lvl.isMax ? 'MAX LEVEL' : `${lvl.currentXp}/${lvl.nextLevelXp} XP`;
+          if (frozenXpFill) frozenXpFill.style.width = `${Math.round(lvl.progressRatio * 100)}%`;
+        }
+      }
+
+      function launchWinterBout(bout) {
+        sound.ensure();
+        appState.arenaId = bout.arenaId || 'frostfall';
+        setArenaId(appState.arenaId);
+        startNewMatch({ mode: 'versus', winterBout: bout });
+      }
+
+      function launchCryoOverlord() {
+        sound.ensure();
+        const fb = getFB();
+        if (!fb) return;
+        const status = fb.isCryoOverlordUnlocked(ensureFrozenState());
+        if (!appState.godMode && !status.unlocked) {
+          showFrozenToast('Complete the unlock checklist first.');
+          return;
+        }
+        appState.arenaId = 'frostfall';
+        setArenaId('frostfall');
+        startNewMatch({ mode: 'versus', winterBoss: true });
+      }
+
+      function enterFrostfallArena() {
+        sound.ensure();
+        appState.arenaId = 'frostfall';
+        setArenaId('frostfall');
+        appState.mode = 'SELECT';
+        refreshSelectUI();
+        showScreen('select');
+      }
+
+      function renderFrozenOverview(body, fb, st) {
+        const lvl = fb.getWinterLevelFromXp(st.eventXp);
+        const pct = fb.getWinterEventCompletionPercent(st);
+        const hero = makeEl('div', 'frozen-grid-2');
+
+        const mainCard = makeEl('div', 'frozen-card highlight');
+        mainCard.appendChild(makeEl('div', 'frozen-card-kicker', 'Active Seasonal Event · WinterJam 2026–2027'));
+        mainCard.appendChild(makeEl('div', 'frozen-card-title', 'The Frozen Breach'));
+        mainCard.appendChild(makeEl('div', 'frozen-card-text', 'An abandoned cryogenic research complex beneath the pit has reactivated. Enter Frostfall, climb the 4-round Winter Tournament, earn Frost Coins, and confront what sleeps behind Sector 00.'));
+        const progRow = makeEl('div', '');
+        progRow.style.marginTop = '4px';
+        progRow.appendChild(makeEl('div', 'frozen-card-kicker', `Event Completion · ${pct}%`));
+        const bar = makeEl('div', 'frozen-xp-bar');
+        const fill = makeEl('div', 'frozen-xp-fill');
+        fill.style.width = `${pct}%`;
+        bar.appendChild(fill);
+        progRow.appendChild(bar);
+        mainCard.appendChild(progRow);
+        const btnRow = makeEl('div', '');
+        btnRow.style.display = 'flex';
+        btnRow.style.gap = '8px';
+        btnRow.style.flexWrap = 'wrap';
+        btnRow.style.marginTop = '6px';
+        const b1 = makeEl('button', 'frozen-btn', 'Enter Tournament');
+        b1.type = 'button';
+        b1.addEventListener('click', () => switchFrozenTab('tournament'));
+        const b2 = makeEl('button', 'frozen-btn ghost', 'Frostfall Arena');
+        b2.type = 'button';
+        b2.addEventListener('click', () => enterFrostfallArena());
+        const b3 = makeEl('button', 'frozen-btn ghost', 'Replay Intro');
+        b3.type = 'button';
+        b3.addEventListener('click', () => startFrozenIntro());
+        btnRow.append(b1, b2, b3);
+        mainCard.appendChild(btnRow);
+        hero.appendChild(mainCard);
+
+        const feat = makeEl('div', 'frozen-card');
+        feat.appendChild(makeEl('div', 'frozen-card-kicker', 'Featured Reward Preview'));
+        feat.appendChild(makeEl('div', 'frozen-card-title', 'Frozen Blood Champion'));
+        const sw = makeEl('div', 'frozen-swatch-bar');
+        sw.style.background = 'linear-gradient(90deg, #071019, #0e7490, #22d3ee, #f8fafc)';
+        feat.appendChild(sw);
+        feat.appendChild(makeEl('div', 'frozen-card-text', `Reach Event Level 10 (currently LVL ${lvl.level}) to claim the prestigious Frozen Blood Champion title, Winter Skins, and exclusive Cryo cosmetics.`));
+        const fbRow = makeEl('div', '');
+        fbRow.style.display = 'flex';
+        fbRow.style.gap = '8px';
+        fbRow.style.marginTop = '6px';
+        const sBtn = makeEl('button', 'frozen-btn', 'Open Winter Shop');
+        sBtn.type = 'button';
+        sBtn.addEventListener('click', () => switchFrozenTab('shop'));
+        const rBtn = makeEl('button', 'frozen-btn ghost', 'Rewards Track');
+        rBtn.type = 'button';
+        rBtn.addEventListener('click', () => switchFrozenTab('rewards'));
+        fbRow.append(sBtn, rBtn);
+        feat.appendChild(fbRow);
+        hero.appendChild(feat);
+        body.appendChild(hero);
+
+        body.appendChild(makeEl('div', 'frozen-card-kicker', 'Storyline Chapters'));
+        const chapGrid = makeEl('div', 'frozen-grid-3');
+        fb.WINTER_STORY_CHAPTERS.forEach((ch) => {
+          const unlocked =
+            Boolean(appState.godMode) ||
+            ch.order === 1 ||
+            (ch.order === 2 && st.eventWins >= 1) ||
+            (ch.order === 3 && st.discoveredSecrets.includes('sec_02')) ||
+            (ch.order === 4 && st.tournamentClearedBouts.length >= 2) ||
+            (ch.order === 5 && st.bossDefeatedCount > 0);
+          const card = makeEl('div', `frozen-card ${unlocked ? 'highlight' : ''}`);
+          card.appendChild(makeEl('div', 'frozen-card-kicker', `CH 0${ch.order} · ${unlocked ? ch.speaker : 'LOCKED'}`));
+          card.appendChild(makeEl('div', 'frozen-card-title', ch.title));
+          card.appendChild(makeEl('div', 'frozen-card-text', unlocked ? ch.text : `Unlock: ${ch.unlockRequirement}`));
+          chapGrid.appendChild(card);
+        });
+        body.appendChild(chapGrid);
+      }
+
+      function renderFrozenTournament(body, fb, st) {
+        body.appendChild(makeEl('div', 'frozen-card-kicker', 'Winter Tournament · 4 Escalating Rounds · Best of 3'));
+        const grid = makeEl('div', 'frozen-grid-2');
+        fb.WINTER_TOURNAMENT_BOUTS.forEach((bout, idx) => {
+          const cleared = st.tournamentClearedBouts.includes(bout.id);
+          const prevCleared = Boolean(appState.godMode) || idx === 0 || st.tournamentClearedBouts.includes(fb.WINTER_TOURNAMENT_BOUTS[idx - 1].id);
+          const card = makeEl('div', `frozen-card ${cleared ? 'done' : (prevCleared ? 'highlight' : '')}`);
+          card.appendChild(makeEl('div', 'frozen-card-kicker', `ROUND ${bout.roundNumber} · ${bout.roundTitle} · ${cleared ? 'CLEARED' : (prevCleared ? 'AVAILABLE' : 'LOCKED')}`));
+          card.appendChild(makeEl('div', 'frozen-card-title', `${bout.boutTitle}: ${bout.opponentName}`));
+          card.appendChild(makeEl('div', 'frozen-card-text', `${bout.introLine}`));
+          const meta = makeEl('div', 'frozen-card-kicker', `ARENA: ${bout.arenaId.toUpperCase()} · AI: ${bout.difficulty.toUpperCase()} · +${bout.rewardFrostCoins} FC · +${bout.rewardXp} XP`);
+          meta.style.color = '#94a3b8';
+          card.appendChild(meta);
+          const btn = makeEl('button', `frozen-btn ${cleared ? 'ghost' : ''}`, cleared ? 'Rematch Bout' : (prevCleared ? 'Fight Bout' : 'Clear Previous First'));
+          btn.type = 'button';
+          btn.disabled = !prevCleared;
+          btn.addEventListener('click', () => launchWinterBout(bout));
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+        body.appendChild(grid);
+      }
+
+      function renderFrozenArena(body) {
+        const card = makeEl('div', 'frozen-card highlight');
+        card.appendChild(makeEl('div', 'frozen-card-kicker', 'Featured 3D Seasonal Arena'));
+        card.appendChild(makeEl('div', 'frozen-card-title', 'Frostfall: The Abandoned Facility'));
+        card.appendChild(makeEl('div', 'frozen-card-text', 'An industrial underground research complex frozen solid by The Frozen Breach. Fight between twin pulsing cryo containment chambers beneath sealed bulkhead doors, hanging icicle formations, drifting snow, and cold mist.'));
+        const features = makeEl('div', 'frozen-grid-3');
+        [
+          ['Stage Hazard', 'CRYO BREACH — telegraphed vertical cyan discharge beam dealing 85 damage on direct hit (disableable in modifiers).'],
+          ['Visual Atmosphere', 'Wet clearcoat frosted steel deck, hanging icicles, snow-covered containers, flickering lab security light, and drifting snowfall.'],
+          ['Audio & Integration', 'Custom crystalline minor soundtrack theme switches on automatically in Frostfall and Winter Event bouts.']
+        ].forEach(([t, d]) => {
+          const fc = makeEl('div', 'frozen-card');
+          fc.appendChild(makeEl('div', 'frozen-card-kicker', t));
+          fc.appendChild(makeEl('div', 'frozen-card-text', d));
+          features.appendChild(fc);
+        });
+        card.appendChild(features);
+        const row = makeEl('div', '');
+        row.style.display = 'flex';
+        row.style.gap = '10px';
+        row.style.marginTop = '8px';
+        const btn = makeEl('button', 'frozen-btn', 'Fight in Frostfall (Select Fighter)');
+        btn.type = 'button';
+        btn.addEventListener('click', () => enterFrostfallArena());
+        const quickBtn = makeEl('button', 'frozen-btn ghost', 'Quick Match in Frostfall');
+        quickBtn.type = 'button';
+        quickBtn.addEventListener('click', () => {
+          sound.ensure();
+          appState.arenaId = 'frostfall';
+          setArenaId('frostfall');
+          startNewMatch({ mode: 'versus' });
+        });
+        row.append(btn, quickBtn);
+        card.appendChild(row);
+        body.appendChild(card);
+      }
+
+      function renderFrozenMissions(body, fb, st) {
+        const filters = makeEl('div', '');
+        filters.style.display = 'flex';
+        filters.style.gap = '8px';
+        ['daily', 'weekly', 'special'].forEach((cat) => {
+          const b = makeEl('button', `frozen-nav-btn ${frozenMissionFilter === cat ? 'active' : ''}`, `${cat.toUpperCase()} MISSIONS`);
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            frozenMissionFilter = cat;
+            renderFrozenHub();
+          });
+          filters.appendChild(b);
+        });
+        body.appendChild(filters);
+
+        const list = fb.WINTER_MISSIONS.filter((m) => m.category === frozenMissionFilter);
+        const grid = makeEl('div', 'frozen-grid-2');
+        list.forEach((m) => {
+          const prog = fb.getWinterMissionProgress(st, m);
+          const claimed = st.claimedMissions.includes(m.id);
+          const ready = !claimed && prog >= m.target;
+          const card = makeEl('div', `frozen-card ${claimed ? 'done' : (ready ? 'highlight' : '')}`);
+          card.appendChild(makeEl('div', 'frozen-card-kicker', `${m.difficulty} · ${prog}/${m.target} · +${m.rewardFrostCoins} FC · +${m.rewardXp} XP`));
+          card.appendChild(makeEl('div', 'frozen-card-title', m.title));
+          card.appendChild(makeEl('div', 'frozen-card-text', m.desc));
+          const bar = makeEl('div', 'frozen-xp-bar');
+          const fill = makeEl('div', 'frozen-xp-fill');
+          fill.style.width = `${Math.min(100, Math.round((prog / Math.max(1, m.target)) * 100))}%`;
+          bar.appendChild(fill);
+          card.appendChild(bar);
+          const btn = makeEl('button', `frozen-btn ${claimed ? 'ghost' : ''}`, claimed ? 'Claimed' : (ready ? 'Claim Reward' : 'In Progress'));
+          btn.type = 'button';
+          btn.disabled = !ready;
+          btn.addEventListener('click', () => {
+            const res = fb.claimWinterMissionReward(frozenState, m.id);
+            if (res.ok) {
+              frozenState = res.nextState;
+              saveFrozenState('winter_mission_claim');
+              sound.coinEarn();
+              showFrozenToast(`Claimed +${res.frostCoinsGranted} Frost Coins & +${res.xpGranted} XP!`);
+              renderFrozenHub();
+            } else {
+              showFrozenToast(res.reason || 'Unable to claim.');
+            }
+          });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+        body.appendChild(grid);
+      }
+
+      function renderFrozenRewards(body, fb, st) {
+        const lvlInfo = fb.getWinterLevelFromXp(st.eventXp);
+        body.appendChild(makeEl('div', 'frozen-card-kicker', `Seasonal Pass Track · Current Level ${lvlInfo.level}/10 · ${st.eventXp} XP`));
+        const grid = makeEl('div', 'frozen-grid-2');
+        fb.WINTER_PASS_LEVELS.forEach((tier) => {
+          const claimed = st.claimedPassLevels.includes(tier.level);
+          const unlocked = Boolean(appState.godMode) || lvlInfo.level >= tier.level;
+          const card = makeEl('div', `frozen-card ${claimed ? 'done' : (unlocked ? 'highlight' : '')}`);
+          card.appendChild(makeEl('div', 'frozen-card-kicker', `LEVEL ${tier.level} · ${tier.xpRequired} XP REQUIRED`));
+          card.appendChild(makeEl('div', 'frozen-card-title', tier.rewardName));
+          card.appendChild(makeEl('div', 'frozen-card-text', `${tier.rewardDesc} (+${tier.rewardFrostCoins} Frost Coins)`));
+          const godOwned = Boolean(appState.godMode) && !claimed && lvlInfo.level < tier.level;
+          const btn = makeEl('button', `frozen-btn ${claimed || godOwned ? 'ghost' : ''}`, claimed ? 'Claimed' : (godOwned ? 'Unlocked · God' : (unlocked ? 'Claim Tier' : 'Locked')));
+          btn.type = 'button';
+          btn.disabled = !unlocked || claimed || godOwned;
+          btn.addEventListener('click', () => {
+            const res = fb.claimWinterPassLevelReward(frozenState, tier.level);
+            if (res.ok) {
+              frozenState = res.nextState;
+              saveFrozenState('winter_pass_claim');
+              sound.coinEarn();
+              showFrozenToast(`Unlocked Level ${tier.level}: ${tier.rewardName}!`);
+              renderFrozenHub();
+            } else {
+              showFrozenToast(res.reason || 'Locked.');
+            }
+          });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+        body.appendChild(grid);
+      }
+
+      function renderFrozenShop(body, fb, st) {
+        const filters = makeEl('div', '');
+        filters.style.display = 'flex';
+        filters.style.gap = '6px';
+        filters.style.flexWrap = 'wrap';
+        [
+          ['skins', 'Winter Skins'],
+          ['accessories', 'Accessories'],
+          ['victory', 'Victory FX'],
+          ['profile', 'Profile'],
+          ['arena', 'Arena Effects'],
+          ['special', 'Special Rewards']
+        ].forEach(([id, label]) => {
+          const b = makeEl('button', `frozen-nav-btn ${frozenShopFilter === id ? 'active' : ''}`, label);
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            frozenShopFilter = id;
+            renderFrozenHub();
+          });
+          filters.appendChild(b);
+        });
+        body.appendChild(filters);
+
+        const items = fb.WINTER_SHOP_ITEMS.filter((i) => i.category === frozenShopFilter);
+        const grid = makeEl('div', 'frozen-grid-3');
+        items.forEach((item) => {
+          const owned = Boolean(appState.godMode) || st.ownedShopItems.includes(item.id);
+          const req = fb.isShopItemRequirementMet(st, item);
+          const reqMet = Boolean(appState.godMode) || req.met;
+          const isEquipped =
+            st.equippedCosmetics.accessory === item.id ||
+            st.equippedCosmetics.victoryFx === item.id ||
+            st.equippedCosmetics.profileBadge === item.id ||
+            st.equippedCosmetics.arenaEffect === item.id ||
+            (item.skinId && appState.p1Skin === item.skinId);
+
+          const card = makeEl('div', `frozen-card ${owned ? 'done' : (reqMet ? 'highlight' : '')}`);
+          const sw = makeEl('div', 'frozen-swatch-bar');
+          sw.style.background = `linear-gradient(90deg, ${item.secondaryHex}, ${item.accentHex})`;
+          card.appendChild(sw);
+          card.appendChild(makeEl('div', 'frozen-card-kicker', owned ? (isEquipped ? 'EQUIPPED' : (appState.godMode ? 'OWNED · GOD MODE' : 'OWNED')) : `${item.price} FROST COINS`));
+          card.appendChild(makeEl('div', 'frozen-card-title', item.name));
+          card.appendChild(makeEl('div', 'frozen-card-text', item.desc));
+          if (!owned && !reqMet) {
+            const rl = makeEl('div', 'frozen-card-kicker', `LOCKED: ${req.label}`);
+            rl.style.color = '#fbbf24';
+            card.appendChild(rl);
+          }
+
+          const btn = makeEl('button', `frozen-btn ${isEquipped ? 'ghost' : ''}`, owned ? (isEquipped ? 'Equipped' : 'Equip') : (reqMet ? `Buy · ${item.price} FC` : 'Locked'));
+          btn.type = 'button';
+          btn.disabled = owned ? isEquipped : (!reqMet || st.frostCoins < item.price);
+          btn.addEventListener('click', () => {
+            if (!owned) {
+              const res = fb.purchaseWinterShopItem(frozenState, item.id);
+              if (!res.ok) {
+                showFrozenToast(res.reason || 'Purchase failed.');
+                return;
+              }
+              frozenState = res.nextState;
+              saveFrozenState('winter_shop_buy');
+              sound.coinEarn();
+              showFrozenToast(`Purchased ${item.name}!`);
+              renderFrozenHub();
+            } else {
+              if (item.skinId) {
+                appState.p1Skin = item.skinId;
+                safeWriteStorage('bc_p1_skin', item.skinId);
+              } else if (item.category === 'accessories') {
+                frozenState.equippedCosmetics.accessory = item.id;
+              } else if (item.category === 'victory') {
+                frozenState.equippedCosmetics.victoryFx = item.id;
+              } else if (item.category === 'profile') {
+                frozenState.equippedCosmetics.profileBadge = item.id;
+              } else if (item.category === 'arena') {
+                frozenState.equippedCosmetics.arenaEffect = item.id;
+              } else if (item.category === 'special') {
+                frozenState.equippedCosmetics.title = item.name;
+              }
+              saveFrozenState('winter_shop_equip');
+              sound.hitLight();
+              showFrozenToast(`Equipped ${item.name}!`);
+              renderFrozenHub();
+            }
+          });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+        body.appendChild(grid);
+      }
+
+      function renderFrozenHidden(body, fb, st) {
+        const unlock = fb.isCryoOverlordUnlocked(st);
+        const bossUnlocked = Boolean(appState.godMode) || unlock.unlocked;
+        const boss = fb.CRYO_OVERLORD_BOSS;
+        const bossCard = makeEl('div', `frozen-card ${bossUnlocked ? 'highlight' : ''}`);
+        bossCard.appendChild(makeEl('div', 'frozen-card-kicker', `Secret Final Boss · ${st.bossDefeatedCount > 0 ? `DEFEATED (${st.bossDefeatedCount}×)` : (appState.godMode ? 'UNLOCKED · GOD MODE' : (bossUnlocked ? 'UNLOCKED' : 'SEALED'))}`));
+        bossCard.appendChild(makeEl('div', 'frozen-card-title', boss.name));
+        bossCard.appendChild(makeEl('div', 'frozen-card-text', 'Three escalating combat phases inside Frostfall: Phase 1 (Frozen Awakening), Phase 2 (Cryogenic Power at ≤66% HP), and Phase 3 (Absolute Zero at ≤33% HP with cyan facility overdrive).'));
+        const cl = makeEl('div', 'frozen-grid-2');
+        unlock.checks.forEach((c) => {
+          const done = Boolean(appState.godMode) || c.done;
+          const item = makeEl('div', 'frozen-card-kicker', `${done ? '[DONE]' : '[OPEN]'} ${c.label}`);
+          item.style.color = done ? '#34d399' : '#94a3b8';
+          cl.appendChild(item);
+        });
+        bossCard.appendChild(cl);
+        const bBtn = makeEl('button', 'frozen-btn', bossUnlocked ? 'Challenge The Cryo Overlord' : 'Boss Sealed — Complete Requirements');
+        bBtn.type = 'button';
+        bBtn.disabled = !bossUnlocked;
+        bBtn.addEventListener('click', () => launchCryoOverlord());
+        bossCard.appendChild(bBtn);
+        body.appendChild(bossCard);
+
+        body.appendChild(makeEl('div', 'frozen-card-kicker', `Hidden Secrets & Research Logs (${appState.godMode ? fb.FROZEN_SECRETS.length : st.discoveredSecrets.length}/${fb.FROZEN_SECRETS.length})`));
+        const sGrid = makeEl('div', 'frozen-grid-3');
+        fb.FROZEN_SECRETS.forEach((sec) => {
+          const found = Boolean(appState.godMode) || st.discoveredSecrets.includes(sec.id);
+          const sc = makeEl('div', `frozen-card ${found ? 'done' : ''}`);
+          sc.appendChild(makeEl('div', 'frozen-card-kicker', `${sec.code} · ${found ? 'DISCOVERED' : sec.discoveryMode.toUpperCase()}`));
+          sc.appendChild(makeEl('div', 'frozen-card-title', sec.title));
+          sc.appendChild(makeEl('div', 'frozen-card-text', found ? sec.documentText : `Hint: ${sec.hint}`));
+          if (!found && sec.discoveryMode === 'interactive') {
+            const dBtn = makeEl('button', 'frozen-btn', sec.id === 'sec_01' ? 'Inspect Terminal' : 'Scan Cryo Anomaly');
+            dBtn.type = 'button';
+            dBtn.addEventListener('click', () => {
+              const res = fb.discoverFrozenSecret(frozenState, sec.id);
+              if (res.ok) {
+                frozenState = res.nextState;
+                saveFrozenState('winter_secret_found');
+                sound.coinEarn();
+                showFrozenToast(`Secret Found: ${sec.title} (+${res.frostCoinsGranted} FC, +${res.xpGranted} XP)`);
+                renderFrozenHub();
+              }
+            });
+            sc.appendChild(dBtn);
+          }
+          sGrid.appendChild(sc);
+        });
+        body.appendChild(sGrid);
+      }
+
+      function renderFrozenLeaderboard(body, fb, st) {
+        const note = makeEl('div', 'frozen-card highlight');
+        note.appendChild(makeEl('div', 'frozen-card-kicker', 'Local Standings Only · Honest Client Profile'));
+        note.appendChild(makeEl('div', 'frozen-card-text', 'Blood Circuit saves all progress locally in this browser with no backend server. This board displays your real verified Winter Event standings. Cross-player global rankings require an online backend service.'));
+        body.appendChild(note);
+
+        const rows = fb.buildLocalWinterLeaderboard(st, appState.p1Name || 'CONTENDER');
+        const tbl = makeEl('div', 'frozen-card');
+        rows.forEach((r) => {
+          const line = makeEl('div', '');
+          line.style.display = 'grid';
+          line.style.gridTemplateColumns = '52px 1fr 80px 100px 90px 110px';
+          line.style.gap = '10px';
+          line.style.alignItems = 'center';
+          line.style.fontFamily = 'var(--font-mono)';
+          line.style.fontSize = '12px';
+          line.appendChild(makeEl('div', 'frozen-card-kicker', `#${r.rank}`));
+          line.appendChild(makeEl('div', 'frozen-card-title', `${r.name} (${r.title})`));
+          line.appendChild(makeEl('div', '', `${r.eventWins} WINS`));
+          line.appendChild(makeEl('div', '', `${r.tournamentProgress} BOUTS`));
+          line.appendChild(makeEl('div', '', `${r.eventXp} XP`));
+          line.appendChild(makeEl('div', 'frozen-card-kicker', `${r.totalFrostCoins} FC`));
+          tbl.appendChild(line);
+        });
+        body.appendChild(tbl);
+      }
+
+      function renderFrozenProgress(body, fb, st) {
+        const pct = fb.getWinterEventCompletionPercent(st);
+        const lvl = fb.getWinterLevelFromXp(st.eventXp);
+        const grid = makeEl('div', 'frozen-grid-3');
+        [
+          ['Event Completion', `${pct}%`, 'Combined across Tournament, Secrets, Pass Level, and Boss.'],
+          ['Seasonal Level', `LVL ${lvl.level} / 10`, `${st.eventXp} total Event XP earned.`],
+          ['Winter Tournament', `${st.tournamentClearedBouts.length} / ${fb.WINTER_TOURNAMENT_BOUTS.length}`, `Full clears: ${st.tournamentCompletedCount}`],
+          ['Hidden Secrets', `${st.discoveredSecrets.length} / ${fb.FROZEN_SECRETS.length}`, 'Inspect terminals & fight in Frostfall to uncover all.'],
+          ['The Cryo Overlord', st.bossDefeatedCount > 0 ? `Defeated (${st.bossDefeatedCount}×)` : 'Not Yet Defeated', 'Secret 3-phase final boss beneath Sector 00.'],
+          ['Frost Coins Earned', `${st.totalFrostCoinsEarned} FC`, `Current spendable wallet: ${st.frostCoins} FC (separate from permanent coins).`],
+          ['Cosmetics Owned', `${st.ownedShopItems.length} / ${fb.WINTER_SHOP_ITEMS.length}`, 'Unlocked winter items stay saved across reloads.'],
+          ['Active Title', st.equippedCosmetics.title || 'Pit Contender', 'Earn Frozen Blood Champion at Pass Level 10.'],
+          ['Equipped P1 Skin', String(appState.p1Skin || 'classic').toUpperCase(), 'Unlocked winter skins cycle in Fighter Select.']
+        ].forEach(([k, v, d]) => {
+          const c = makeEl('div', 'frozen-card');
+          c.appendChild(makeEl('div', 'frozen-card-kicker', k));
+          c.appendChild(makeEl('div', 'frozen-card-title', v));
+          c.appendChild(makeEl('div', 'frozen-card-text', d));
+          grid.appendChild(c);
+        });
+        body.appendChild(grid);
+      }
+
+      function renderFrozenHub() {
+        const fb = getFB();
+        if (!fb || !frozenHubBody) return;
+        const st = ensureFrozenState();
+        updateFrozenHeader();
+        frozenNavBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.ftab === frozenActiveTab);
+        });
+        frozenHubBody.innerHTML = '';
+        if (frozenActiveTab === 'overview') renderFrozenOverview(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'tournament') renderFrozenTournament(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'arena') renderFrozenArena(frozenHubBody);
+        else if (frozenActiveTab === 'missions') renderFrozenMissions(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'rewards') renderFrozenRewards(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'shop') renderFrozenShop(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'hidden') renderFrozenHidden(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'leaderboard') renderFrozenLeaderboard(frozenHubBody, fb, st);
+        else if (frozenActiveTab === 'progress') renderFrozenProgress(frozenHubBody, fb, st);
+      }
+
+      function switchFrozenTab(tab) {
+        frozenActiveTab = tab;
+        renderFrozenHub();
+      }
+
+      function renderFrozenIntroSlide() {
+        const s = FROZEN_INTRO_SLIDES[frozenIntroIdx] || FROZEN_INTRO_SLIDES[0];
+        if (frozenIntroKicker) frozenIntroKicker.textContent = s.kicker;
+        if (frozenIntroTitle) frozenIntroTitle.textContent = s.title;
+        if (frozenIntroText) frozenIntroText.textContent = s.text;
+        frozenIntroDots.forEach((dot, idx) => dot.classList.toggle('active', idx === frozenIntroIdx));
+        if (frozenIntroNextBtn) {
+          frozenIntroNextBtn.textContent = frozenIntroIdx >= FROZEN_INTRO_SLIDES.length - 1 ? 'Enter Frozen Blood' : 'Next';
+        }
+      }
+
+      function startFrozenIntro() {
+        frozenIntroIdx = 0;
+        renderFrozenIntroSlide();
+        if (frozenIntroOverlay) frozenIntroOverlay.classList.add('active');
+      }
+
+      function finishFrozenIntro() {
+        if (frozenIntroOverlay) frozenIntroOverlay.classList.remove('active');
+        ensureFrozenState();
+        frozenState.introSeen = true;
+        saveFrozenState('frozen_intro_seen');
+      }
+
+      function openFrozenHub(tab) {
+        sound.ensure();
+        ensureFrozenState();
+        appState.mode = 'FROZEN';
+        if (tab) frozenActiveTab = tab;
+        showScreen('frozen');
+        renderFrozenHub();
+        if (!frozenSnowRaf) renderFrozenSnowLoop();
+        if (!frozenState.introSeen) startFrozenIntro();
+      }
+
+      function closeFrozenHub() {
+        if (frozenIntroOverlay) frozenIntroOverlay.classList.remove('active');
+        appState.mode = 'MENU';
+        showScreen('menu');
+      }
+
+      if (openFrozenBloodBtn) openFrozenBloodBtn.addEventListener('click', () => openFrozenHub('overview'));
+      if (closeFrozenHubBtn) closeFrozenHubBtn.addEventListener('click', closeFrozenHub);
+      frozenNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.hitLight();
+          switchFrozenTab(btn.dataset.ftab || 'overview');
+        });
+      });
+      if (frozenIntroNextBtn) {
+        frozenIntroNextBtn.addEventListener('click', () => {
+          if (frozenIntroIdx >= FROZEN_INTRO_SLIDES.length - 1) finishFrozenIntro();
+          else {
+            frozenIntroIdx++;
+            renderFrozenIntroSlide();
+          }
+        });
+      }
+      if (frozenIntroSkipBtn) frozenIntroSkipBtn.addEventListener('click', finishFrozenIntro);
+      setInterval(() => {
+        if (appState.mode === 'FROZEN') updateFrozenHeader();
+      }, 30000);
+
+      // =========================================================================
+      // BLOOD CIRCUIT – SHOP CONTROLLER (Skins & Special Power Upgrades)
+      // =========================================================================
+      const openShopBtn = document.getElementById('openShopBtn');
+      const closeShopBtn = document.getElementById('closeShopBtn');
+      const shopCharListEl = document.getElementById('shopCharList');
+      const shopDetailsPanelEl = document.getElementById('shopDetailsPanel');
+      const shopToastEl = document.getElementById('shopToast');
+
+      let shopState = null;
+      let selectedShopCharId = 'razor';
+      let shopToastTimer = null;
+      const shopPortraitCache = new Map();
+
+      function getShopApi() {
+        return window.BC_SHOP || null;
+      }
+
+      function loadShopState() {
+        const api = getShopApi();
+        if (!api) return;
+        let parsed = null;
+        try {
+          const raw = safeReadStorage(api.SHOP_STORAGE_KEY, '');
+          if (raw) parsed = JSON.parse(raw);
+        } catch {}
+        if (!parsed) {
+          const snap = readAutoSaveSnapshot();
+          if (snap && snap.shop && typeof snap.shop === 'object') parsed = snap.shop;
+        }
+        shopState = api.normalizeShopState(parsed);
+        // Ensure starting coins are persisted cleanly once when missing
+        if (safeReadStorage('bc_coins', '') === '') {
+          safeWriteStorage('bc_coins', String(appState.coins));
+        }
+      }
+
+      function ensureShopState() {
+        if (!shopState) loadShopState();
+        return shopState;
+      }
+
+      function saveShopState(reason, opts) {
+        const api = getShopApi();
+        const st = ensureShopState();
+        if (!api || !st) return;
+        safeWriteStorage(api.SHOP_STORAGE_KEY, JSON.stringify(st));
+        safeWriteStorage('bc_coins', String(appState.coins));
+        saveAllProgress(reason || 'shop', opts);
+      }
+
+      function showShopToast(msg, isError) {
+        if (!shopToastEl) return;
+        shopToastEl.textContent = msg;
+        shopToastEl.classList.toggle('error', Boolean(isError));
+        shopToastEl.classList.add('show');
+        if (shopToastTimer) clearTimeout(shopToastTimer);
+        shopToastTimer = setTimeout(() => {
+          shopToastEl.classList.remove('show');
+          shopToastTimer = null;
+        }, 2000);
+      }
+
+      function getShopPortraitUrl(fighterId, skinId) {
+        const key = `${fighterId}:${skinId}`;
+        if (shopPortraitCache.has(key)) return shopPortraitCache.get(key);
+        const def = FIGHTERS.find((f) => f.id === fighterId);
+        if (!def || !window.ASTRA_3D || typeof window.ASTRA_3D.bakePortrait !== 'function') return '';
+        try {
+          const url = window.ASTRA_3D.bakePortrait(def, skinId, 180, 210);
+          if (url && typeof url === 'string') {
+            shopPortraitCache.set(key, url);
+            return url;
+          }
+        } catch {}
+        return '';
+      }
+
+      function makeShopEl(tag, cls, text) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      }
+
+      function syncSelectSkinIfMatching(charId, skinId) {
+        const p1Def = FIGHTERS[appState.p1PickIdx];
+        if (p1Def && p1Def.id === charId && VALID_SKINS.includes(skinId)) {
+          appState.p1Skin = skinId;
+          safeWriteStorage('bc_p1_skin', skinId);
+        }
+      }
+
+      const shopSearchInputEl = document.getElementById('shopSearchInput');
+      const shopRosterCountEl = document.getElementById('shopRosterCount');
+      let shopSearchQuery = '';
+      let shopPortraitBakeTimer = null;
+
+      function scheduleShopPortraitBake(items) {
+        if (shopPortraitBakeTimer) {
+          clearTimeout(shopPortraitBakeTimer);
+          shopPortraitBakeTimer = null;
+        }
+        const pending = items.filter((item) => !shopPortraitCache.has(`${item.charId}:${item.skinId}`));
+        if (!pending.length) return;
+        let idx = 0;
+        const step = () => {
+          if (appState.mode !== 'SHOP') return;
+          const batchEnd = Math.min(pending.length, idx + 3);
+          for (; idx < batchEnd; idx++) {
+            const p = pending[idx];
+            const url = getShopPortraitUrl(p.charId, p.skinId);
+            if (!url) continue;
+            if (shopCharListEl) {
+              const card = shopCharListEl.querySelector(`.bc-shop-char-card[data-shop-char-id="${p.charId}"] .bc-shop-char-preview`);
+              if (card && !card.querySelector('img')) {
+                card.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = p.charId;
+                card.appendChild(img);
+              }
+            }
+          }
+          if (idx < pending.length) {
+            shopPortraitBakeTimer = setTimeout(step, 35);
+          } else {
+            shopPortraitBakeTimer = null;
+          }
+        };
+        shopPortraitBakeTimer = setTimeout(step, 20);
+      }
+
+      function renderShopCharList() {
+        const api = getShopApi();
+        const st = ensureShopState();
+        if (!shopCharListEl || !api || !st) return;
+        const prevScroll = shopCharListEl.scrollTop;
+        shopCharListEl.innerHTML = '';
+
+        const q = shopSearchQuery.trim().toLowerCase();
+        const filtered = api.SHOP_CATALOG.filter((ch) => {
+          if (!q) return true;
+          return (
+            ch.name.toLowerCase().includes(q) ||
+            ch.role.toLowerCase().includes(q) ||
+            ch.specialEvolution.lv1Name.toLowerCase().includes(q) ||
+            ch.specialEvolution.lv3Name.toLowerCase().includes(q) ||
+            ch.specialEvolution.effectLabel.toLowerCase().includes(q)
+          );
+        });
+
+        if (shopRosterCountEl) {
+          shopRosterCountEl.textContent = q
+            ? `${filtered.length}/${api.SHOP_CATALOG.length}`
+            : `${api.SHOP_CATALOG.length} FIGHTERS`;
+        }
+
+        const bakeQueue = [];
+        filtered.forEach((ch) => {
+          const isSelected = ch.id === selectedShopCharId;
+          const eqSkinId = api.getEquippedShopSkin(st, ch.id);
+          const eqSkin = ch.skins.find((s) => s.skinId === eqSkinId) || ch.skins[0];
+          const effLevel = api.getEffectiveSpecialLevel(st, ch.id, Boolean(appState.godMode));
+          const rosterUnlocked = isFighterUnlocked(ch.id);
+
+          const card = makeShopEl('button', `bc-shop-char-card${isSelected ? ' selected' : ''}`);
+          card.type = 'button';
+          card.setAttribute('role', 'option');
+          card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          card.dataset.shopCharId = ch.id;
+
+          const prev = makeShopEl('div', 'bc-shop-char-preview');
+          const cachedUrl = shopPortraitCache.get(`${ch.id}:${eqSkin.skinId}`);
+          if (cachedUrl) {
+            const img = document.createElement('img');
+            img.src = cachedUrl;
+            img.alt = `${ch.name} (${eqSkin.name})`;
+            prev.appendChild(img);
+          } else {
+            prev.style.background = `radial-gradient(circle at 50% 40%, ${eqSkin.swatch}99 0%, #09090b 82%)`;
+            const mono = makeShopEl('span', '', ch.name.slice(0, 2).toUpperCase());
+            mono.style.fontFamily = 'var(--font-display)';
+            mono.style.fontSize = '22px';
+            mono.style.fontWeight = '900';
+            mono.style.color = '#f8fafc';
+            prev.appendChild(mono);
+            bakeQueue.push({ charId: ch.id, skinId: eqSkin.skinId });
+          }
+          card.appendChild(prev);
+
+          const info = makeShopEl('div', '');
+          const nameRow = makeShopEl('div', 'bc-shop-char-name', ch.name);
+          nameRow.style.fontSize = '19px';
+          if (!rosterUnlocked) {
+            nameRow.appendChild(makeShopEl('span', 'bc-shop-roster-tag', 'LOCKED'));
+          }
+          info.appendChild(nameRow);
+          const skinLine = makeShopEl('div', 'bc-shop-char-meta');
+          skinLine.style.marginTop = '3px';
+          skinLine.appendChild(document.createTextNode('Skin: '));
+          skinLine.appendChild(makeShopEl('strong', '', eqSkin.name));
+          info.appendChild(skinLine);
+          const lvlLine = makeShopEl('div', 'bc-shop-char-meta');
+          lvlLine.style.marginTop = '1px';
+          lvlLine.appendChild(document.createTextNode(`Special Level: ${effLevel}/3`));
+          if (appState.godMode) {
+            const g = makeShopEl('strong', '', ' · MAX');
+            g.style.color = '#fbbf24';
+            lvlLine.appendChild(g);
+          }
+          info.appendChild(lvlLine);
+          card.appendChild(info);
+
+          card.addEventListener('click', () => {
+            sound.ensure();
+            sound.hitLight();
+            selectedShopCharId = ch.id;
+            renderShopScreen();
+          });
+          shopCharListEl.appendChild(card);
+        });
+
+        if (filtered.length === 0) {
+          const empty = makeShopEl('div', 'bc-shop-char-meta', 'No fighters match your search.');
+          empty.style.padding = '16px 8px';
+          empty.style.textAlign = 'center';
+          shopCharListEl.appendChild(empty);
+        }
+
+        shopCharListEl.scrollTop = prevScroll;
+        scheduleShopPortraitBake(bakeQueue);
+      }
+
+      function renderShopDetails() {
+        const api = getShopApi();
+        const st = ensureShopState();
+        if (!shopDetailsPanelEl || !api || !st) return;
+        const ch = api.getShopCharacter(selectedShopCharId) || api.SHOP_CATALOG[0];
+        shopDetailsPanelEl.innerHTML = '';
+
+        const godMode = Boolean(appState.godMode);
+        const eqSkinId = api.getEquippedShopSkin(st, ch.id);
+        const effLevel = api.getEffectiveSpecialLevel(st, ch.id, godMode);
+        const activeStats = api.getSpecialPowerStats(st, ch.id, godMode);
+        const evo = ch.specialEvolution;
+
+        // Header strip for selected fighter
+        const headerWrap = makeShopEl('div', 'bc-shop-sec-head');
+        headerWrap.style.marginBottom = '0';
+        const titleEl = makeShopEl('div', 'bc-shop-sec-title', `${ch.name} — ${ch.role}`);
+        titleEl.style.color = '#f8fafc';
+        headerWrap.appendChild(titleEl);
+        if (godMode) {
+          const gBadge = makeShopEl('span', 'bc-shop-owned-label', 'GOD MODE · EVERYTHING UNLOCKED');
+          gBadge.style.borderColor = '#f59e0b';
+          gBadge.style.color = '#fde68a';
+          gBadge.style.background = 'rgba(245, 158, 11, 0.16)';
+          headerWrap.appendChild(gBadge);
+        } else if (!isFighterUnlocked(ch.id)) {
+          const lockBadge = makeShopEl('span', 'bc-shop-roster-tag', 'UPGRADES SAVE FOR WHEN UNLOCKED');
+          lockBadge.style.padding = '4px 8px';
+          headerWrap.appendChild(lockBadge);
+        }
+        shopDetailsPanelEl.appendChild(headerWrap);
+
+        // A. SKINS SECTION
+        const skinsSection = makeShopEl('div', '');
+        const skinsHead = makeShopEl('div', 'bc-shop-sec-head');
+        skinsHead.appendChild(makeShopEl('div', 'bc-shop-sec-title', 'SKINS'));
+        skinsHead.appendChild(makeShopEl('div', 'bc-shop-char-meta', 'Equip owned skins anytime'));
+        skinsSection.appendChild(skinsHead);
+
+        const skinsRow = makeShopEl('div', 'bc-shop-skins-row');
+        ch.skins.forEach((skin) => {
+          const owned = api.isShopSkinOwned(st, ch.id, skin.skinId, godMode);
+          const isEquipped = eqSkinId === skin.skinId;
+          const card = makeShopEl('div', `bc-shop-skin-card${isEquipped ? ' equipped' : ''}`);
+          card.dataset.shopSkinId = skin.skinId;
+
+          const preview = makeShopEl('div', 'bc-shop-skin-preview');
+          const url = getShopPortraitUrl(ch.id, skin.skinId);
+          if (url) {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `${ch.name} ${skin.name}`;
+            preview.appendChild(img);
+          } else {
+            preview.style.background = `linear-gradient(145deg, ${skin.swatch} 0%, #0a0a0e 85%)`;
+            const dot = makeShopEl('div', '');
+            dot.style.width = '46px';
+            dot.style.height = '46px';
+            dot.style.borderRadius = '50%';
+            dot.style.background = skin.accent;
+            dot.style.boxShadow = `0 0 24px ${skin.swatch}`;
+            preview.appendChild(dot);
+          }
+          if (isEquipped) {
+            preview.appendChild(makeShopEl('span', 'bc-shop-eq-badge', 'EQUIPPED'));
+          }
+          card.appendChild(preview);
+
+          const nameEl = makeShopEl('div', 'bc-shop-upgrade-title', skin.name);
+          nameEl.style.fontSize = '16px';
+          card.appendChild(nameEl);
+          const descEl = makeShopEl('div', 'bc-shop-upgrade-desc', skin.desc);
+          descEl.style.fontSize = '11.5px';
+          descEl.style.flex = '1';
+          card.appendChild(descEl);
+
+          if (isEquipped) {
+            const btn = makeShopEl('button', 'bc-shop-action-btn equip', 'EQUIPPED');
+            btn.type = 'button';
+            btn.disabled = true;
+            card.appendChild(btn);
+          } else if (owned) {
+            const btn = makeShopEl('button', 'bc-shop-action-btn equip', 'Equip');
+            btn.type = 'button';
+            btn.addEventListener('click', () => {
+              sound.ensure();
+              const res = api.equipShopSkin(st, ch.id, skin.skinId, godMode);
+              if (res.ok) {
+                shopState = res.nextState;
+                syncSelectSkinIfMatching(ch.id, skin.skinId);
+                saveShopState('shop_equip_skin');
+                sound.hitLight();
+                showShopToast(res.message || 'Skin Equipped!', false);
+                renderShopScreen();
+              } else {
+                sound.deny();
+                showShopToast(res.reason || 'Cannot equip skin.', true);
+              }
+            });
+            card.appendChild(btn);
+          } else {
+            const canAfford = appState.coins >= skin.price;
+            const btn = makeShopEl('button', 'bc-shop-action-btn', `Buy – ${skin.price} Coins`);
+            btn.type = 'button';
+            if (!canAfford) {
+              btn.style.opacity = '0.62';
+            }
+            btn.addEventListener('click', () => {
+              sound.ensure();
+              const res = api.purchaseShopSkin(st, appState.coins, ch.id, skin.skinId, godMode);
+              if (res.ok) {
+                shopState = res.nextState;
+                appState.coins = res.nextCoins;
+                syncSelectSkinIfMatching(ch.id, skin.skinId);
+                updateCoinDisplays();
+                saveShopState('shop_buy_skin', { toast: true, label: `${skin.name} Purchased` });
+                sound.coinEarn();
+                showShopToast(res.message || 'Skin Purchased!', false);
+                renderShopScreen();
+              } else {
+                sound.deny();
+                showShopToast(res.reason || 'Not enough coins!', true);
+              }
+            });
+            card.appendChild(btn);
+          }
+
+          skinsRow.appendChild(card);
+        });
+        skinsSection.appendChild(skinsRow);
+        shopDetailsPanelEl.appendChild(skinsSection);
+
+        // B. SPECIAL POWER EVOLUTIONS SECTION
+        const upSection = makeShopEl('div', '');
+        const upHead = makeShopEl('div', 'bc-shop-sec-head');
+        upHead.appendChild(makeShopEl('div', 'bc-shop-sec-title', 'SPECIAL POWER EVOLUTIONS'));
+        upHead.appendChild(makeShopEl('div', 'bc-shop-char-meta', `Active: ${activeStats.moveName} · Lv.${effLevel}/3 (${Math.round(activeStats.damageMultiplier * 100)}% DMG)`));
+        upSection.appendChild(upHead);
+
+        const upCol = makeShopEl('div', 'bc-shop-upgrades-col');
+        api.SPECIAL_LEVEL_DEFS.forEach((def) => {
+          const isUnlocked = def.level <= effLevel;
+          const isCurrent = def.level === effLevel;
+          const row = makeShopEl('div', `bc-shop-upgrade-row${isCurrent ? ' active' : ''}`);
+          row.dataset.shopLevel = String(def.level);
+
+          const evoTitle = def.level === 1 ? evo.lv1Name : (def.level === 2 ? evo.lv2Name : evo.lv3Name);
+          const evoDesc = def.level === 1 ? evo.lv1Desc : (def.level === 2 ? evo.lv2Desc : evo.lv3Desc);
+
+          const left = makeShopEl('div', '');
+          const tWrap = makeShopEl('div', 'bc-shop-upgrade-title', `${def.name}: ${evoTitle}`);
+          tWrap.style.fontSize = '16px';
+          if (def.level === 2) {
+            const b = makeShopEl('span', 'bc-shop-evo-badge', 'EVOLVED · +28% DMG');
+            b.style.color = evo.effectColor;
+            tWrap.appendChild(b);
+          } else if (def.level === 3) {
+            const b = makeShopEl('span', 'bc-shop-evo-badge', `APEX · ${evo.effectLabel}`);
+            b.style.color = evo.effectColor;
+            tWrap.appendChild(b);
+          }
+          left.appendChild(tWrap);
+          left.appendChild(makeShopEl('div', 'bc-shop-upgrade-desc', evoDesc));
+          row.appendChild(left);
+
+          const right = makeShopEl('div', '');
+          if (isUnlocked) {
+            right.appendChild(makeShopEl('span', 'bc-shop-owned-label', isCurrent ? (godMode && def.level === 3 ? 'OWNED · MAXED' : 'OWNED') : 'OWNED'));
+          } else if (def.level === effLevel + 1) {
+            const btn = makeShopEl('button', 'bc-shop-action-btn', `Upgrade – ${def.cost} Coins`);
+            btn.type = 'button';
+            if (appState.coins < def.cost) btn.style.opacity = '0.62';
+            btn.addEventListener('click', () => {
+              sound.ensure();
+              const res = api.upgradeSpecialPower(st, appState.coins, ch.id, def.level, godMode);
+              if (res.ok) {
+                shopState = res.nextState;
+                appState.coins = res.nextCoins;
+                updateCoinDisplays();
+                saveShopState('shop_upgrade_special', { toast: true, label: `${ch.name} Special Lv.${def.level} Saved` });
+                sound.unlockFighter();
+                showShopToast(res.message || 'Special Power Upgraded!', false);
+                renderShopScreen();
+              } else {
+                sound.deny();
+                showShopToast(res.reason || 'Not enough coins!', true);
+              }
+            });
+            right.appendChild(btn);
+          } else {
+            const lockedBtn = makeShopEl('button', 'bc-shop-action-btn', `Upgrade – ${def.cost} Coins`);
+            lockedBtn.type = 'button';
+            lockedBtn.disabled = true;
+            lockedBtn.title = `Unlock Level ${def.level - 1} first`;
+            right.appendChild(lockedBtn);
+          }
+          row.appendChild(right);
+          upCol.appendChild(row);
+        });
+        upSection.appendChild(upCol);
+        shopDetailsPanelEl.appendChild(upSection);
+      }
+
+      function renderShopScreen() {
+        ensureShopState();
+        updateCoinDisplays();
+        renderShopCharList();
+        renderShopDetails();
+      }
+
+      function openShopScreen() {
+        sound.ensure();
+        ensureShopState();
+        appState.mode = 'SHOP';
+        renderShopScreen();
+        showScreen('shop');
+      }
+
+      function closeShopScreen() {
+        sound.ensure();
+        sound.hitLight();
+        if (shopPortraitBakeTimer) {
+          clearTimeout(shopPortraitBakeTimer);
+          shopPortraitBakeTimer = null;
+        }
+        appState.mode = 'MENU';
+        updateCoinDisplays();
+        showScreen('menu');
+      }
+
+      if (shopSearchInputEl) {
+        shopSearchInputEl.addEventListener('input', () => {
+          shopSearchQuery = shopSearchInputEl.value || '';
+          renderShopCharList();
+        });
+      }
+      if (openShopBtn) openShopBtn.addEventListener('click', openShopScreen);
+      if (closeShopBtn) closeShopBtn.addEventListener('click', closeShopScreen);
+
       // Initialize
+      loadFrozenState();
+      loadShopState();
       updateFullscreenUI();
       buildArenaCache();
       initArenaStains();

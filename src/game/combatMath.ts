@@ -27,7 +27,7 @@ export interface DamageResult {
 
 export type ComboGrade = 'D' | 'C' | 'B' | 'A' | 'S' | 'SS' | 'SSS';
 export type GameMode = 'versus' | 'arcade' | 'survival' | 'training' | 'tag' | 'tournament' | 'trials';
-export type SkinId = 'classic' | 'eclipse' | 'frost' | 'sovereign';
+export type SkinId = 'classic' | 'eclipse' | 'frost' | 'sovereign' | 'frost_reaper' | 'arctic_phantom' | 'glacier_titan' | 'cryo_viper' | 'cryo_overlord';
 export type DummyMode = 'stand' | 'guard' | 'counter' | 'jump';
 export type FinishType = 'KO' | 'PERFECT' | 'WALL_BREAK' | 'OVERDRIVE' | 'BRUTAL';
 
@@ -42,7 +42,7 @@ export interface MatchModifiers {
 }
 
 export interface ArenaDef {
-  id: 'pit' | 'foundry' | 'dock' | 'rooftop' | 'caldera' | 'citadel';
+  id: 'pit' | 'foundry' | 'dock' | 'rooftop' | 'caldera' | 'citadel' | 'frostfall';
   name: string;
   subtitle: string;
   accentHex: string;
@@ -199,6 +199,16 @@ export const ARENAS: readonly ArenaDef[] = [
     lightRgbB: '244, 63, 94',
     floorHex: '#0f1622',
     signText: 'SKY CITADEL'
+  },
+  {
+    id: 'frostfall',
+    name: 'Frostfall',
+    subtitle: 'The Abandoned Facility',
+    accentHex: '#22d3ee',
+    lightRgbA: '34, 211, 238',
+    lightRgbB: '148, 163, 184',
+    floorHex: '#0b1018',
+    signText: 'FROSTFALL · SECTOR 00'
   }
 ];
 
@@ -262,6 +272,16 @@ export const HAZARD_CONFIGS: Record<ArenaDef['id'], HazardConfig> = {
     cooldownFrames: 460,
     width: 135,
     damage: 115
+  },
+  frostfall: {
+    arenaId: 'frostfall',
+    name: 'CRYO BREACH',
+    color: '#22d3ee',
+    telegraphFrames: 64,
+    activeFrames: 34,
+    cooldownFrames: 510,
+    width: 175,
+    damage: 85
   }
 };
 
@@ -269,7 +289,12 @@ export const SKIN_PALETTES: readonly SkinPaletteDef[] = [
   { id: 'classic', label: 'Classic', swatch: '#dc2626', mode: 'base' },
   { id: 'eclipse', label: 'Eclipse', swatch: '#7c3aed', mode: 'replace', primaryHex: '#6d28d9', accentHex: '#f43f5e' },
   { id: 'frost', label: 'Frost', swatch: '#0ea5e9', mode: 'replace', primaryHex: '#0284c7', accentHex: '#bae6fd' },
-  { id: 'sovereign', label: 'Sovereign', swatch: '#eab308', mode: 'replace', primaryHex: '#d97706', accentHex: '#fef08a' }
+  { id: 'sovereign', label: 'Sovereign', swatch: '#eab308', mode: 'replace', primaryHex: '#d97706', accentHex: '#fef08a' },
+  { id: 'frost_reaper', label: 'Frost Reaper', swatch: '#22d3ee', mode: 'replace', primaryHex: '#0f172a', accentHex: '#22d3ee' },
+  { id: 'arctic_phantom', label: 'Arctic Phantom', swatch: '#cbd5e1', mode: 'replace', primaryHex: '#334155', accentHex: '#7dd3fc' },
+  { id: 'glacier_titan', label: 'Glacier Titan', swatch: '#94a3b8', mode: 'replace', primaryHex: '#475569', accentHex: '#e0f2fe' },
+  { id: 'cryo_viper', label: 'Cryo Viper', swatch: '#06b6d4', mode: 'replace', primaryHex: '#0e1726', accentHex: '#38bdf8' },
+  { id: 'cryo_overlord', label: 'Cryo Overlord', swatch: '#67e8f9', mode: 'replace', primaryHex: '#08101c', accentHex: '#67e8f9' }
 ];
 
 export const ARCADE_LADDER: readonly ArcadeStageDef[] = [

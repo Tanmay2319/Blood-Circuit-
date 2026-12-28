@@ -13,12 +13,18 @@ const BASS_NOTES_HZ = [55, 55, 65.41, 55, 58.27, 55, 73.42, 65.41]; // A1-center
 const ARP_NOTES_HZ = [220, 261.63, 329.63, 293.66, 233.08, 329.63, 392.0, 349.23];
 const LEAD_NOTES_HZ = [440, 0, 523.25, 493.88, 466.16, 0, 440, 392.0, 440, 0, 587.33, 523.25, 466.16, 440, 392.0, 329.63];
 
+// Frozen Blood eerie icy D-minor crystalline palette
+const WINTER_BASS_HZ = [73.42, 73.42, 65.41, 73.42, 58.27, 55.0, 65.41, 73.42];
+const WINTER_ARP_HZ = [587.33, 440.0, 523.25, 659.25, 587.33, 349.23, 440.0, 523.25];
+const WINTER_LEAD_HZ = [880, 0, 698.46, 659.25, 587.33, 0, 523.25, 659.25, 880, 0, 932.33, 880, 698.46, 659.25, 587.33, 523.25];
+
 export class AstraMusicEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private timer: number | null = null;
   private step = 0;
   private intensity: MusicIntensity = 0;
+  private winterMode = false;
   private muted = false;
   private volume = 0.36;
   private unlocked = false;
@@ -57,6 +63,14 @@ export class AstraMusicEngine {
 
   setIntensity(level: MusicIntensity): void {
     this.intensity = level;
+  }
+
+  setWinterMode(enabled: boolean): void {
+    this.winterMode = Boolean(enabled);
+  }
+
+  isWinterMode(): boolean {
+    return this.winterMode;
   }
 
   getIntensity(): MusicIntensity {
@@ -112,17 +126,20 @@ export class AstraMusicEngine {
     const out = this.masterGain!;
     const now = ctx.currentTime;
     const lvl = this.intensity;
+    const bassSeq = this.winterMode ? WINTER_BASS_HZ : BASS_NOTES_HZ;
+    const arpSeq = this.winterMode ? WINTER_ARP_HZ : ARP_NOTES_HZ;
+    const leadSeq = this.winterMode ? WINTER_LEAD_HZ : LEAD_NOTES_HZ;
 
     // Layer 0: Dark atmospheric sub pulse on downbeats
     if (s % 4 === 0) {
-      const barIdx = Math.floor(s / 2) % BASS_NOTES_HZ.length;
-      this.playBass(ctx, out, now, BASS_NOTES_HZ[barIdx], lvl === 0 ? 0.16 : 0.24, lvl === 0 ? 0.42 : 0.19);
+      const barIdx = Math.floor(s / 2) % bassSeq.length;
+      this.playBass(ctx, out, now, bassSeq[barIdx], lvl === 0 ? 0.14 : 0.24, lvl === 0 ? 0.45 : 0.19);
     }
 
     if (lvl === 0) {
-      // Sparse ambient menu ping
-      if (s === 0 || s === 10) {
-        this.playArp(ctx, out, now, ARP_NOTES_HZ[s % ARP_NOTES_HZ.length], 0.06, 0.35);
+      // Sparse ambient menu / winter hub chime
+      if (s === 0 || s === 10 || (this.winterMode && s === 6)) {
+        this.playArp(ctx, out, now, arpSeq[s % arpSeq.length], this.winterMode ? 0.055 : 0.06, this.winterMode ? 0.48 : 0.35);
       }
       return;
     }
@@ -136,26 +153,26 @@ export class AstraMusicEngine {
     }
     // Driving bass 8ths
     if (s % 2 === 0 && (lvl >= 2 || s % 4 !== 0)) {
-      const idx = Math.floor(s / 2) % BASS_NOTES_HZ.length;
-      this.playBass(ctx, out, now, BASS_NOTES_HZ[idx] * (lvl >= 3 && s % 4 === 2 ? 2 : 1), lvl >= 2 ? 0.22 : 0.15, 0.14);
+      const idx = Math.floor(s / 2) % bassSeq.length;
+      this.playBass(ctx, out, now, bassSeq[idx] * (lvl >= 3 && s % 4 === 2 ? 2 : 1), lvl >= 2 ? 0.22 : 0.15, 0.14);
     }
 
-    // Layer 2+: Snare crack + dark minor arpeggio
+    // Layer 2+: Snare crack + dark minor / crystalline arpeggio
     if (lvl >= 2) {
       if (s === 4 || s === 12) {
         this.playSnare(ctx, out, now, lvl >= 3 ? 0.26 : 0.19);
       }
       if (s % 2 === 0 || lvl >= 3) {
-        const arpNote = ARP_NOTES_HZ[(s + (lvl >= 3 ? 2 : 0)) % ARP_NOTES_HZ.length];
-        this.playArp(ctx, out, now, arpNote, lvl >= 3 ? 0.085 : 0.065, 0.12);
+        const arpNote = arpSeq[(s + (lvl >= 3 ? 2 : 0)) % arpSeq.length];
+        this.playArp(ctx, out, now, arpNote, lvl >= 3 ? 0.08 : 0.06, 0.13);
       }
     }
 
-    // Layer 3: Final Round / Rage / Boss Phase-2 soaring synth lead
+    // Layer 3: Final Round / Rage / Boss Phase-3 soaring synth lead
     if (lvl >= 3) {
-      const lead = LEAD_NOTES_HZ[s % LEAD_NOTES_HZ.length];
+      const lead = leadSeq[s % leadSeq.length];
       if (lead > 0) {
-        this.playLead(ctx, out, now, lead, 0.095, 0.18);
+        this.playLead(ctx, out, now, lead, 0.09, 0.18);
       }
     }
   }
